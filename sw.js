@@ -1,6 +1,6 @@
-const NAMA = 'statika-2', ISI = ['./', 'manifest.webmanifest', 'ikon/ikon.svg', 'ikon/ikon-192.png', 'ikon/ikon-512.png'];
+const NAMA = 'mwstructure-4', ISI = ['./', 'statika/index.html', 'mekanika-bahan/index.html', 'tulangan/index.html', 'desain-baja/index.html', 'manifest.webmanifest', 'ikon/ikon.svg', 'ikon/ikon-192.png', 'ikon/ikon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NAMA).then(c => c.addAll(ISI.map(u => new Request(u, { cache: 'reload' }))))); });
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('statika-') && n !== NAMA).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => /^(statika|mwstructure)-/.test(n) && n !== NAMA).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url), huruf = /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if (e.request.method !== 'GET' || (u.origin !== location.origin && !huruf)) return;

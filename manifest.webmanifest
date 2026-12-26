@@ -1,7 +1,7 @@
 {
   "name": "MWStructure",
   "short_name": "MWStructure",
-  "description": "Gambar balok, gerber, portal, dan rangka di grid, lalu lihat diagram N, D, M, reaksi, dan hitungan manualnya langsung di browser.",
+  "description": "Platform digital untuk mahasiswa, akademisi, dan praktisi teknik sipil: kalkulator statika balok, gerber, portal, dan rangka batang, simulasi gempa, dan simulasi beban bergerak.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
