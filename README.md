@@ -13,7 +13,7 @@ Aplikasi ini alat bantu belajar dan pemeriksaan awal, bukan pengganti perhitunga
 
 ## Memperbarui
 
-Unggah ulang isi folder ini. Pengunjung yang tersambung ke internet langsung mendapat versi baru saat membuka ulang halaman.
+Unggah ulang isi folder ini. Situsnya berganti dalam beberapa menit. Setelah itu, pengunjung yang tersambung ke internet mendapat versi baru saat memuat ulang halaman. Kalau versi lama masih muncul, tunggu 10 menit atau tekan Ctrl+F5.
 
 ## Memasang di HP
 
