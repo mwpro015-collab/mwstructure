@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Kalkulator Mekanika Bahan | MWStructure</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hitung sifat penampang, tegangan lentur dan geser, puntir, lingkaran Mohr, lendutan balok, dan tekuk kolom, lengkap dengan rumus dan langkahnya.">
+<link rel="canonical" href="https://mwpro015-collab.github.io/mwstructure/mekanika-bahan/">
+<meta property="og:title" content="Kalkulator Mekanika Bahan | MWStructure"><meta property="og:description" content="Hitung sifat penampang, tegangan lentur dan geser, puntir, lingkaran Mohr, lendutan balok, dan tekuk kolom, lengkap dengan rumus dan langkahnya."><meta property="og:type" content="website"><meta property="og:url" content="https://mwpro015-collab.github.io/mwstructure/mekanika-bahan/"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="MWStructure">
+<meta property="og:image" content="https://mwpro015-collab.github.io/mwstructure/pratinjau.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Contoh portal tiga sendi dengan beban dan reaksinya di MWStructure"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MWStructure","url":"https://mwpro015-collab.github.io/mwstructure/mekanika-bahan/","description":"Hitung sifat penampang, tegangan lentur dan geser, puntir, lingkaran Mohr, lendutan balok, dan tekuk kolom, lengkap dengan rumus dan langkahnya.","inLanguage":"id","image":"https://mwpro015-collab.github.io/mwstructure/pratinjau.png","applicationCategory":"EducationalApplication","operatingSystem":"Semua, lewat browser","isAccessibleForFree":true}</script>
+<meta name="theme-color" content="#0b3a5e">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../ikon/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../ikon/ikon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1720);--ink:light-dark(#10202e,#e8eef3);--mut:light-dark(#4a5c6b,#a3b5c3);--line:light-dark(#cfd9e0,#2c3c49);--bar:light-dark(#0b3a5e,#0a2a44);--pri:light-dark(#0b5a96,#7cc0f5);--red:light-dark(#c4162a,#ff7b86);--soft:light-dark(#edf4f9,#162634);--ok:light-dark(#0b5a96,#7cc0f5);--ek:light-dark(#a85400,#ffb454)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid #ff5a68;outline-offset:2px;border-radius:4px}
+.w{padding-inline:max(16px,calc((100vw - 1280px)/2))}
+header{background:var(--bar);color:#fff;padding-block:14px 0}
+.at{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.at a{color:#fff;text-decoration:none;font-size:20px;font-weight:600;padding:6px 0}.at .s{font-size:16px;font-weight:400;margin-left:auto}.at a:hover{text-decoration:underline;text-underline-offset:4px}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:600;margin:8px 0 14px}
+#tab{display:flex;overflow-x:auto;gap:2px;scrollbar-width:thin}
+#tab button{flex:none;font:inherit;color:#d5e6f4;background:none;border:0;min-height:46px;padding:0 16px;border-radius:8px 8px 0 0;cursor:pointer}
+#tab button:hover{background:#ffffff1c}#tab [aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:28px 44px;padding-block:24px 60px;align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+form h2{grid-column:1/-1;font-size:17px;font-weight:600;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line)}form h2:first-child{border:0;padding:0;margin:0}
+label{font-size:14px;color:var(--mut);display:grid;gap:3px;align-content:end}label.l{grid-column:1/-1}
+input,select{font:inherit;width:100%;min-height:44px;border:1px solid light-dark(#a9bac7,#40535f);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 10px}
+[aria-invalid=true]{border:2px solid var(--red)}
+.ak{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ak button{font:inherit;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.ak .p{background:var(--bar);color:#fff;border-color:var(--bar)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;border-block:2px solid var(--ink);padding:14px 0;margin:0 0 18px}
+.key b{display:block;font-size:26px;font-weight:600;line-height:1.2}.key span{font-size:14px;color:var(--mut)}
+.pes{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}.pes li{padding-left:26px;position:relative}
+.pes li::before{content:"";position:absolute;left:2px;top:6px;width:13px;height:7px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
+.pes .x{color:var(--red);font-weight:500}.pes .x::before{content:"×";border:0;transform:none;font-size:24px;line-height:0;top:12px;width:auto}
+.pes .i{color:var(--mut)}.pes .i::before{content:"i";border:0;transform:none;top:0;left:7px;font-weight:600;width:auto}
+#gb svg{display:block;width:100%;background:var(--soft);border-radius:10px;margin-bottom:22px}
+svg text{font:500 14px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}
+.lk h2{font-size:20px;font-weight:600;line-height:1.25;margin:26px 0 6px}.lk h2:first-child{margin-top:0}
+.lk p{margin:3px 0}.lk .h{color:var(--pri);font-weight:600}.lk .r{color:var(--mut)}
+.sc{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:500;color:var(--mut)}th,td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}td.n,th.n{text-align:right}
+.ct{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:30px;max-width:72ch}
+sub,sup{line-height:0}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.key b{font-size:22px}.key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{:root{color-scheme:light}header{background:none;color:#000;padding:0}.at,#tab,.ak{display:none}main{display:block;padding:0}form{grid-template-columns:repeat(4,1fr);margin-bottom:16px}input,select{border:0;border-bottom:1px solid #999;border-radius:0;min-height:0;padding:0;appearance:none}#gb svg{break-inside:avoid}.lk h2{break-after:avoid}@page{size:A4;margin:16mm}}
+
+.lg td:nth-child(2){white-space:normal;min-width:150px}.lg td:first-child{font-weight:500}.ck .ya{color:var(--ok);font-weight:600}.ck .no{color:var(--red);font-weight:600}.ck .pr{color:var(--mut);font-weight:600}
+
+#kn:empty{display:none}#kn{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;margin:-10px 0 22px}#kn button{font:inherit;min-height:44px;min-width:92px;border:0;border-radius:6px;background:var(--bar);color:#fff;cursor:pointer}#kn input{min-height:44px;padding:0;border:0;background:none;accent-color:var(--pri)}@media print{#kn{display:none}}
+
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:18px 20px}dialog::backdrop{background:#0b1a28a0}dialog h2{margin:0 0 12px;font-size:20px}dialog form{display:block}.kf{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.kf .l{grid-column:1/-1}.kf input[type=file]{padding:9px 10px}.kf .ck2{display:flex;align-items:center;gap:10px}.kf .ck2 input{width:22px;min-height:22px;height:22px}.lgo{display:flex;align-items:center;gap:14px}.lgo img{height:52px;max-width:140px;background:#fff}#kp-msg{min-height:24px;margin:10px 0;color:var(--mut)}.lgo button{font:inherit;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}
+#kp-pihak{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.lgp{display:flex;align-items:center;gap:8px;margin-top:6px}.lgp img{height:44px;max-width:88px;object-fit:contain;background:#fff}.lgp button{font:inherit;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}
+textarea{width:100%;font:13px/1.5 Consolas,ui-monospace,monospace;border:1px solid light-dark(#a9bac7,#40535f);border-radius:6px;background:var(--bg);color:var(--ink);padding:9px 10px;resize:vertical;white-space:pre;overflow:auto}.tks{grid-column:1/-1}.tb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tb button,.tb .bk{display:inline-flex;align-items:center;font:inherit;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}.tb .bk{position:relative}.tb .bk input{position:absolute;inset:0;opacity:0;cursor:pointer}.tb .bk:focus-within{outline:3px solid #ff5a68;outline-offset:2px}#kn .kl{font-size:14px;color:var(--mut)}#gb.seret svg{touch-action:pan-y;cursor:grab}
+</style></head><body>
+<header class="w"><div class="at"><a href="../index.html">MWStructure</a><a class="s" href="../index.html#fitur">Semua fitur</a></div><h1>Kalkulator Mekanika Bahan</h1><div id="tab" role="tablist" aria-label="Jenis perhitungan"></div></header>
+<main class="w"><form id="fm" autocomplete="off"></form><div><div id="ky" class="key"></div><ul id="ps" class="pes" role="status"></ul><div id="gb"></div><div id="lk" class="lk"></div><p id="ct" class="ct"></p></div></main>
+<script>
+// Mesin mekanika bahan. Satuan dalam: mm, N, MPa.
+const Mekanika = (() => {
+  const PI = Math.PI;
+  // pita mendatar [y bawah, y atas, lebar]; y diukur dari serat bawah
+  function pita(q) {
+    const { b, h, tw, tf } = q;
+    if (q.bentuk === 'persegi') return [[0, h, b]];
+    if (q.bentuk === 'wf') return [[0, tf, b], [tf, h - tf, tw], [h - tf, h, b]];
+    if (q.bentuk === 'boks') return [[0, tf, b], [tf, h - tf, 2 * tw], [h - tf, h, b]];
+    if (q.bentuk === 't') return [[0, h - tf, tw], [h - tf, h, b]];
+  }
+  function jPersegi(p, l) { // p sisi panjang, l sisi pendek (deret Saint-Venant)
+    let s = 0, c = 0; for (let n = 1; n < 60; n += 2) { const x = n * PI * p / (2 * l); s += Math.tanh(x) / n ** 5; c += 1 / (n * n * Math.cosh(Math.min(x, 700))); }
+    return { J: p * l ** 3 * (1 / 3 - 64 / PI ** 5 * l / p * s), k: 1 - 8 / PI ** 2 * c };
+  }
+  function penampang(q) {
+    const { b, h, D, t, tw, tf } = q;
+    if (q.bentuk === 'bulat' || q.bentuk === 'pipa') {
+      const R = D / 2, r = q.bentuk === 'pipa' ? R - t : 0, I = PI * (R ** 4 - r ** 4) / 4, A = PI * (R * R - r * r), u = (y, a) => Math.sqrt(Math.max(0, a * a - y * y));
+      return { A, yb: R, ya: R, H: D, B: D, Ix: I, Iy: I, Wa: I / R, Wb: I / R, Zx: 4 / 3 * (R ** 3 - r ** 3), J: 2 * I, ix: Math.sqrt(I / A), iy: Math.sqrt(I / A), Q: y => 2 / 3 * (u(y - R, R) ** 3 - u(y - R, r) ** 3), lebar: y => 2 * (u(y - R, R) - u(y - R, r)), batas: r ? [R - r, R + r] : [] };
+    }
+    const P = pita(q), A = P.reduce((s, [a, c, w]) => s + (c - a) * w, 0), yb = P.reduce((s, [a, c, w]) => s + (c * c - a * a) / 2 * w, 0) / A;
+    const Ix = P.reduce((s, [a, c, w]) => s + w * ((c - yb) ** 3 - (a - yb) ** 3) / 3, 0);
+    const Iy = q.bentuk === 'boks' ? (h * b ** 3 - (h - 2 * tf) * (b - 2 * tw) ** 3) / 12 : P.reduce((s, [a, c, w]) => s + (c - a) * w ** 3 / 12, 0);
+    let lo = 0, hi = h; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; P.reduce((s, [a, c, w]) => s + Math.max(0, Math.min(c, m) - a) * w, 0) < A / 2 ? lo = m : hi = m; }
+    const yp = lo, Zx = P.reduce((s, [a, c, w]) => { const f = (u, v) => Math.abs(v * v - u * u) / 2, x = Math.min(c, Math.max(a, yp)); return s + w * (f(a - yp, x - yp) + f(x - yp, c - yp)); }, 0);
+    let J, kt; if (q.bentuk === 'persegi') { const r = jPersegi(Math.max(b, h), Math.min(b, h)); J = r.J; kt = r.k; }
+    else if (q.bentuk === 'boks') { const bm = b - tw, hm = h - tf; J = 4 * (bm * hm) ** 2 / (2 * bm / tf + 2 * hm / tw); }
+    else J = q.bentuk === 'wf' ? (2 * b * tf ** 3 + (h - 2 * tf) * tw ** 3) / 3 : (b * tf ** 3 + (h - tf) * tw ** 3) / 3;
+    const Q = y => P.reduce((s, [a, c, w]) => { const u = Math.max(a, y); return u < c ? s + w * ((c - yb) ** 2 - (u - yb) ** 2) / 2 : s; }, 0);
+    return { A, yb, ya: h - yb, H: h, B: b, Ix, Iy, Wa: Ix / (h - yb), Wb: Ix / yb, Zx, yp, J, kt, ix: Math.sqrt(Ix / A), iy: Math.sqrt(Iy / A), Q, lebar: y => (P.find(([a, c]) => y >= a - 1e-9 && y < c - 1e-9) || P.at(-1))[2], batas: P.slice(1).map(p => p[0]), pita: P };
+  }
+  // N tarik positif, M positif menarik serat bawah
+  function tegangan(p, { N, M, V }) {
+    const s = y => N / p.A - M * (y - p.yb) / p.Ix, tau = y => { const w = p.lebar(y); return w > 1e-6 ? Math.abs(V) * p.Q(y) / (p.Ix * w) : 0; };
+    const ys = [...Array(201).keys()].map(i => i / 200 * p.H).concat(p.yb, ...p.batas.map(y => [y - 1e-6, y + 1e-6])).sort((a, b) => a - b);
+    let m = { y: 0, v: 0 }; for (const y of ys) { const v = tau(y); if (v > m.v + 1e-12) m = { y, v }; }
+    return { s, tau, ys, atas: s(p.H), bawah: s(0), tmaks: m };
+  }
+  function mohr(sx, sy, t) {
+    const C = (sx + sy) / 2, R = Math.hypot((sx - sy) / 2, t), th = Math.atan2(2 * t, sx - sy) / 2 * 180 / PI;
+    return { C, R, s1: C + R, s2: C - R, th, ths: th - 45, putar: d => { const a = 2 * d * PI / 180, D = (sx - sy) / 2; return { sx: C + D * Math.cos(a) + t * Math.sin(a), sy: C - D * Math.cos(a) - t * Math.sin(a), t: -D * Math.sin(a) + t * Math.cos(a) }; } };
+  }
+  const vonMises = (s, t) => Math.sqrt(s * s + 3 * t * t);
+  // lendutan (mm) positif ke bawah; L, a, x mm; q N/mm; P N; momen positif menarik serat bawah
+  function lendutan(k, { L, q, P, a, E, I }) {
+    const EI = E * I, b = L - a, S = {
+      'sr-q': { y: x => q * x * (L ** 3 - 2 * L * x * x + x ** 3) / (24 * EI), m: x => q * x * (L - x) / 2, x: L / 2, RA: q * L / 2, RB: q * L / 2 },
+      'sr-p': { y: x => P * b / (6 * L * EI) * ((L * L - b * b) * x - x ** 3 + (x > a ? L / b * (x - a) ** 3 : 0)), m: x => x <= a ? P * b * x / L : P * a * (L - x) / L, x: a >= b ? Math.sqrt((L * L - b * b) / 3) : L - Math.sqrt((L * L - a * a) / 3), RA: P * b / L, RB: P * a / L },
+      'jb-q': { y: x => q * x * x * (6 * L * L - 4 * L * x + x * x) / (24 * EI), m: x => -q * (L - x) ** 2 / 2, x: L, RA: q * L, RB: 0 },
+      'jb-p': { y: x => P * x * x * (3 * L - x) / (6 * EI), m: x => -P * (L - x), x: L, RA: P, RB: 0 },
+      'jj-q': { y: x => q * x * x * (L - x) ** 2 / (24 * EI), m: x => q * L * x / 2 - q * L * L / 12 - q * x * x / 2, x: L / 2, RA: q * L / 2, RB: q * L / 2 },
+      'jj-p': { y: x => { x = Math.min(x, L - x); return P * x * x * (3 * L - 4 * x) / (48 * EI); }, m: x => P * Math.min(x, L - x) / 2 - P * L / 8, x: L / 2, RA: P / 2, RB: P / 2 },
+      'jr-q': { y: x => q * x * x * (3 * L * L - 5 * L * x + 2 * x * x) / (48 * EI), m: x => 5 * q * L * x / 8 - q * L * L / 8 - q * x * x / 2, x: L * (15 - Math.sqrt(33)) / 16, RA: 5 * q * L / 8, RB: 3 * q * L / 8 }
+    }[k];
+    const xs = [...Array(201).keys()].map(i => i / 200 * L).concat(k === 'sr-p' ? a : [], k === 'jr-q' ? 5 * L / 8 : []); let M = 0, xM = 0; for (const x of xs) if (Math.abs(S.m(x)) > Math.abs(M) + 1e-9) { M = S.m(x); xM = x; }
+    return { ...S, d: S.y(S.x), M, xM };
+  }
+  function tekuk({ E, fy, I, A, K, L }) { const Pcr = PI * PI * E * I / (K * L) ** 2, i = Math.sqrt(I / A), lam = K * L / i, batas = PI * Math.sqrt(E / fy); return { Pcr, i, lam, batas, scr: Pcr / A, Py: fy * A, euler: lam >= batas, P: Math.min(Pcr, fy * A) }; }
+  function puntir(q, p, { T, L, G }) {
+    const sudut = T * L / (G * p.J); let tau;
+    if (q.bentuk === 'bulat' || q.bentuk === 'pipa') tau = T * q.D / 2 / p.J; else if (q.bentuk === 'persegi') tau = T * Math.min(q.b, q.h) / p.J * p.kt;
+    else if (q.bentuk === 'boks') tau = T / (2 * (q.b - q.tw) * (q.h - q.tf) * Math.min(q.tw, q.tf)); else tau = T * Math.max(q.tw, q.tf) / p.J;
+    return { tau, sudut };
+  }
+  return { penampang, tegangan, mohr, vonMises, lendutan, tekuk, puntir };
+})();
+if (typeof module !== 'undefined') module.exports = Mekanika;
+</script>
+<script>
+// Penulis PDF kecil: A4, huruf standar Helvetica dan Symbol, gambar vektor dari SVG.
+const Pdf = (() => {
+  const W = 595.28, H = 841.89, L = 62, R = 50, CW = W - L - R;
+  const w1 = '278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
+  const w2 = '278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'.split(' ').map(Number);
+  const win = { '½': [189, 834], '·': [183, 278], '²': [178, 333], '³': [179, 333], '±': [177, 584], '×': [215, 584], '–': [150, 556], '—': [151, 1000], '’': [146, 222], '‘': [145, 222], '“': [147, 333], '”': [148, 333], '‰': [137, 1000], '°': [176, 400], '…': [133, 1000], '•': [149, 350], '¼': [188, 834], '¹': [185, 333], 'Ø': [216, 778] };
+  const sym = { '√': [214, 549], 'τ': [116, 439], 'δ': [100, 494], 'α': [97, 631], 'ω': [119, 686], 'π': [112, 549], '−': [45, 549], '≤': [163, 549], '≥': [179, 549], 'Σ': [83, 592], 'σ': [115, 603], 'ε': [101, 439], 'Δ': [68, 612], '∫': [242, 274], 'φ': [102, 521], 'β': [98, 549], 'λ': [108, 549], 'ρ': [114, 549], 'ψ': [121, 686], 'ν': [110, 521], 'θ': [113, 521], '∞': [165, 713], '≈': [187, 549] };
+  const glyph = (ch, b) => {
+    const c = ch.codePointAt(0);
+    if (sym[ch]) return ['S', ...sym[ch]];
+    const su = { '⁴': 52, '⁶': 54, '⁰': 48, 'ⁿ': 110, 'ᵏ': 107, '⁻': 45, '⁵': 53, '⁷': 55, '⁸': 56, '⁹': 57 }[ch]; if (su) return ['U', su, 340];
+    const dn = { '₁': 49, '₂': 50, 'ₑ': 101 }[ch]; if (dn) return ['V', dn, 345]; if (ch === '\u0304') return ['M', 175, 0];
+    if (c >= 32 && c < 127) return [b ? 'B' : 'F', c, (b ? w2 : w1)[c - 32]];
+    if (win[ch]) return [b ? 'B' : 'F', ...win[ch]];
+    if (c === 160) return ['F', 32, 278];
+    return c > 160 && c < 256 ? [b ? 'B' : 'F', c, 556] : [b ? 'B' : 'F', 63, 556];
+  };
+  const urai = t => [...t.normalize('NFC').replace(/ȳ/g, 'y\u0304').replace(/⅔/g, '2/3').replace(/⅓/g, '1/3').replace(/⅕/g, '1/5')];
+  const width = (t, z, b) => urai(t).reduce((s, c) => s + glyph(c, b)[2], 0) * z / 1000;
+  const n = v => String(Math.round(v * 1000) / 1000);
+  const rgb = c => c.map(v => n(v / 255)).join(' ');
+  const INK = [16, 32, 46], RED = [196, 22, 42], PRI = [11, 90, 150], MUT = [82, 99, 114], WHITE = [255, 255, 255];
+  // operator teks pada (x, y); s = -1 bila sumbu y terbalik (di dalam gambar)
+  function text(t, x, y, z, o = {}) {
+    const s = o.flip ? -1 : 1; let out = 'BT ' + (o.halo ? `1 Tr ${rgb(WHITE)} RG ${n(o.halo)} w 1 j ` : `0 Tr ${rgb(o.col || INK)} rg `), run = '', f = null, x0 = x;
+    const flush = () => { if (run) out += `/${f === 'U' || f === 'V' || f === 'M' ? 'F' : f} ${n(f === 'U' || f === 'V' ? z * .62 : z)} Tf 1 0 0 ${s} ${n(f === 'M' ? x0 - z * .417 : x0)} ${n(f === 'U' ? y + s * z * .36 : f === 'V' ? y - s * z * .14 : y)} Tm (${run}) Tj `; run = ''; x0 = x; };
+    for (const ch of urai(t)) { const [g, c, w] = glyph(ch, o.b); if (g !== f) { flush(); f = g; } run += c === 40 || c === 41 || c === 92 ? '\\' + String.fromCharCode(c) : String.fromCharCode(c); x += w * z / 1000; }
+    flush(); return out + 'ET\n';
+  }
+  class Doc {
+    constructor(head) { this.pages = []; this.gs = new Map(); this.imgs = []; this.head = head; this.add(); }
+    add() { this.c = []; this.pages.push(this.c); this.y = H - 45; this.head(this, this.pages.length); this.top = this.y; }
+    need(h) { if (this.y - h < 52 && this.y < this.top - 1) this.add(); }
+    op(s) { this.c.push(s); }
+    text(t, x, y, z, o) { this.op(text(t, x, y, z, o)); }
+    line(x1, y1, x2, y2, w = .7, c = INK) { this.op(`${rgb(c)} RG ${n(w)} w ${n(x1)} ${n(y1)} m ${n(x2)} ${n(y2)} l S\n`); }
+    alpha(a) { const k = n(a); if (!this.gs.has(k)) this.gs.set(k, 'G' + this.gs.size); return `/${this.gs.get(k)} gs `; }
+    // baris = [{t, b, sub, col}], dibungkus per kata
+    wrap(runs, z, w) {
+      const lines = [[]]; let x = 0;
+      for (const r of runs) for (const t of r.t.split(/( +)/)) {
+        if (!t) continue; const q = r.sub ? z * .72 : z, k = width(t, q, r.b);
+        const prev = lines.at(-1).at(-1);
+        if (x + k > w && x > 0 && !(r.sub) && (!prev || / $/.test(prev.t) || /^ /.test(t))) { lines.push([]); x = 0; if (/^ +$/.test(t)) continue; }
+        lines.at(-1).push({ ...r, t, x, q }); x += k;
+      }
+      return lines;
+    }
+    para(runs, { z = 10, x = L, w = CW - (x - L), gap = 3, lead = 1.38 } = {}) {
+      for (const ln of this.wrap(runs, z, w)) { this.need(z * lead); this.y -= z * lead; for (const r of ln) this.text(r.t, x + r.x, this.y + (r.sub ? -z * .18 : 0), r.q, r); }
+      this.y -= gap;
+    }
+    heading(t, lv) { const z = lv === 2 ? 13 : 10.8; this.need(lv === 2 ? 105 : 52); this.y -= lv === 2 ? 11 : 6; this.para([{ t, b: true, col: lv === 2 ? PRI : INK }], { z, gap: lv === 2 ? 4 : 2 }); }
+    // rows: [{cells:[{runs, right}], head}]
+    table(rows, { z = 9, x = L } = {}) {
+      const nc = Math.max(...rows.map(r => r.cells.length)), len = runs => runs.reduce((s, r) => s + width(r.t, r.sub ? z * .72 : z, r.b), 0), cw = Array(nc).fill(0);
+      rows.forEach(r => r.cells.forEach((c, i) => cw[i] = Math.max(cw[i], len(c.runs) + 16)));
+      const tot = cw.reduce((a, b) => a + b, 0), lim = CW - (x - L), k = tot > lim ? lim / tot : Math.min(lim / tot, 1.7); cw.forEach((v, i) => cw[i] = v * k);
+      const sum = cw.reduce((a, b) => a + b, 0), hd = rows.find(r => r.head);
+      const put = r => {
+        const cells = r.cells.map((c, i) => this.wrap(c.runs.map(q => ({ ...q, b: q.b || r.head })), z, cw[i] - 10)), h = Math.max(...cells.map(c => c.length)) * z * 1.32 + 5;
+        if (this.y - h < 52) { this.add(); if (hd && r !== hd) put(hd); }
+        const y0 = this.y; if (r.head) this.op(`0.93 0.957 0.976 rg ${n(x)} ${n(y0 - h)} ${n(sum)} ${n(h)} re f\n`);
+        let cx = x; cells.forEach((ls, i) => { ls.forEach((ln, j) => { const e = ln.at(-1), lw = e ? e.x + width(e.t, e.q, e.b) : 0, dx = r.cells[i].right ? cw[i] - 6 - lw : 5; for (const q of ln) this.text(q.t, cx + dx + q.x, y0 - 2 - z * (.98 + j * 1.32) - (q.sub ? z * .18 : 0), q.q, q); }); cx += cw[i]; });
+        this.y -= h; this.line(x, this.y, x + sum, this.y, .4, [170, 184, 196]);
+      };
+      this.y -= 3; this.need(Math.min(rows.length, 4) * (z * 1.32 + 5)); rows.forEach(put); this.y -= 6;
+    }
+    // gambar vektor dari isi <svg>; 1 px = 0,75 pt sehingga 1 cm layar = 1 cm kertas
+    figure(svg, w, h, maks = 1) {
+      const k = Math.min(.75, CW / w, maks); this.need(h * k + 4); const x = L + (CW - w * k) / 2;
+      this.op(`q ${n(k)} 0 0 ${n(-k)} ${n(x)} ${n(this.y)} cm 0 0 ${n(w)} ${n(h)} re W n 1 J 1 j\n`);
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.innerHTML = svg; for (const c of el.children) this.shape(c);
+      this.op('Q\n'); this.y -= h * k + 6;
+    }
+    shape(e) {
+      const g = a => e.getAttribute(a), f = (a, d = 0) => g(a) === null ? d : parseFloat(g(a)), C = v => !v || v === 'none' ? null : { '--ink': INK, '--red': RED, '--pri': PRI, '--mut': MUT, '--bg': WHITE, '--g5': [188, 202, 213], '--g1': [227, 234, 239], '--line': [207, 217, 224], '--soft': WHITE, '--ok': PRI, '--ek': [168, 84, 0], '--bar': [11, 58, 94] }[v.slice(4, -1)] || INK;
+      if (g('visibility') === 'hidden') return;
+      if (e.tagName === 'g') {
+        this.op('q '); if (g('opacity') !== null) this.op(this.alpha(f('opacity', 1)));
+        for (const [, t, v] of (g('transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) { const p = v.split(/[ ,]+/).map(Number); if (t === 'translate') this.op(`1 0 0 1 ${n(p[0])} ${n(p[1] || 0)} cm `); if (t === 'scale') this.op(`${n(p[0])} 0 0 ${n(p[0])} 0 0 cm `); if (t === 'rotate') { const a = p[0] * Math.PI / 180; this.op(`${n(Math.cos(a))} ${n(Math.sin(a))} ${n(-Math.sin(a))} ${n(Math.cos(a))} 0 0 cm `); } }
+        for (const c of e.children) this.shape(c); this.op('Q\n'); return;
+      }
+      if (e.tagName === 'text') {
+        const t = e.textContent, z = 13, cl = g('class'), an = g('text-anchor'), x = f('x') - (an === 'middle' ? .5 : an === 'end' ? 1 : 0) * width(t, z, 0), col = { r: RED, b: PRI, m: MUT, d: MUT }[cl] || C((/fill:(var\(--[\w-]+\))/.exec(g('style') || '') || [])[1] || 'x');
+        this.op('q ' + text(t, x, f('y'), z, { flip: 1, halo: 3.5 }) + text(t, x, f('y'), z, { flip: 1, col }) + 'Q\n'); return;
+      }
+      let d = '';
+      const cir = (x, y, r) => { const q = r * .5523; return `${n(x + r)} ${n(y)} m ${n(x + r)} ${n(y + q)} ${n(x + q)} ${n(y + r)} ${n(x)} ${n(y + r)} c ${n(x - q)} ${n(y + r)} ${n(x - r)} ${n(y + q)} ${n(x - r)} ${n(y)} c ${n(x - r)} ${n(y - q)} ${n(x - q)} ${n(y - r)} ${n(x)} ${n(y - r)} c ${n(x + q)} ${n(y - r)} ${n(x + r)} ${n(y - q)} ${n(x + r)} ${n(y)} c h `; };
+      if (e.tagName === 'line') d = `${n(f('x1'))} ${n(f('y1'))} m ${n(f('x2'))} ${n(f('y2'))} l `;
+      if (e.tagName === 'circle') d = cir(f('cx'), f('cy'), f('r'));
+      if (e.tagName === 'polyline') d = g('points').trim().split(/\s+/).map((p, i) => p.split(',').map(v => n(+v)).join(' ') + (i ? ' l ' : ' m ')).join('');
+      if (e.tagName === 'rect') { const x = f('x'), y = f('y'), w = f('width'), h = f('height'), q = Math.min(f('rx'), w / 2, h / 2), t = q * .4477; d = q ? `${n(x + q)} ${n(y)} m ${n(x + w - q)} ${n(y)} l ${n(x + w - t)} ${n(y)} ${n(x + w)} ${n(y + t)} ${n(x + w)} ${n(y + q)} c ${n(x + w)} ${n(y + h - q)} l ${n(x + w)} ${n(y + h - t)} ${n(x + w - t)} ${n(y + h)} ${n(x + w - q)} ${n(y + h)} c ${n(x + q)} ${n(y + h)} l ${n(x + t)} ${n(y + h)} ${n(x)} ${n(y + h - t)} ${n(x)} ${n(y + h - q)} c ${n(x)} ${n(y + q)} l ${n(x)} ${n(y + t)} ${n(x + t)} ${n(y)} ${n(x + q)} ${n(y)} c h ` : `${n(x)} ${n(y)} ${n(w)} ${n(h)} re `; }
+      if (e.tagName === 'path') {
+        const T = g('d').match(/[MLHVAQZmlhvaqz]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || []; let i = 0, c = '', x = 0, y = 0, xm = 0, ym = 0; const N = () => parseFloat(T[i++]);
+        while (i < T.length) {
+          if (/[a-z]$/i.test(T[i]) && T[i].length === 1) c = T[i++];
+          if (c === 'Z' || c === 'z') { d += 'h '; x = xm; y = ym; continue; }
+          if (c === 'Q' || c === 'q') { const a = c === 'q' ? x : 0, b = c === 'q' ? y : 0, p = N() + a, q = N() + b, X = N() + a, Y = N() + b; d += `${n(x + (p - x) * 2 / 3)} ${n(y + (q - y) * 2 / 3)} ${n(X + (p - X) * 2 / 3)} ${n(Y + (q - Y) * 2 / 3)} ${n(X)} ${n(Y)} c `; x = X; y = Y; continue; }
+          if (c === 'A' || c === 'a') {
+            const r = N(); N(); N(); const lg = N(), sw = N(), X = N() + (c === 'a' ? x : 0), Y = N() + (c === 'a' ? y : 0), dx = X - x, dy = Y - y, q = Math.hypot(dx, dy), hh = Math.sqrt(Math.max(0, r * r - q * q / 4));
+            let best = null; for (const s of [1, -1]) { const ox = (x + X) / 2 - s * hh * dy / q, oy = (y + Y) / 2 + s * hh * dx / q, a = Math.atan2(y - oy, x - ox); let b = Math.atan2(Y - oy, X - ox) - a; if (sw && b < 0) b += 2 * Math.PI; if (!sw && b > 0) b -= 2 * Math.PI; if (hh < q * 1e-4 || (Math.abs(b) > Math.PI) === !!lg) best = [ox, oy, a, b]; }
+            if (best) for (let j = 1; j <= 24; j++) { const a = best[2] + best[3] * j / 24; d += `${n(best[0] + r * Math.cos(a))} ${n(best[1] + r * Math.sin(a))} l `; } x = X; y = Y; continue;
+          }
+          if (c === 'H') x = N(); else if (c === 'V') y = N(); else if (c === 'h') x += N(); else if (c === 'v') y += N(); else if (c === 'l' || c === 'm') { x += N(); y += N(); } else { x = N(); y = N(); }
+          d += `${n(x)} ${n(y)} ${c === 'M' || c === 'm' ? 'm' : 'l'} `; if (c === 'M' || c === 'm') { xm = x; ym = y; c = c === 'M' ? 'L' : 'l'; }
+        }
+      }
+      const fl = e.tagName === 'line' || g('fill') === 'none' ? null : C(g('fill') || 'x'), st = C(g('stroke')), fa = f('fill-opacity', 1), sa = f('stroke-opacity', 1); if (!fl && !st) return;
+      const dash = g('stroke-dasharray');
+      if (fl) this.op(`q ${fa < 1 ? this.alpha(fa) : ''}${rgb(fl)} rg ${d}${g('fill-rule') === 'evenodd' ? 'f*' : 'f'} Q\n`);
+      if (st) this.op(`q ${sa < 1 ? this.alpha(sa) : ''}${dash ? `[${dash}] 0 d ` : ''}${rgb(st)} RG ${n(f('stroke-width', 1))} w ${d}S Q\n`);
+    }
+    image(im, x, y, w, h) { let i = this.imgs.indexOf(im); if (i < 0) i = this.imgs.push(im) - 1; this.op(`q ${n(w)} 0 0 ${n(h)} ${n(x)} ${n(y)} cm /I${i} Do Q\n`); }
+    // logo pihak proyek berjajar di bawah kop; daftar = [[keterangan, gambar]]
+    pihak(daftar) {
+      const A = daftar.filter(d => d[1]); if (!A.length) return; const w = CW / A.length, h = 66, y = this.y + 5, g = [170, 184, 196];
+      A.forEach(([t, m], i) => { const s = Math.min((w - 24) / m.w, 42 / m.h), a = m.w * s, b = m.h * s, x = L + i * w; this.text(t, x + (w - width(t, 7.8)) / 2, y - 11, 7.8, { col: MUT }); this.image(m, x + (w - a) / 2, y - 16 - 23 - b / 2, a, b); if (i) this.line(x, y - 3, x, y - h + 3, .5, g); });
+      this.line(L, y - h, W - R, y - h, .6, g); this.y = y - h - 8;
+    }
+    save(title, foot) {
+      this.pages.forEach((c, i) => { const p = `Halaman ${i + 1} dari ${this.pages.length}`; c.push(`${rgb([170, 184, 196])} RG .5 w ${L} 42 m ${n(W - R)} 42 l S\n`, text(foot, L, 30, 8, { col: MUT }), text(p, W - R - width(p, 8), 30, 8, { col: MUT })); });
+      const out = [], off = []; let len = 0; const put = s => { const b = typeof s === 'string' ? Uint8Array.from(s, c => c.charCodeAt(0) & 255) : s; out.push(b); len += b.length; };
+      const obj = (i, ...p) => { off[i] = len; put(`${i} 0 obj\n`); p.forEach(put); put('\nendobj\n'); }, np = this.pages.length, G = [...this.gs], g0 = 7, i0 = g0 + G.length, p0 = i0 + this.imgs.length;
+      put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+      obj(1, '<</Type/Catalog/Pages 2 0 R/Lang(id)>>'); obj(2, `<</Type/Pages/Count ${np}/Kids[${this.pages.map((_, i) => p0 + 2 * i + ' 0 R').join(' ')}]>>`);
+      obj(3, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>'); obj(4, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'); obj(5, '<</Type/Font/Subtype/Type1/BaseFont/Symbol>>');
+      obj(6, `<</Title<FEFF${[...Array(title.length).keys()].map(i => title.charCodeAt(i).toString(16).padStart(4, '0')).join('')}>/Producer(MWStructure)>>`);
+      G.forEach(([a], i) => obj(g0 + i, `<</Type/ExtGState/ca ${a}/CA ${a}>>`));
+      this.imgs.forEach((m, i) => obj(i0 + i, `<</Type/XObject/Subtype/Image/Width ${m.w}/Height ${m.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${m.data.length}>>stream\n`, m.data, '\nendstream'));
+      const res = `<</Font<</F 3 0 R/B 4 0 R/S 5 0 R>>/ExtGState<<${G.map(([, k], i) => `/${k} ${g0 + i} 0 R`).join('')}>>/XObject<<${this.imgs.map((_, i) => `/I${i} ${i0 + i} 0 R`).join('')}>>>>`;
+      this.pages.forEach((c, i) => { const s = c.join(''); obj(p0 + 2 * i, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources${res}/Contents ${p0 + 2 * i + 1} 0 R>>`); obj(p0 + 2 * i + 1, `<</Length ${s.length}>>stream\n`, s, '\nendstream'); });
+      const x = len; put(`xref\n0 ${off.length}\n0000000000 65535 f \n` + off.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<</Size ${off.length}/Root 1 0 R/Info 6 0 R>>\nstartxref\n${x}\n%%EOF\n`);
+      return new Blob(out, { type: 'application/pdf' });
+    }
+  }
+  const PIHAK = [['owner', 'Pemilik proyek (owner)'], ['konsultan', 'Konsultan'], ['kontraktor', 'Kontraktor']];
+  // data URL JPEG menjadi gambar PDF, dan berkas pilihan pengguna menjadi data URL JPEG paling besar 500 px
+  async function muat(u) { if (!u) return null; const i = new Image(); i.src = u; await i.decode(); return { w: i.naturalWidth, h: i.naturalHeight, data: Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0)) }; }
+  async function kecilkan(berkas) { const u = URL.createObjectURL(berkas), i = new Image(); try { i.src = u; await i.decode(); const k = Math.min(1, 500 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.max(1, i.width * k | 0); c.height = Math.max(1, i.height * k | 0); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .92); } finally { URL.revokeObjectURL(u); } }
+  const sahLogo = o => Object.fromEntries(PIHAK.map(([k]) => [k, typeof o?.[k] === 'string' && o[k].startsWith('data:image/jpeg;base64,') ? o[k] : null]));
+  const muatPihak = o => Promise.all(PIHAK.map(async ([k, t]) => [t, await muat(o[k])]));
+  // isian tiga logo: berkas, pratinjau, dan tombol hapus
+  function isianPihak(wadah, ambil, ubah, galat) {
+    wadah.innerHTML = PIHAK.map(([k, t]) => `<div class="pk"><label><span>Logo ${k}</span><input type="file" data-l="${k}" accept="image/png,image/jpeg,image/webp"></label><div class="lgp" hidden><img alt="Logo ${k}"><button type="button" data-h="${k}">Hapus</button></div></div>`).join('');
+    const tampil = () => { const o = ambil(); for (const [k] of PIHAK) { const i = wadah.querySelector(`[data-l="${k}"]`).closest('.pk'), g = i.querySelector('.lgp'); g.hidden = !o[k]; if (o[k]) g.querySelector('img').src = o[k]; else i.querySelector('input').value = ''; } };
+    wadah.onchange = async e => { const k = e.target.dataset.l, f = e.target.files?.[0]; if (!k || !f) return; try { ubah(k, await kecilkan(f)); galat(''); } catch { galat('Berkas logo tidak bisa dibaca. Pakai PNG atau JPG.'); } tampil(); };
+    wadah.onclick = e => { const k = e.target.dataset.h; if (k) { ubah(k, null); tampil(); } }; return tampil;
+  }
+  return { PIHAK, muat, kecilkan, sahLogo, muatPihak, isianPihak, Doc, width, W, H, L, R, CW, INK, PRI, MUT, RED };
+})();
+// Laporan PDF A4 berkop untuk halaman kalkulator. Penulis PDF-nya (Pdf) diambil dari index.html saat dirakit.
+const LaporanPdf = (() => {
+  const KF = ['inst', 'unit', 'alamat', 'proyek', 'nomor', 'oleh', 'cek'], KK = 'statika-kop-1'; // kop sama dengan kalkulator statika
+  const L = [['inst', 'Instansi atau perusahaan', 90, 1], ['unit', 'Fakultas, bagian, atau divisi', 110, 1], ['alamat', 'Alamat dan kontak', 140, 1], ['judul', 'Judul laporan', 110, 1], ['proyek', 'Proyek atau tugas', 80], ['nomor', 'Nomor atau NIM', 50], ['oleh', 'Disusun oleh', 60], ['cek', 'Diperiksa oleh', 60], ['tgl', 'Tanggal', 40]];
+  const bacaKop = () => { try { return JSON.parse(localStorage.getItem(KK) || '{}') || {}; } catch { return {}; } };
+  // isi HTML menjadi baris teks bergaya
+  function runs(el, dasar = {}) { const R = [[]], go = (e, s) => { for (const c of e.childNodes) if (c.nodeType === 3) { const t = c.data.replace(/\s+/g, ' '); if (t && (t !== ' ' || R.at(-1).length)) R.at(-1).push({ t, ...s }); } else if (c.nodeType === 1) { if (c.tagName === 'BR') { R.push([]); continue; } go(c, { ...s, b: s.b || c.tagName === 'B', sub: s.sub || c.tagName === 'SUB' }); } }; go(el, dasar); return R.filter(l => l.length); }
+  const html = (t, d) => { const e = document.createElement('div'); e.innerHTML = t; return runs(e, d).flat(); };
+  const baris = t => [...t.rows].map(r => ({ head: !!r.querySelector('th'), cells: [...r.cells].map(c => ({ runs: runs(c, c.classList.contains('no') ? { b: true, col: Pdf.RED } : c.classList.contains('ya') ? { b: true, col: Pdf.PRI } : {}).flat(), right: c.classList.contains('n') })) }));
+  // legenda dibagi dua kolom berdampingan supaya hemat halaman
+  const duaKolom = R => { const [k, ...B] = R, n = Math.ceil(B.length / 2), kosong = k.cells.map(() => ({ runs: [] })); if (B.length < 8) return R; return [{ head: true, cells: [...k.cells, ...k.cells] }, ...Array.from({ length: n }, (_, i) => ({ cells: [...B[i].cells, ...(B[n + i]?.cells || kosong)] }))]; };
+  async function buat({ judul, k, utama, pesan, gambar, langkah, logo, lp }) {
+    const P = Pdf, mid = (P.L + P.W - P.R) / 2; const im = await P.muat(logo), lh = await P.muatPihak(lp);
+    const muat = (D, t, x, y, z, b, w, tengah) => { while (z > 6 && P.width(t, z, b) > w) z -= .25; D.text(t, tengah ? x - P.width(t, z, b) / 2 : x, y, z, { b }); };
+    const D = new P.Doc((D, n) => { if (n > 1 && !k.tiap) { D.text(judul, P.L, D.y, 8.5, { col: P.MUT }); D.line(P.L, D.y - 6, P.W - P.R, D.y - 6, .5, [170, 184, 196]); D.y -= 16; return; }
+      const T = [[(k.inst || '').toUpperCase(), 14.5, 1], [k.unit || '', 11.5, 1], [k.alamat || '', 8.8, 0]].filter(t => t[0].trim()); if (!T.length && !im) { D.y += 8; D.pihak(lh); return; }
+      let lw = 0; const top = D.y + 10, th = T.reduce((s, t) => s + t[1] * 1.32, 0), bh = Math.max(th, im ? 58 : 0); if (im) { const s = Math.min(78 / im.w, 58 / im.h); lw = im.w * s; D.image(im, P.L, top - bh / 2 - im.h * s / 2, lw, im.h * s); }
+      let y = top - (bh - th) / 2; const w = P.CW - (lw ? 2 * lw + 20 : 0); for (const [t, z, b] of T) { y -= z * 1.05; muat(D, t, mid, y, z, b, w, 1); y -= z * .27; } D.y = top - bh - 7; D.line(P.L, D.y, P.W - P.R, D.y, 2); D.line(P.L, D.y - 2.8, P.W - P.R, D.y - 2.8, .6); D.y -= 12; D.pihak(lh); });
+    D.y -= 20; muat(D, judul, mid, D.y, 15, 1, P.CW, 1); D.y -= 12;
+    for (const [a, b] of [['Proyek / tugas', k.proyek], ['Nomor / NIM', k.nomor], ['Disusun oleh', k.oleh], ['Diperiksa oleh', k.cek], ['Tanggal', k.tgl]]) if ((b || '').trim()) { D.y -= 13.5; D.text(a, P.L, D.y, 9.8, {}); D.text(':', P.L + 82, D.y, 9.8, {}); muat(D, b, P.L + 90, D.y, 9.8, 0, P.CW - 90); } D.y -= 6;
+    const S = (t, right, d) => ({ runs: html(t, d), right });
+    D.heading('Hasil', 2); D.table(utama.map(([n, l]) => ({ cells: [S(l), S(n, 1, { b: true })] })));
+    for (const [j, t] of pesan) D.para([{ t: j === 'x' ? '× ' : '• ', b: true, col: j === 'x' ? P.RED : P.PRI }, ...html(t, j === 'x' ? { col: P.RED } : {})], { z: 9.4, gap: 1.5 });
+    // gambar pertama dikecilkan sampai 70% supaya muat di sisa halaman; bila tetap tidak muat, ditaruh setelah bagian pertama langkah
+    const ada = gambar.length > 0, k0 = ada ? Math.min(.75, P.CW / gambar[0].w) : 0, muatK = () => (D.y - 52 - 48) / gambar[0].h; let sudah = !ada, bagian = 0;
+    const taruh = () => { sudah = true; const k = muatK(); if (k < .7 * k0) D.need(1e4); D.heading('Gambar', 2); gambar.forEach((g, i) => D.figure(g.svg, g.w, g.h, i ? 1 : Math.min(k0, k < .7 * k0 ? 1 : k))); }; if (ada && muatK() >= .7 * k0) taruh();
+    const w = document.createElement('div'); w.innerHTML = langkah; for (const e of w.children) { const c = e.classList; if (e.tagName === 'H2' && bagian++ && !sudah) taruh(); if (e.tagName === 'H2') D.heading(e.textContent, 2); else if (e.tagName === 'DIV') D.table(e.querySelector('.lg') ? duaKolom(baris(e.querySelector('table'))) : baris(e.querySelector('table')), { z: e.querySelector('.lg') ? 8 : 8.8 }); else for (const l of runs(e, c.contains('h') ? { b: true, col: P.PRI } : c.contains('r') ? { col: P.MUT } : {})) D.para(l, { gap: 1.5 }); }
+    if (!sudah) taruh(); return D.save(judul, judul);
+  }
+  let logo = null, lp = Pdf.sahLogo(), data = null; const dlg = document.createElement('dialog'); dlg.setAttribute('aria-labelledby', 'pdj');
+  dlg.innerHTML = `<form method="dialog"><h2 id="pdj">Simpan PDF A4</h2><div class="kf">${L.map(([k, l, m, w]) => `<label${w ? ' class="l"' : ''}><span>${l}</span><input id="kp-${k}" maxlength="${m}" autocomplete="off"></label>`).join('')}<label class="l"><span>Logo instansi (PNG atau JPG)</span><input type="file" id="kp-logo" accept="image/png,image/jpeg,image/webp"></label><div class="l lgo" hidden><img id="kp-im" alt="Logo pada kop"><button type="button" id="kp-rm">Hapus logo</button></div><div class="l" id="kp-pihak"></div><label class="l ck2"><input type="checkbox" id="kp-tiap"><span>Kop di tiap halaman</span></label></div><p id="kp-msg" role="status"></p><div class="ak"><button type="button" class="p" id="kp-ok">Unduh PDF</button><button type="button" id="kp-no">Tutup</button></div></form>`; document.body.append(dlg);
+  const $ = i => dlg.querySelector('#kp-' + i), tampilLogo = () => { dlg.querySelector('.lgo').hidden = !logo; if (logo) $('im').src = logo; };
+  const nilai = () => ({ ...Object.fromEntries(KF.map(k => [k, $(k).value])), tiap: $('tiap').checked }), simpan = () => { const o = { ...bacaKop(), ...nilai(), logo, lp }; try { localStorage.setItem(KK, JSON.stringify(o)); } catch { try { localStorage.setItem(KK, JSON.stringify({ ...o, logo: null, lp: null })); } catch {} } };
+  const tampilPihak = Pdf.isianPihak($('pihak'), () => lp, (k, u) => { lp[k] = u; simpan(); }, t => { $('msg').textContent = t; });
+  dlg.addEventListener('input', simpan); $('no').onclick = () => dlg.close(); $('rm').onclick = () => { logo = null; $('logo').value = ''; tampilLogo(); simpan(); };
+  $('logo').onchange = async e => { const q = e.target.files[0]; if (!q) return; try { logo = await Pdf.kecilkan(q); $('msg').textContent = ''; tampilLogo(); simpan(); } catch { $('msg').textContent = 'Berkas logo tidak bisa dibaca. Pakai PNG atau JPG.'; } };
+  const unduh = async () => { const b = $('ok'), judul = $('judul').value.trim() || data.judul; b.disabled = true; $('msg').textContent = 'Membuat PDF…'; try { const B = await buat({ ...data, judul, k: { ...nilai(), tgl: $('tgl').value }, logo, lp }), nm = (judul.replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ +/g, ' ').trim() || 'Laporan') + '.pdf', a = document.createElement('a'); a.href = URL.createObjectURL(B); a.download = nm; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); $('msg').textContent = 'PDF siap: ' + nm; } catch (e) { console.error(e); $('msg').textContent = 'PDF tidak jadi dibuat. Coba tekan Unduh PDF lagi.'; } finally { b.disabled = false; } };
+  $('ok').onclick = unduh; dlg.querySelector('form').addEventListener('submit', e => { e.preventDefault(); unduh(); });
+  return { buka(d) { data = d; const o = bacaKop(); for (const k of KF) $(k).value = typeof o[k] === 'string' ? o[k] : ''; $('tiap').checked = !!o.tiap; logo = /^data:image\/jpeg;base64,/.test(o.logo || '') ? o.logo : null; lp = Pdf.sahLogo(o.lp); $('judul').value = d.judul; $('tgl').value = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); $('msg').textContent = ''; tampilLogo(); tampilPihak(); dlg.showModal(); } };
+})();
+</script>
+<script>
+// Kerangka bersama halaman kalkulator: isian, hasil langsung, langkah hitungan, simpan otomatis.
+const F = (v, d = 2) => { if (!Number.isFinite(v)) return '∞'; const r = Math.abs(v) < .5 * 10 ** -d ? 0 : v; return r.toLocaleString('id-ID', { maximumFractionDigits: d, useGrouping: false }).replace('-', '−'); };
+const G = (v, d = 3) => Math.abs(v) >= 1e6 ? F(v / 1e6, d) + '·10⁶' : F(v, Math.abs(v) >= 1e3 ? 1 : d); // angka besar
+const S = v => v < 0 ? '(' + F(v, 3) + ')' : F(v, 3);
+const tx = (x, y, t, c = '--ink', a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:var(${c});paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round">${t}</text>`;
+const gr = (a, b, c, d, k = '--ink', w = 2, x = '') => `<path d="M${a} ${b}L${c} ${d}" stroke="var(${k})" stroke-width="${w}" fill="none" ${x}/>`;
+const pn = (a, b, c, d, k = '--red', w = 2.6) => { const L = Math.hypot(c - a, d - b) || 1, u = (c - a) / L, v = (d - b) / L; return gr(a, b, c - u * 8, d - v * 8, k, w) + `<path d="M${c} ${d}L${c - u * 11 - v * 5} ${d - v * 11 + u * 5}L${c - u * 11 + v * 5} ${d - v * 11 - u * 5}Z" fill="var(${k})"/>`; };
+const ukur = (a, b, y, t) => gr(a, y, b, y, '--mut', 1) + gr(a - 4, y + 4, a + 4, y - 4, '--mut', 1.6) + gr(b - 4, y + 4, b + 4, y - 4, '--mut', 1.6) + tx((a + b) / 2, y - 6, t, '--mut');
+const ukurV = (a, b, x, t) => gr(x, a, x, b, '--mut', 1) + gr(x - 4, a + 4, x + 4, a - 4, '--mut', 1.6) + gr(x - 4, b + 4, x + 4, b - 4, '--mut', 1.6) + `<g transform="translate(${x - 7} ${(a + b) / 2}) rotate(-90)">${tx(0, 0, t, '--mut')}</g>`;
+// tabel uraian penampang per bagian terhadap sumbu x; B = [{n, A, y, i}] dalam mm, cm = tampil dalam cm
+function uraianBagian(B, cm) {
+  const k = cm ? 10 : 1, u = cm ? 'cm' : 'mm', f = x => cm ? F(x, Math.abs(x) < 1 ? 4 : 2) : G(x, 3), A = B.reduce((s, b) => s + b.A, 0), Ay = B.reduce((s, b) => s + b.A * b.y, 0), y = Ay / A, i = B.reduce((s, b) => s + b.i, 0), d = B.reduce((s, b) => s + b.A * (b.y - y) ** 2, 0), sel = L => L.map(x => `<td class="n">${x}</td>`).join('');
+  const html = `<div class="sc"><table><tr><th>Bagian</th>${['A (' + u + '²)', 'y (' + u + ')', 'A·y (' + u + '³)', 'I<sub>0</sub> (' + u + '⁴)', 'y − ȳ (' + u + ')', 'A·(y − ȳ)² (' + u + '⁴)'].map(t => `<th class="n">${t}</th>`).join('')}</tr>${B.map(b => `<tr><td>${b.n}</td>${sel([f(b.A / k ** 2), f(b.y / k), f(b.A * b.y / k ** 3), f(b.i / k ** 4), f((b.y - y) / k), f(b.A * (b.y - y) ** 2 / k ** 4)])}</tr>`).join('')}<tr><td><b>Jumlah</b></td>${sel([`<b>${f(A / k ** 2)}</b>`, '', `<b>${f(Ay / k ** 3)}</b>`, `<b>${f(i / k ** 4)}</b>`, '', `<b>${f(d / k ** 4)}</b>`])}</tr></table></div>`;
+  return { html, A, Ay, y, i, d, I: i + d, f, k, u };
+}
+// Simbol yang muncul di langkah hitungan: huruf atau huruf Yunani, dengan indeks bila ada
+const simbol = h => { const o = new Set(), t = h.replace(/<sub>(.*?)<\/sub>/g, '_$1_').replace(/<[^>]*>/g, ' ').replace(/&\w+;/g, ' ').replace(/\)_(\w+)_/g, ') Kr_$1_ '); for (const m of t.matchAll(/([A-Za-z\u0300-\u036f\u0233]+|[\u0370-\u03ff\u2113])(_[^_]*_)?('?)(\d?)/gu)) if (m[2] || !m[4]) o.add(m[1] + (m[2] || '') + m[3]); return o; };
+const legendaHtml = (L, h) => { const a = simbol(h), p = L.filter(x => a.has([...simbol(x[0])].at(-1)) && (!x[3] || x[3].test(h))); Alat.kurang = [...a].filter(s => (/_/.test(s) || /[\u0370-\u03ff]/.test(s)) && !/^[ΣΔπ]/.test(s) && !p.some(x => [...simbol(x[0])].at(-1) === s)); return p.length ? `<h2>Legenda rumus</h2><div class="sc"><table class="lg"><tr><th>Simbol</th><th>Arti</th><th>Satuan</th></tr>${p.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</table></div>` : ''; };
+function Alat({ kunci, tab, catatan, legenda = [] }) {
+  const $ = i => document.getElementById(i), semua = tab.flatMap(t => t.isian).filter(f => f.k), v = {}; let kini = tab[0], gbr = null, henti = null, akhir = null; const kn = document.createElement('div'); kn.id = 'kn'; $('gb').after(kn);
+  for (const f of semua) v[f.k] ??= f.d;
+  const sah = (f, x) => f.teks ? typeof x === 'string' && x.length < 3e5 : f.o ? f.o.some(o => String(o[0]) === String(x)) : typeof x === 'number' && Number.isFinite(x) && x >= (f.min ?? -1e12) && x <= (f.maks ?? 1e12) && (!f.bulat || Number.isInteger(x));
+  try { const s = JSON.parse(localStorage.getItem(kunci) || '{}'); for (const f of semua) if (sah(f, s[f.k])) v[f.k] = s[f.k]; } catch {}
+  const simpan = () => { try { localStorage.setItem(kunci, JSON.stringify(v)); } catch {} };
+  $('tab').innerHTML = tab.map(t => `<button role="tab" id="t-${t.id}" data-t="${t.id}">${t.nama}</button>`).join(''); $('ct').textContent = catatan;
+  const tampil = f => !f.bila || f.bila(v);
+  function isian() {
+    $('fm').innerHTML = kini.isian.map((f, i) => f.g ? `<h2 data-i="${i}">${f.g}</h2>` : f.teks ? `<div data-i="${i}" class="l tks"><label for="f-${f.k}"><span>${f.l}</span></label><textarea id="f-${f.k}" data-k="${f.k}" rows="${f.baris || 8}" spellcheck="false" wrap="off"></textarea><div class="tb"><label class="bk"><input type="file" data-b="${f.k}" accept=".txt,.csv,text/plain">Buka berkas</label><button type="button" data-f="${f.k}">Unduh format</button></div></div>` : `<label data-i="${i}" ${f.lebar ? 'class="l"' : ''}><span>${f.l}${f.u ? ` (${f.u})` : ''}</span>${f.o ? `<select id="f-${f.k}" data-k="${f.k}">${f.o.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select>` : `<input id="f-${f.k}" data-k="${f.k}" inputmode="decimal" autocomplete="off">`}</label>`).join('') + '<div class="ak"><button type="button" class="p" id="pdf">Simpan PDF</button><button type="button" id="cetak">Cetak</button><button type="button" id="ulang">Kembalikan contoh</button></div>';
+    for (const f of kini.isian) if (f.k) $('f-' + f.k).value = f.o || f.teks ? v[f.k] : String(+(+v[f.k]).toPrecision(10)).replace('.', ',');
+    $('cetak').onclick = () => print(); $('pdf').onclick = simpanPdf; $('ulang').onclick = () => { for (const f of kini.isian) if (f.k) v[f.k] = f.d; simpan(); isian(); hitung(); }; lihat();
+  }
+  const lihat = () => kini.isian.forEach((f, i) => { $('fm').querySelector(`[data-i="${i}"]`).hidden = !tampil(f); });
+  function hitung() {
+    henti?.(); henti = null; kn.innerHTML = ''; lihat(); let salah = null; for (const f of kini.isian) if (f.k && tampil(f)) { const e = $('f-' + f.k), b = e.getAttribute('aria-invalid') === 'true' || !sah(f, v[f.k]); if (b && !salah) salah = f; }
+    let r; try { r = salah ? { galat: `Periksa isian ${salah.l}${salah.min !== undefined ? `, paling kecil ${F(salah.min, 3)}` : ''}${salah.maks !== undefined ? `, paling besar ${F(salah.maks, 3)}` : ''}${salah.bulat ? ', bilangan bulat' : ''}.` } : kini.hitung(v); } catch (e) { console.error(e); r = { galat: 'Isian ini tidak bisa dihitung. Periksa ukurannya.' }; }
+    if (r.galat) { $('ky').hidden = true; $('ps').innerHTML = `<li class="x">${r.galat}</li>`; $('gb').innerHTML = $('lk').innerHTML = ''; gbr = akhir = null; return; }
+    $('ky').hidden = false; $('ky').innerHTML = r.utama.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(''); $('ps').innerHTML = (r.pesan || []).map(([k, t]) => `<li class="${k}">${t}</li>`).join('');
+    const lk = r.langkah.map(([j, ...b]) => `<h2>${j}</h2>` + b.filter(Boolean).map(t => t[0] === '<' && /^<(div|p)/.test(t) ? t : `<p>${t}</p>`).join('')).join(''); $('lk').innerHTML = lk + legendaHtml(kini.legenda || legenda, lk); gbr = r.gambar; akhir = r; lukis(); if (r.kendali) { kn.innerHTML = r.kendali.html; henti = r.kendali.pasang(kn, lukis); }
+  }
+  // data laporan PDF diambil dari hasil yang sedang tampil
+  function simpanPdf() {
+    if (!akhir) { $('ps').scrollIntoView({ block: 'center' }); return; }
+    const w = 640, G = (akhir.gambarPdf || (gbr ? [gbr] : [])).map(f => f(w)); LaporanPdf.buka({ judul: kini.laporan || document.querySelector('h1').textContent + ': ' + kini.nama, utama: akhir.utama, pesan: (akhir.pesan || []).filter(p => !/Geser garis di bawah|Geser gambar 3D/.test(p[1])), gambar: G.map(g => ({ w, h: g[0], svg: g[1] })), langkah: $('lk').innerHTML });
+  }
+  function lukis() { if (!gbr) return; const w = $('gb').clientWidth; if (!w) return; const [h, s] = gbr(w); $('gb').innerHTML = `<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="Gambar ${kini.nama}">${s}</svg>`; }
+  $('fm').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; const f = kini.isian.find(f => f.k === k); let x = e.target.value; if (f.teks) {} else if (!f.o) { x = x.trim().replace(',', '.').replace('−', '-'); x = /^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(x) ? Number(x) : NaN; } else x = f.o.find(o => String(o[0]) === x)[0];
+    const b = !sah(f, x); e.target.setAttribute('aria-invalid', b); if (!b) { v[k] = x; if (f.saat) { f.saat(v); if (f.o) { isian(); $('f-' + k).focus(); } else for (const g of kini.isian) if (g.k && g.k !== k && !g.o && !g.teks) { const q = $('f-' + g.k); q.value = String(+(+v[g.k]).toPrecision(10)).replace('.', ','); q.setAttribute('aria-invalid', false); } } simpan(); } hitung(); });
+  $('fm').addEventListener('change', async e => { const k = e.target.dataset.b, q = e.target.files?.[0]; if (!k || !q) return; const b = new Uint8Array(await q.arrayBuffer()), u16 = b[0] === 255 && b[1] === 254; v[k] = new TextDecoder(u16 ? 'utf-16le' : 'utf-8').decode(b).replace(/^\uFEFF/, '').slice(0, 299999); simpan(); isian(); hitung(); });
+  $('fm').addEventListener('click', e => { const k = e.target.dataset.f; if (!k) return; const f = kini.isian.find(f => f.k === k), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + (f.unduh || f.d).replace(/\r?\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' })); a.download = f.berkas; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); });
+  $('fm').addEventListener('submit', e => e.preventDefault());
+  function buka(id, gulir) { kini = tab.find(t => t.id === id) || tab[0]; for (const b of $('tab').children) b.setAttribute('aria-selected', b.dataset.t === kini.id); isian(); hitung(); if (gulir) $('t-' + kini.id).scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  $('tab').onclick = e => { const b = e.target.closest('button'); if (b) { buka(b.dataset.t, 1); try { history.replaceState(null, '', '#' + b.dataset.t); } catch {} } };
+  $('tab').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const i = (tab.indexOf(kini) + d + tab.length) % tab.length; $('t-' + tab[i].id).click(); $('t-' + tab[i].id).focus(); } };
+  addEventListener('hashchange', () => buka(location.hash.slice(1), 1)); const ro = new ResizeObserver(lukis); buka(location.hash.slice(1), 1); ro.observe($('gb'));
+}
+
+// Halaman kalkulator mekanika bahan
+{ const K = Mekanika, bulat = v => v.bentuk === 'bulat' || v.bentuk === 'pipa', tipis = v => ['wf', 'boks', 't'].includes(v.bentuk);
+const penampang = [{ g: 'Penampang' }, { k: 'bentuk', l: 'Bentuk', d: 'wf', lebar: 1, o: [['persegi', 'Persegi'], ['wf', 'Profil I atau WF'], ['boks', 'Kotak berongga'], ['t', 'Profil T'], ['bulat', 'Bulat pejal'], ['pipa', 'Pipa']] },
+  { k: 'b', l: 'Lebar b', u: 'mm', d: 200, min: 1, maks: 5000, bila: v => !bulat(v) }, { k: 'h', l: 'Tinggi h', u: 'mm', d: 300, min: 1, maks: 5000, bila: v => !bulat(v) },
+  { k: 'tw', l: 'Tebal badan t<sub>w</sub>', u: 'mm', d: 8, min: .5, maks: 1000, bila: tipis }, { k: 'tf', l: 'Tebal sayap t<sub>f</sub>', u: 'mm', d: 12, min: .5, maks: 1000, bila: tipis },
+  { k: 'D', l: 'Diameter luar D', u: 'mm', d: 200, min: 1, maks: 5000, bila: bulat }, { k: 't', l: 'Tebal t', u: 'mm', d: 8, min: .5, maks: 2000, bila: v => v.bentuk === 'pipa' }];
+const EB = { k: 'E', l: 'Modulus elastisitas E', u: 'MPa', d: 200000, min: 1, maks: 1e6 };
+// pilihan bahan mengisi E, G, angka Poisson, koefisien muai, dan tegangan batas
+const fcK = K => .83 * .0980665 * K, fcB = v => v.sat === 'k' ? fcK(v.Kb === 'x' ? v.Kx : v.Kb) : v.fcm === 'x' ? v.fcx : v.fcm, beton = v => v.bh === 'beton';
+const atur = v => { if (v.bh === 'lain') return; const b = beton(v), fc = fcB(v), bt = x => Math.round(x * 10) / 10; if (b && v.bentuk === 'wf' && v.tw === 8 && v.tf === 12) v.bentuk = 'persegi'; v.E = b ? bt(4700 * Math.sqrt(fc)) : 200000; v.nu = b ? .2 : .3; v.Gm = b ? bt(v.E / 2.4) : 77000; v.al = b ? 10 : 12; v.fy = b ? Math.round(fc * 100) / 100 : 240; };
+const bahan = [{ g: 'Bahan' }, { k: 'bh', l: 'Jenis bahan', d: 'baja', lebar: 1, saat: atur, o: [['baja', 'Baja'], ['beton', 'Beton'], ['lain', 'Bahan lain, isi sendiri']] }, { k: 'sat', l: 'Mutu dinyatakan dalam', d: 'k', saat: atur, bila: beton, o: [['k', 'K (kg/cm², kubus)'], ['mpa', "MPa (f<sub>c</sub>', silinder)".replace(/<.?sub>/g, '')]] }, { k: 'Kb', l: 'Mutu K', d: 250, saat: atur, bila: v => beton(v) && v.sat === 'k', o: [...[100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 400, 450, 500, 600].map(k => [k, 'K-' + k]), ['x', 'Isi sendiri']] }, { k: 'Kx', l: 'Nilai K', u: 'kg/cm²', d: 250, min: 50, maks: 1200, saat: atur, bila: v => beton(v) && v.sat === 'k' && v.Kb === 'x' },
+  { k: 'fcm', l: "Mutu f<sub>c</sub>'", d: 25, saat: atur, bila: v => beton(v) && v.sat === 'mpa', o: [...[15, 17, 20, 21, 25, 28, 30, 35, 40, 45, 50, 55, 60, 70, 80].map(k => [k, k + ' MPa']), ['x', 'Isi sendiri']] }, { k: 'fcx', l: "Nilai f<sub>c</sub>'", u: 'MPa', d: 25, min: 5, maks: 100, saat: atur, bila: v => beton(v) && v.sat === 'mpa' && v.fcm === 'x' }];
+const langkahBahan = v => { if (!beton(v)) return ['Bahan', v.bh === 'baja' ? `Baja, E = ${F(v.E)} MPa` : `Bahan lain, E = ${F(v.E)} MPa`]; const fc = fcB(v), K = v.Kb === 'x' ? v.Kx : v.Kb, E = Math.round(47000 * Math.sqrt(fc)) / 10; return ['Bahan', v.sat === 'k' ? `Beton K-${F(K)}: f<sub>c</sub>' = 0,83·0,0981·K = 0,83·0,0981·${F(K)} = <b>${F(fc, 2)} MPa</b>` : `Beton f<sub>c</sub>' = <b>${F(fc, 2)} MPa</b>, setara K-${F(fc / fcK(1), 0)}`, '<p class="r">Rumus: E = 4700·√f<sub>c</sub>\', beton berat normal (SNI 2847:2019 pasal 19.2.2.1)</p>', `E = 4700·√${F(fc, 2)} = <b>${F(E, 1)} MPa</b>`, Math.abs(v.E - E) > .11 ? `Isian E diubah sendiri menjadi ${F(v.E, 1)} MPa, dan nilai itu yang dipakai.` : null]; };
+const cek = v => v.bentuk === 'pipa' && 2 * v.t >= v.D ? 'Tebal pipa harus kurang dari setengah diameter.' : tipis(v) && ((v.bentuk === 't' ? v.tf : 2 * v.tf) >= v.h || (v.bentuk === 'boks' ? 2 * v.tw : v.tw) >= v.b) ? 'Tebal badan atau sayap terlalu besar untuk ukuran luarnya.' : null;
+const cm = (v, p) => p === 4 ? F(v / 1e4, 1) + ' cm⁴' : p === 3 ? F(v / 1e3, 1) + ' cm³' : F(v / 100, 2) + ' cm²';
+function bentuk(v, p, cx, y0, k, isi = '--pri') { // y0 = serat bawah di layar
+  const g = `fill="var(${isi})" fill-opacity=".22" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"`, Y = y => y0 - y * k;
+  if (bulat(v)) { const R = v.D / 2 * k, r = v.bentuk === 'pipa' ? R - v.t * k : 0, c = r => `M${cx - r} ${y0 - R}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`; return `<path fill-rule="evenodd" d="${c(R)}${r ? c(r) : ''}" ${g}/>`; }
+  const w = v.b * k / 2, t = v.tw * k / 2, f = v.tf, H = v.h; if (v.bentuk === 'persegi') return `<path d="M${cx - w} ${y0}H${cx + w}V${Y(H)}H${cx - w}Z" ${g}/>`;
+  if (v.bentuk === 'boks') return `<path fill-rule="evenodd" d="M${cx - w} ${y0}H${cx + w}V${Y(H)}H${cx - w}ZM${cx - w + 2 * t} ${Y(f)}H${cx + w - 2 * t}V${Y(H - f)}H${cx - w + 2 * t}Z" ${g}/>`;
+  if (v.bentuk === 't') return `<path d="M${cx - t} ${y0}H${cx + t}V${Y(H - f)}H${cx + w}V${Y(H)}H${cx - w}V${Y(H - f)}H${cx - t}Z" ${g}/>`;
+  return `<path d="M${cx - w} ${y0}H${cx + w}V${Y(f)}H${cx + t}V${Y(H - f)}H${cx + w}V${Y(H)}H${cx - w}V${Y(H - f)}H${cx - t}V${Y(f)}H${cx - w}Z" ${g}/>`;
+}
+const garisNetral = (cx, w, y) => gr(cx - w, y, cx + w, y, '--red', 1.6, 'stroke-dasharray="9 4 2 4"');
+function rumusPenampang(v, p) {
+  const { b, h, tw, tf, D, t } = v, d = D - 2 * t, ling = (n, D, s = 1) => ({ n, A: s * Math.PI * D * D / 4, y: v.D / 2, i: s * Math.PI * D ** 4 / 64 }), nm = v.bentuk === 't' ? ['Badan', 'Sayap'] : ['Sayap bawah', v.bentuk === 'boks' ? '2 badan' : 'Badan', 'Sayap atas'];
+  const B = v.bentuk === 'persegi' ? [{ n: 'Persegi', A: b * h, y: h / 2, i: b * h ** 3 / 12 }] : v.bentuk === 'bulat' ? [ling('Lingkaran', D)] : v.bentuk === 'pipa' ? [ling('Lingkaran luar', D), ling('Lubang', d, -1)] : p.pita.map(([a, c, w], i) => ({ n: nm[i], A: (c - a) * w, y: (a + c) / 2, i: w * (c - a) ** 3 / 12 })), u = uraianBagian(B), H = p.H, sama = Math.abs(H - 2 * u.y) < 1e-6;
+  const rumus = { persegi: ['A = b·h, I<sub>0</sub> = b·h³/12'], bulat: ['A = π·D²/4, I<sub>0</sub> = π·D⁴/64'], pipa: [`d = D − 2t = ${F(D)} − 2·${F(t)} = ${F(d)} mm; A = π·D²/4, I<sub>0</sub> = π·D⁴/64, lubang bertanda negatif`] }[v.bentuk] || ['Tiap bagian persegi: A = lebar·tinggi, I<sub>0</sub> = lebar·tinggi³/12'];
+  return [...rumus.map(t => `<p class="r">${t}</p>`), u.html, `A = ΣA = <b>${G(u.A)} mm²</b>`, `ȳ = Σ(A·y)/ΣA = ${G(u.Ay)}/${G(u.A)} = <b>${F(u.y, 2)} mm</b> dari serat bawah`, `I<sub>x</sub> = ΣI<sub>0</sub> + Σ[A·(y − ȳ)²] = ${G(u.i)} + ${G(u.d)} = <b>${G(u.I)} mm⁴</b>`, ...(sama ? [`W = I<sub>x</sub>/ȳ = ${G(u.I)}/${F(u.y, 2)} = <b>${G(u.I / u.y)} mm³</b>, sama untuk serat atas dan bawah`] : [`W atas = I<sub>x</sub>/(h − ȳ) = ${G(u.I)}/${F(H - u.y, 2)} = <b>${G(p.Wa)} mm³</b>`, `W bawah = I<sub>x</sub>/ȳ = ${G(u.I)}/${F(u.y, 2)} = <b>${G(p.Wb)} mm³</b>`]), ...(v.bentuk === 'persegi' ? [`I<sub>y</sub> = h·b³/12 = <b>${G(p.Iy)} mm⁴</b>`, `Z = b·h²/4 = <b>${G(p.Zx)} mm³</b>`] : v.bentuk === 'bulat' ? [`Z = D³/6 = <b>${G(p.Zx)} mm³</b>`, `J = 2·I = <b>${G(p.J)} mm⁴</b>`] : v.bentuk === 'pipa' ? [`Z = (D³ − d³)/6 = <b>${G(p.Zx)} mm³</b>`] : [`Z = ΣA·|y − y<sub>p</sub>| dengan garis netral plastis y<sub>p</sub> = ${F(p.yp, 2)} mm: <b>${G(p.Zx)} mm³</b>`])];
+}
+const LG = [['A', 'Luas penampang', 'mm²'], ['b', 'Lebar penampang', 'mm'], ['h', 'Tinggi penampang', 'mm'], ['D', 'Diameter luar', 'mm'], ['d', 'Diameter dalam pipa', 'mm'], ['t', 'Tebal di tempat yang ditinjau', 'mm'], ['y', 'Jarak dari serat bawah', 'mm'], ['ȳ', 'Letak titik berat dari serat bawah', 'mm'], ['y<sub>p</sub>', 'Letak garis netral plastis', 'mm'], ['I', 'Momen inersia', 'mm⁴'], ['I<sub>0</sub>', 'Momen inersia bagian terhadap titik beratnya sendiri', 'mm⁴'], ['I<sub>x</sub>', 'Momen inersia terhadap sumbu x', 'mm⁴'], ['I<sub>y</sub>', 'Momen inersia terhadap sumbu y', 'mm⁴'], ['W', 'Modulus penampang elastis', 'mm³'], ['Z', 'Modulus penampang plastis', 'mm³'], ['J', 'Tetapan puntir', 'mm⁴'], ['i', 'Jari-jari inersia', 'mm'], ['i<sub>x</sub>', 'Jari-jari inersia terhadap sumbu x', 'mm'], ['i<sub>y</sub>', 'Jari-jari inersia terhadap sumbu y', 'mm'], ["f<sub>c</sub>'", 'Kuat tekan beton, silinder', 'MPa'], ['f<sub>r</sub>', 'Modulus keruntuhan, batas retak beton', 'MPa'], ['f<sub>y</sub>', 'Tegangan leleh, atau tegangan batas bahan', 'MPa'], ['E', 'Modulus elastisitas', 'MPa'], ['G', 'Modulus geser', 'MPa'], ['ν', 'Angka Poisson', '–'], ['N', 'Gaya aksial, tarik positif', 'kN', /N\/A/], ['V', 'Gaya lintang', 'kN'], ['M', 'Momen lentur', 'kN·m'], ['Q', 'Momen statis bagian di atas atau di bawah titik tinjau', 'mm³'], ['A<sub>m</sub>', 'Luas yang dibatasi garis tengah dinding', 'mm²'], ['ε', 'Regangan', '–'], ['σ', 'Tegangan normal, tarik positif', 'MPa'], ['τ', 'Tegangan geser', 'MPa'], ['P', 'Gaya atau beban titik', 'kN'], ['q', 'Beban merata', 'kN/m'], ['L', 'Panjang atau bentang', 'mm'], ['a', 'Jarak beban dari tumpuan kiri', 'mm'], ['x', 'Jarak dari ujung kiri', 'm', /x =/], ['δ', 'Lendutan', 'mm'], ['ΔL', 'Perubahan panjang', 'mm'], ['ΔT', 'Perubahan suhu', '°C'], ['α', 'Koefisien muai', '1/°C'], ['K', 'Mutu beton kubus', 'kg/cm²', /·K =/]];
+const lg = (buang, tambah) => [...LG.filter(x => !buang.includes(x[0])), ...tambah];
+const kasus = [['sr-q', 'Sederhana, beban merata'], ['sr-p', 'Sederhana, beban titik'], ['jb-q', 'Kantilever, beban merata'], ['jb-p', 'Kantilever, beban di ujung'], ['jj-q', 'Jepit-jepit, beban merata'], ['jj-p', 'Jepit-jepit, beban di tengah'], ['jr-q', 'Jepit-rol, beban merata']];
+Alat({ kunci: 'mws-mekanika-2', legenda: LG, catatan: 'Berlaku untuk bahan elastis linear dan lendutan kecil. Untuk beton dipakai penampang utuh tanpa retak dan tanpa tulangan. Mutu K diubah ke fc\' dengan faktor bentuk 0,83. Kalkulator ini alat bantu belajar dan pemeriksaan awal, bukan pengganti perhitungan perencana. Isian hanya tersimpan di browser ini.', tab: [
+{ id: 'penampang', nama: 'Sifat penampang', isian: penampang, hitung(v) { const g = cek(v); if (g) return { galat: g }; const p = K.penampang(v);
+  return { utama: [[cm(p.A, 2), 'Luas A'], [cm(p.Ix, 4), 'Momen inersia I<sub>x</sub>'], [cm(p.Iy, 4), 'Momen inersia I<sub>y</sub>'], [cm(Math.min(p.Wa, p.Wb), 3), 'Modulus elastis W terkecil']],
+    gambar: w => { const H = 330, k = Math.min((w - 180) / p.B, 220 / p.H), cx = w / 2 + 14, y0 = H - 62; return [H, bentuk(v, p, cx, y0, k) + garisNetral(cx, p.B * k / 2 + 26, y0 - p.yb * k) + tx(cx + p.B * k / 2 + 32, y0 - p.yb * k + 5, 'x', '--red', 'start') + ukur(cx - p.B * k / 2, cx + p.B * k / 2, H - 22, F(p.B) + ' mm') + ukurV(y0 - p.H * k, y0, cx - p.B * k / 2 - 34, F(p.H) + ' mm')]; },
+    langkah: [['Rumus dan hitungan', ...rumusPenampang(v, p)], ['Jari-jari inersia dan tetapan puntir', `i<sub>x</sub> = √(I<sub>x</sub>/A) = √(${G(p.Ix)}/${G(p.A)}) = <b>${F(p.ix, 2)} mm</b>`, `i<sub>y</sub> = √(I<sub>y</sub>/A) = √(${G(p.Iy)}/${G(p.A)}) = <b>${F(p.iy, 2)} mm</b>`, `Faktor bentuk Z/W = ${G(p.Zx)}/${G(Math.min(p.Wa, p.Wb))} = <b>${F(p.Zx / Math.min(p.Wa, p.Wb), 3)}</b>`, `Tetapan puntir J = <b>${G(p.J)} mm⁴</b>`]] }; } },
+{ id: 'tegangan', nama: 'Tegangan lentur dan geser', isian: [{ g: 'Gaya dalam' }, { k: 'M', l: 'Momen M, positif menarik serat bawah', u: 'kN·m', d: 60, lebar: 1 }, { k: 'V', l: 'Gaya lintang V', u: 'kN', d: 80 }, { k: 'N', l: 'Aksial N, tarik +', u: 'kN', d: 0 }, { k: 'yc', l: 'Tinjau titik y dari bawah', u: 'mm', d: 100, min: 0, lebar: 1 }, ...bahan, { k: 'si', l: 'Tegangan izin', u: 'MPa', d: 160, min: .01, lebar: 1, bila: v => !beton(v) }, ...penampang], hitung(v) { const g = cek(v); if (g) return { galat: g }; const p = K.penampang(v); if (v.yc > p.H) return { galat: `Titik y paling tinggi ${F(p.H)} mm.` };
+  const N = v.N * 1e3, M = v.M * 1e6, V = v.V * 1e3, r = K.tegangan(p, { N, M, V }), mx = Math.max(Math.abs(r.atas), Math.abs(r.bawah)), s = r.s(v.yc), t = r.tau(v.yc), vm = Math.max(...r.ys.map(y => K.vonMises(r.s(y), r.tau(y)))), o = K.mohr(s, 0, t), Qm = p.Q(r.tmaks.y), wm = p.lebar(r.tmaks.y);
+  const j = q => q > 1e-9 ? 'tarik' : q < -1e-9 ? 'tekan' : 'nol';
+  return { utama: [[F(r.atas) + ' MPa', 'σ serat atas, ' + j(r.atas)], [F(r.bawah) + ' MPa', 'σ serat bawah, ' + j(r.bawah)], [F(r.tmaks.v) + ' MPa', 'τ terbesar'], [F(vm) + ' MPa', 'Tegangan ekuivalen von Mises']], pesan: beton(v) ? (() => { const fc = fcB(v), fr = .62 * Math.sqrt(fc), tk = -Math.min(r.atas, r.bawah, 0), tr = Math.max(r.atas, r.bawah, 0); return [[tk <= .45 * fc ? '' : 'x', `Tekan ${F(tk)} MPa ${tk <= .45 * fc ? 'tidak melebihi' : 'melebihi'} 0,45·f<sub>c</sub>' = ${F(.45 * fc)} MPa.`], [tr <= fr ? '' : 'x', `Tarik ${F(tr)} MPa ${tr <= fr ? 'belum melewati' : 'melewati'} batas retak f<sub>r</sub> = 0,62·√f<sub>c</sub>' = ${F(fr)} MPa${tr <= fr ? '.' : ', jadi beton retak dan hasil ini tidak berlaku lagi tanpa tulangan.'}`]]; })() : [[vm <= v.si ? '' : 'x', `Tegangan ekuivalen ${F(vm)} MPa ${vm <= v.si ? 'tidak melebihi' : 'melebihi'} tegangan izin ${F(v.si)} MPa.`]],
+    gambar: w => { const H = 340, kc = w < 560, k = Math.min(w * .24 / p.B, 230 / p.H), y0 = H - 40, x1 = w * .17 + 8, Y = y => y0 - y * k, xs = w * .49, xt = w * .76, ls = w * .13, lt = w * .15, a = ls / Math.max(mx, 1e-9), b = lt / Math.max(r.tmaks.v, 1e-9), P = f => r.ys.map(y => f(y) + ' ' + Y(y)).join('L');
+      let q = bentuk(v, p, x1, y0, k) + garisNetral(x1, p.B * k / 2 + 10, Y(p.yb)); q += gr(xs, Y(0) + 6, xs, Y(p.H) - 6) + `<path d="M${xs} ${Y(0)}L${P(y => xs + r.s(y) * a)}L${xs} ${Y(p.H)}Z" fill="var(--pri)" fill-opacity=".22" stroke="var(--pri)" stroke-width="2.4"/>`; const lb = (y, dy) => { const z = r.s(y), e = z >= 0 ? 1 : -1; return tx(Math.min(w * .64, Math.max(w * .36, xs + z * a)), Y(y) + dy, F(z), z >= 0 ? '--pri' : '--red'); }; q += lb(p.H, -10) + lb(0, 20);
+      q += gr(xt, Y(0) + 6, xt, Y(p.H) - 6) + `<path d="M${xt} ${Y(0)}L${P(y => xt + r.tau(y) * b)}L${xt} ${Y(p.H)}Z" fill="var(--red)" fill-opacity=".16" stroke="var(--red)" stroke-width="2.4"/>` + tx(xt + lt * .55, Y(p.H) - 10, 'maks ' + F(r.tmaks.v), '--red'); q += tx(x1, 22, 'Penampang') + tx(xs, 22, kc ? 'σ (MPa)' : 'Tegangan normal σ (MPa)') + tx(xt + lt / 2, 22, kc ? 'τ (MPa)' : 'Tegangan geser τ (MPa)') + gr(x1 - p.B * k / 2 - 6, Y(v.yc), xt + lt, Y(v.yc), '--mut', 1, 'stroke-dasharray="4 4"'); return [H, q]; },
+    langkah: [['Sifat penampang', `A = ${G(p.A)} mm², I<sub>x</sub> = ${G(p.Ix)} mm⁴, ȳ = ${F(p.yb, 2)} mm dari bawah`, `W atas = I<sub>x</sub>/(h − ȳ) = ${G(p.Wa)} mm³, W bawah = I<sub>x</sub>/ȳ = ${G(p.Wb)} mm³`],
+      ['Tegangan normal', '<p class="r">Rumus: σ = N/A ± M/W</p>', `σ atas = N/A − M/W atas = ${F(v.N)}·10³/${G(p.A)} − ${S(v.M)}·10⁶/${G(p.Wa)} = ${F(N / p.A, 3)} − ${S(M / p.Wa)}`, `<p class="h">σ atas = ${F(r.atas, 3)} MPa (${j(r.atas)})</p>`, `σ bawah = N/A + M/W bawah = ${F(N / p.A, 3)} + ${S(M / p.Wb)}`, `<p class="h">σ bawah = ${F(r.bawah, 3)} MPa (${j(r.bawah)})</p>`],
+      ['Tegangan geser terbesar', '<p class="r">Rumus: τ = V·Q/(I·t)</p>', `Di y = ${F(r.tmaks.y, 1)} mm: Q = ${G(Qm)} mm³, t = ${F(wm, 1)} mm`, `τ = ${F(Math.abs(v.V))}·10³·${G(Qm)}/(${G(p.Ix)}·${F(wm, 1)})`, `<p class="h">τ maks = ${F(r.tmaks.v, 3)} MPa = ${F(V ? r.tmaks.v / (Math.abs(V) / p.A) : 0, 3)}·V/A</p>`],
+      [`Titik y = ${F(v.yc, 1)} mm`, `σ = N/A − M·(y − ȳ)/I = ${F(N / p.A, 3)} − ${S(v.M)}·10⁶·${S(v.yc - p.yb)}/${G(p.Ix)} = <b>${F(s, 3)} MPa</b>`, `τ = V·Q/(I·t) = ${F(Math.abs(v.V))}·10³·${G(p.Q(v.yc))}/(${G(p.Ix)}·${F(p.lebar(v.yc), 1)}) = <b>${F(t, 3)} MPa</b>`, `Tegangan utama: σ₁ = ${F(o.s1, 3)} MPa, σ₂ = ${F(o.s2, 3)} MPa`, `<p class="h">σ ekuivalen = √(σ² + 3τ²) = ${F(K.vonMises(s, t), 3)} MPa</p>`], ...(beton(v) ? [['Batas tegangan beton', langkahBahan(v)[1], `Tekan: 0,45·f<sub>c</sub>' = ${F(.45 * fcB(v), 2)} MPa`, `Tarik: f<sub>r</sub> = 0,62·√f<sub>c</sub>' = ${F(.62 * Math.sqrt(fcB(v)), 2)} MPa`]] : [])] }; } },
+{ id: 'aksial', nama: 'Aksial dan suhu', isian: [{ g: 'Batang' }, { k: 'Pa', l: 'Gaya aksial P, tarik +', u: 'kN', d: 100 }, { k: 'La', l: 'Panjang L', u: 'm', d: 3, min: .001, maks: 1000 }, { k: 'Aa', l: 'Luas A', u: 'mm²', d: 1000, min: .1 }, { k: 'bx', l: 'Ukuran melintang', u: 'mm', d: 50, min: .1, lebar: 1 }, ...bahan, { ...EB, l: 'Modulus E' }, { k: 'nu', l: 'Angka Poisson ν', d: .3, min: 0, maks: .5 }, { g: 'Perubahan suhu' }, { k: 'dT', l: 'ΔT', u: '°C', d: 30 }, { k: 'al', l: 'Koefisien muai α', u: '10⁻⁶/°C', d: 12, min: 0, maks: 200 }, { k: 'uj', l: 'Kedua ujung', d: 'bebas', lebar: 1, o: [['bebas', 'Satu ujung bebas bergerak'], ['tahan', 'Keduanya ditahan, hanya akibat suhu']] }], hitung(v) {
+  const th = v.uj === 'tahan', eT = v.al * 1e-6 * v.dT, sg = th ? -v.E * eT : v.Pa * 1e3 / v.Aa, ep = th ? 0 : sg / v.E + eT, dL = ep * v.La * 1e3, dP = th ? 0 : sg / v.E * v.La * 1e3, dS = eT * v.La * 1e3;
+  return { utama: [[F(sg, 2) + ' MPa', 'Tegangan σ, ' + (sg >= 0 ? 'tarik' : 'tekan')], [F(dL, 3) + ' mm', 'Perubahan panjang ΔL'], [F(ep * 1e3, 4) + ' ‰', 'Regangan total ε'], th ? [F(sg * v.Aa / 1e3, 2) + ' kN', 'Gaya pada penahan'] : [F(-v.nu * sg / v.E * v.bx + eT * v.bx, 4) + ' mm', 'Perubahan ukuran melintang']], pesan: th ? [['i', 'Saat kedua ujung ditahan, gaya P tidak dipakai. Tegangan hanya berasal dari perubahan suhu.']] : [],
+    gambar: w => { const x0 = 60, x1 = w - 120, y = 90, e = Math.sign(dL) * Math.min(40, 14 + Math.abs(dL) * 3); let q = gr(x0, 46, x0, 134, '--ink', 5) + `<path d="M${x0} 70H${x1}V110H${x0}Z" fill="var(--pri)" fill-opacity=".22" stroke="var(--ink)" stroke-width="2.4"/>`; if (th) q += gr(x1, 46, x1, 134, '--ink', 5); else { if (Math.abs(dL) > 1e-9) q += `<path d="M${x1} 70h${e}v40h${-e}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/>`; const p0 = x1 + Math.max(8, e + 8); if (v.Pa) q += v.Pa > 0 ? pn(p0, y, p0 + 48, y) : pn(p0 + 48, y, p0, y); q += tx(p0 + 24, y - 14, F(Math.abs(v.Pa)) + ' kN', '--red'); } return [190, q + ukur(x0, x1, 162, F(v.La, 3) + ' m')]; },
+    langkah: [langkahBahan(v), ...(th ? [['Pemuaian yang ditahan', '<p class="r">Rumus: σ = −E·α·ΔT</p>', `σ = −${F(v.E)}·${F(v.al)}·10⁻⁶·${S(v.dT)}`, `<p class="h">σ = ${F(sg, 3)} MPa</p>`, `Gaya penahan = σ·A = ${F(sg, 3)}·${F(v.Aa)} = <b>${F(sg * v.Aa / 1e3, 3)} kN</b>`]] : [['Tegangan', '<p class="r">Rumus: σ = P/A</p>', `σ = ${F(v.Pa)}·10³/${F(v.Aa)}`, `<p class="h">σ = ${F(sg, 3)} MPa</p>`], ['Perubahan panjang', '<p class="r">Rumus: ΔL = P·L/(E·A) + α·ΔT·L</p>', `Akibat gaya = ${F(v.Pa)}·10³·${F(v.La * 1e3)}/(${F(v.E)}·${F(v.Aa)}) = ${F(dP, 4)} mm`, `Akibat suhu = ${F(v.al)}·10⁻⁶·${S(v.dT)}·${F(v.La * 1e3)} = ${F(dS, 4)} mm`, `<p class="h">ΔL = ${F(dL, 4)} mm</p>`], ['Regangan', `ε = ΔL/L = ${F(dL, 4)}/${F(v.La * 1e3)} = <b>${F(ep * 1e3, 4)} ‰</b>`, `ε melintang = −ν·σ/E + α·ΔT = −${F(v.nu, 3)}·${S(sg)}/${F(v.E)} + ${F(v.al)}·10⁻⁶·${S(v.dT)} = <b>${F((-v.nu * sg / v.E + eT) * 1e3, 4)} ‰</b>`]])] }; } },
+{ id: 'puntir', nama: 'Puntir', legenda: lg(['a', 'b', 'α', 'L'], [['T', 'Momen puntir', 'kN·m'], ['a', 'Sisi panjang penampang', 'mm'], ['b', 'Sisi pendek, atau lebar tiap bagian', 'mm'], ['s', 'Panjang garis tengah dinding', 'mm'], ['R', 'Jari-jari luar', 'mm'], ['α', 'Koefisien tegangan puntir penampang persegi', '–'], ['β', 'Koefisien kekakuan puntir penampang persegi', '–'], ['φ', 'Sudut puntir', 'rad'], ['L', 'Panjang batang', 'mm']]), isian: [{ g: 'Puntir' }, { k: 'T', l: 'Momen puntir T', u: 'kN·m', d: 0.5 }, { k: 'Lp', l: 'Panjang L', u: 'm', d: 2, min: .001, maks: 1000 }, ...bahan, { k: 'Gm', l: 'Modulus geser G', u: 'MPa', d: 77000, min: 1, maks: 1e6, lebar: 1 }, ...penampang], hitung(v) { const g = cek(v); if (g) return { galat: g }; const p = K.penampang(v), r = K.puntir(v, p, { T: Math.abs(v.T) * 1e6, L: v.Lp * 1e3, G: v.Gm }), rad = r.sudut, bb = bulat(v), tb = ['wf', 't'].includes(v.bentuk);
+  return { utama: [[F(r.tau, 2) + ' MPa', 'Tegangan geser puntir τ'], [F(rad * 180 / Math.PI, 3) + '°', 'Sudut puntir φ'], [cm(p.J, 4), 'Tetapan puntir J']], pesan: [...(rad > .2 ? [['x', 'Sudut puntirnya besar. Rumus elastis sudah tidak teliti.']] : []), ...(tb ? [['i', 'Penampang terbuka tipis: hanya puntir murni (Saint-Venant), tanpa pengaruh warping.']] : [])],
+    gambar: w => { const H = 270, k = Math.min((w - 160) / p.B, 170 / p.H), cx = w / 2, y0 = H / 2 + p.H * k / 2, R = Math.min(w / 2 - 20, Math.hypot(p.B, p.H) * k / 2 + 16), a = -.9, x = cx + R * Math.cos(a), y = H / 2 + R * Math.sin(a); return [H, bentuk(v, p, cx, y0, k) + `<path d="M${cx + R * Math.cos(.9)} ${H / 2 + R * Math.sin(.9)}A${R} ${R} 0 0 0 ${x} ${y}" fill="none" stroke="var(--red)" stroke-width="2.6"/><path d="M${x - 9} ${y - 5}l13 1l-5 12z" fill="var(--red)"/>` + tx(Math.min(w - 8, cx + R + 10), H / 2 + 5, 'T = ' + F(v.T) + ' kN·m', '--red', cx + R + 120 > w ? 'end' : 'start')]; },
+    langkah: [...(beton(v) ? [[...langkahBahan(v).filter((x, i) => i < 4), `G = E/[2·(1 + ν)] = ${F(4700 * Math.sqrt(fcB(v)), 1)}/2,4 = <b>${F(4700 * Math.sqrt(fcB(v)) / 2.4, 1)} MPa</b>`]] : []), ['Tetapan puntir', bb ? `J = π·(D⁴ − d⁴)/32 = <b>${G(p.J)} mm⁴</b>` : v.bentuk === 'persegi' ? `J = β·a·b³ dengan sisi panjang a = ${F(Math.max(v.b, v.h))}, sisi pendek b = ${F(Math.min(v.b, v.h))}, β = ${F(p.J / (Math.max(v.b, v.h) * Math.min(v.b, v.h) ** 3), 4)}: <b>${G(p.J)} mm⁴</b>` : v.bentuk === 'boks' ? `J = 4·A<sub>m</sub>²/Σ(s/t), A<sub>m</sub> = ${F(v.b - v.tw)}·${F(v.h - v.tf)} mm²: <b>${G(p.J)} mm⁴</b>` : `J = Σ b·t³/3 = <b>${G(p.J)} mm⁴</b>`],
+      ['Tegangan geser', `<p class="r">Rumus: ${bb ? 'τ = T·R/J' : v.bentuk === 'persegi' ? 'τ = T/(α·a·b²)' : v.bentuk === 'boks' ? 'τ = T/(2·A<sub>m</sub>·t)' : 'τ = T·t/J'}</p>`, bb ? `τ = ${F(Math.abs(v.T))}·10⁶·${F(v.D / 2)}/${G(p.J)}` : v.bentuk === 'persegi' ? `τ = ${F(Math.abs(v.T))}·10⁶/(${F(Math.abs(v.T) * 1e6 / (r.tau * Math.max(v.b, v.h) * Math.min(v.b, v.h) ** 2) || 0, 4)}·${F(Math.max(v.b, v.h))}·${F(Math.min(v.b, v.h))}²)` : v.bentuk === 'boks' ? `τ = ${F(Math.abs(v.T))}·10⁶/(2·${G((v.b - v.tw) * (v.h - v.tf))}·${F(Math.min(v.tw, v.tf))})` : `τ = ${F(Math.abs(v.T))}·10⁶·${F(Math.max(v.tw, v.tf))}/${G(p.J)}`, `<p class="h">τ = ${F(r.tau, 3)} MPa</p>`],
+      ['Sudut puntir', '<p class="r">Rumus: φ = T·L/(G·J)</p>', `φ = ${F(Math.abs(v.T))}·10⁶·${F(v.Lp * 1e3)}/(${F(v.Gm)}·${G(p.J)}) = ${F(rad, 5)} rad`, `<p class="h">φ = ${F(rad * 180 / Math.PI, 4)}°</p>`]] }; } },
+{ id: 'mohr', nama: 'Lingkaran Mohr', legenda: [['σ<sub>x</sub>', 'Tegangan normal arah x, tarik positif', 'MPa'], ['σ<sub>y</sub>', 'Tegangan normal arah y, tarik positif', 'MPa'], ['τ<sub>xy</sub>', 'Tegangan geser pada elemen', 'MPa'], ['C', 'Pusat lingkaran, tegangan rata-rata', 'MPa'], ['R', 'Jari-jari lingkaran, geser terbesar', 'MPa'], ['σ₁', 'Tegangan utama terbesar', 'MPa'], ['σ₂', 'Tegangan utama terkecil', 'MPa'], ['θ', 'Sudut putar elemen, positif berlawanan jarum jam', '°'], ['θ<sub>p</sub>', 'Arah bidang tegangan utama', '°'], ['θ<sub>s</sub>', 'Arah bidang geser terbesar', '°'], ["σ<sub>x'</sub>", 'Tegangan normal pada elemen yang diputar, arah x\'', 'MPa'], ["σ<sub>y'</sub>", 'Tegangan normal pada elemen yang diputar, arah y\'', 'MPa'], ["τ<sub>x'y'</sub>", 'Tegangan geser pada elemen yang diputar', 'MPa']], isian: [{ g: 'Tegangan bidang' }, { k: 'sx', l: 'σ<sub>x</sub>, tarik +', u: 'MPa', d: 80 }, { k: 'sy', l: 'σ<sub>y</sub>, tarik +', u: 'MPa', d: -20 }, { k: 'txy', l: 'τ<sub>xy</sub>', u: 'MPa', d: 40 }, { k: 'th', l: 'Putar elemen θ', u: '°', d: 30, min: -360, maks: 360 }], hitung(v) { const o = K.mohr(v.sx, v.sy, v.txy), z = o.putar(v.th), D = (v.sx - v.sy) / 2;
+  return { utama: [[F(o.s1) + ' MPa', 'Tegangan utama σ₁'], [F(o.s2) + ' MPa', 'Tegangan utama σ₂'], [F(o.R) + ' MPa', 'Geser terbesar di bidang'], [F(o.th) + '°', 'Arah σ₁ dari sumbu x']],
+    gambar: w => { const H = Math.min(430, Math.max(330, w * .62)), a = Math.min(o.s2, 0), b = Math.max(o.s1, 0), k = Math.min((w - 90) / Math.max(b - a, 2 * o.R, 1e-9), (H - 90) / Math.max(2 * o.R, 1e-9)), X = s => w / 2 + (s - (a + b) / 2) * k, y = H / 2, Y = t => y + t * k; let q = gr(14, y, w - 14, y, '--ink', 1.6) + gr(X(0), 14, X(0), H - 14, '--ink', 1.6) + tx(w - 16, y - 8, 'σ', '--ink', 'end') + tx(X(0) + 8, H - 12, 'τ', '--ink', 'start'); if (o.R > 1e-9) q += `<circle cx="${X(o.C)}" cy="${y}" r="${o.R * k}" fill="var(--pri)" fill-opacity=".14" stroke="var(--pri)" stroke-width="2.4"/>`;
+      const T = (s, t, n, c, dy) => `<circle cx="${X(s)}" cy="${Y(t)}" r="5" fill="var(${c})"/>` + tx(X(s), Y(t) + dy, n, c); q += gr(X(v.sx), Y(v.txy), X(v.sy), Y(-v.txy), '--ink', 2) + gr(X(z.sx), Y(z.t), X(z.sy), Y(-z.t), '--red', 2, 'stroke-dasharray="7 4"') + T(v.sx, v.txy, 'X', '--ink', v.txy >= 0 ? 22 : -12) + T(v.sy, -v.txy, 'Y', '--ink', v.txy > 0 ? -12 : 22) + T(z.sx, z.t, "X'", '--red', z.t >= 0 ? 22 : -12) + T(o.s1, 0, '', '--pri', 0) + T(o.s2, 0, '', '--pri', 0) + tx(X(o.s1), y - 12, F(o.s1, 1), '--pri') + tx(X(o.s2), y - 12, F(o.s2, 1), '--pri'); return [H, q]; },
+    langkah: [['Pusat dan jari-jari', '<p class="r">Rumus: C = (σ<sub>x</sub> + σ<sub>y</sub>)/2, R = √[((σ<sub>x</sub> − σ<sub>y</sub>)/2)² + τ<sub>xy</sub>²]</p>', `C = (${F(v.sx)} + ${S(v.sy)})/2 = <b>${F(o.C, 3)} MPa</b>`, `R = √(${S(D)}² + ${S(v.txy)}²) = <b>${F(o.R, 3)} MPa</b>`], ['Tegangan utama', `<p class="h">σ₁ = C + R = ${F(o.C, 3)} + ${F(o.R, 3)} = ${F(o.s1, 3)} MPa</p>`, `<p class="h">σ₂ = C − R = ${F(o.C, 3)} − ${F(o.R, 3)} = ${F(o.s2, 3)} MPa</p>`, `tan 2θ<sub>p</sub> = 2·τ<sub>xy</sub>/(σ<sub>x</sub> − σ<sub>y</sub>) = ${F(2 * v.txy, 3)}/${S(v.sx - v.sy)}, jadi θ<sub>p</sub> = <b>${F(o.th, 3)}°</b>`, `Bidang geser terbesar berjarak 45° dari bidang utama: θ<sub>s</sub> = <b>${F(o.ths, 3)}°</b>`], [`Elemen diputar θ = ${F(v.th)}°`, '<p class="r">Rumus: σ<sub>x\'</sub> = C + (σ<sub>x</sub> − σ<sub>y</sub>)/2·cos 2θ + τ<sub>xy</sub>·sin 2θ</p>', `σ<sub>x'</sub> = ${F(o.C, 3)} + ${S(D)}·cos ${F(2 * v.th)}° + ${S(v.txy)}·sin ${F(2 * v.th)}° = <b>${F(z.sx, 3)} MPa</b>`, `σ<sub>y'</sub> = 2C − σ<sub>x'</sub> = <b>${F(z.sy, 3)} MPa</b>`, `τ<sub>x'y'</sub> = −(σ<sub>x</sub> − σ<sub>y</sub>)/2·sin 2θ + τ<sub>xy</sub>·cos 2θ = <b>${F(z.t, 3)} MPa</b>`]] , pesan: [['i', 'Sudut positif berlawanan arah jarum jam. Pada gambar, τ positif digambar ke bawah.']] }; } },
+{ id: 'lendutan', nama: 'Lendutan balok', isian: [{ g: 'Balok dan beban' }, { k: 'ks', l: 'Jenis balok', d: 'sr-q', lebar: 1, o: kasus }, { k: 'Lb', l: 'Bentang L', u: 'm', d: 6, min: .01, maks: 500 }, { k: 'qb', l: 'Beban merata q', u: 'kN/m', d: 10, min: 0, bila: v => v.ks.endsWith('q') }, { k: 'Pb', l: 'Beban titik P', u: 'kN', d: 40, min: 0, bila: v => v.ks.endsWith('p') }, { k: 'ab', l: 'Letak P dari kiri a', u: 'm', d: 2, min: 0, bila: v => v.ks === 'sr-p' }, ...bahan, { ...EB, lebar: 1 }, { k: 'bt', l: 'Batas lendutan L dibagi', d: 360, min: 1, maks: 5000, lebar: 1 }, ...penampang], hitung(v) { const g = cek(v); if (g) return { galat: g }; if (v.ks === 'sr-p' && !(v.ab > 0 && v.ab < v.Lb)) return { galat: 'Letak beban a harus di antara 0 dan L.' }; const p = K.penampang(v), L = v.Lb * 1e3, r = K.lendutan(v.ks, { L, q: v.qb, P: v.Pb * 1e3, a: v.ab * 1e3, E: v.E, I: p.Ix }), iz = L / v.bt, sg = Math.abs(r.M) / Math.min(p.Wa, p.Wb), kk = v.ks, uq = kk.endsWith('q'), Lm = F(L), EI = `(${F(v.E)}·${G(p.Ix)})`, qs = F(v.qb), Ps = F(v.Pb) + '·10³', bb = v.Lb - v.ab;
+  const R = { 'sr-q': ['δ = 5·q·L⁴/(384·E·I)', `5·${qs}·${Lm}⁴/(384·${EI})`, 'M = q·L²/8'], 'sr-p': [v.ab >= bb ? 'δ = P·b·(L² − b²)^(3/2)/(9√3·L·E·I)' : 'δ = P·a·(L² − a²)^(3/2)/(9√3·L·E·I)', `${Ps}·${F(Math.min(v.ab, bb) * 1e3)}·(${Lm}² − ${F(Math.min(v.ab, bb) * 1e3)}²)^(3/2)/(9√3·${Lm}·${EI})`, 'M = P·a·b/L'], 'jb-q': ['δ = q·L⁴/(8·E·I)', `${qs}·${Lm}⁴/(8·${EI})`, 'M = −q·L²/2'], 'jb-p': ['δ = P·L³/(3·E·I)', `${Ps}·${Lm}³/(3·${EI})`, 'M = −P·L'], 'jj-q': ['δ = q·L⁴/(384·E·I)', `${qs}·${Lm}⁴/(384·${EI})`, 'M = −q·L²/12 di jepitan'], 'jj-p': ['δ = P·L³/(192·E·I)', `${Ps}·${Lm}³/(192·${EI})`, 'M = P·L/8'], 'jr-q': ['δ ≈ q·L⁴/(184,6·E·I)', `${qs}·${Lm}⁴/(184,6·${EI})`, 'M = −q·L²/8 di jepitan'] }[kk];
+  return { utama: [[F(r.d) + ' mm', 'Lendutan terbesar δ'], [F(iz) + ' mm', `Batas L/${F(v.bt)}`], [F(r.M / 1e6) + ' kN·m', 'Momen terbesar'], [F(sg) + ' MPa', 'Tegangan lentur terbesar']], pesan: [[r.d <= iz ? '' : 'x', `Lendutan ${r.d <= iz ? 'memenuhi' : 'melebihi'} batas L/${F(v.bt)}.`], ...(beton(v) ? [['i', 'Momen inersia penampang utuh. Lendutan beton yang sudah retak dan akibat rangkak lebih besar.']] : [])],
+    gambar: w => { const H = 290, x0 = 50, x1 = w - 50, X = x => x0 + x / L * (x1 - x0), y = 96, k = 52 / Math.max(r.d, 1e-12); let q = ''; if (uq) { q += gr(x0, y - 44, x1, y - 44, '--red', 2.4); const n = Math.max(4, Math.round((x1 - x0) / 34)); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; q += pn(x, y - 44, x, y - 5, '--red', 1.5); } q += tx(w / 2, y - 54, qs + ' kN/m', '--red'); } else { const x = X(kk === 'sr-p' ? v.ab * 1e3 : kk === 'jb-p' ? L : L / 2); q += pn(x, y - 62, x, y - 5) + tx(Math.min(w - 40, x), y - 70, F(v.Pb) + ' kN', '--red'); }
+      q += gr(x0, y, x1, y, '--ink', 5) + `<path d="M${[...Array(81).keys()].map(i => { const x = i / 80 * L; return X(x).toFixed(1) + ' ' + (y + r.y(x) * k).toFixed(1); }).join('L')}" fill="none" stroke="var(--pri)" stroke-width="3" stroke-dasharray="8 4"/>`; const J = x => { let s = gr(x, y - 26, x, y + 26, '--ink', 4), a = x === x0 ? -1 : 1; for (let i = -22; i <= 22; i += 11) s += gr(x, y + i, x + a * 9, y + i + 7, '--ink', 1.4); return s; }, U = x => `<path d="M${x} ${y + 3}l-10 17h20z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.4"/>`, a = kk.slice(0, 2); q += a === 'sr' ? U(x0) + U(x1) + gr(x1 - 14, y + 26, x1 + 14, y + 26) : a === 'jb' ? J(x0) : a === 'jj' ? J(x0) + J(x1) : J(x0) + U(x1) + gr(x1 - 14, y + 26, x1 + 14, y + 26);
+      q += `<circle cx="${X(r.x)}" cy="${y + r.d * k}" r="4.5" fill="var(--pri)"/>` + tx(Math.min(w - 60, Math.max(60, X(r.x))), y + r.d * k + 24, 'δ = ' + F(r.d) + ' mm', '--pri') + tx(x0, y + 96, F(r.RA / 1e3) + ' kN', '--mut') + (r.RB ? tx(x1, y + 96, F(r.RB / 1e3) + ' kN', '--mut') : '') + ukur(x0, x1, H - 40, F(v.Lb, 3) + ' m') + tx(w / 2, H - 14, 'Bentuk lendutan diperbesar', '--mut'); return [H, q]; },
+    langkah: [langkahBahan(v), ['Kekakuan', `I<sub>x</sub> = ${G(p.Ix)} mm⁴`, `E·I = ${F(v.E)}·${G(p.Ix)} = <b>${F(v.E * p.Ix / 1e12, 3)}·10¹² N·mm²</b>`], ['Lendutan terbesar', `<p class="r">Rumus: ${R[0]}</p>`, `δ = ${R[1]}`, `<p class="h">δ = ${F(r.d, 3)} mm di x = ${F(r.x / 1e3, 3)} m</p>`, `Batas = L/${F(v.bt)} = ${Lm}/${F(v.bt)} = ${F(iz, 2)} mm`], ['Momen dan tegangan', `<p class="r">Rumus: ${R[2]}, σ = M/W</p>`, `M = <b>${F(r.M / 1e6, 3)} kN·m</b> di x = ${F(r.xM / 1e3, 3)} m`, `<p class="h">σ = ${F(Math.abs(r.M) / 1e6, 3)}·10⁶/${G(Math.min(p.Wa, p.Wb))} = ${F(sg, 3)} MPa</p>`, `Reaksi kiri ${F(r.RA / 1e3, 3)} kN, reaksi kanan ${F(r.RB / 1e3, 3)} kN`]] }; } },
+{ id: 'tekuk', nama: 'Tekuk kolom', legenda: lg(['K', 'L', 'P'], [['P', 'Beban tekan', 'kN', /P izin/], ['P<sub>cr</sub>', 'Beban kritis tekuk Euler', 'kN'], ['σ<sub>cr</sub>', 'Tegangan kritis', 'MPa'], ['K', 'Faktor panjang tekuk menurut tumpuan', '–'], ['L', 'Panjang kolom', 'mm'], ['KL', 'Panjang tekuk, K dikali L', 'mm']]), isian: [{ g: 'Kolom' }, { k: 'Lk', l: 'Panjang L', u: 'm', d: 6, min: .01, maks: 200 }, { k: 'Kf', l: 'Tumpuan', d: 1, lebar: 1, o: [[1, 'Sendi-sendi, K = 1,0'], [.5, 'Jepit-jepit, K = 0,5'], [.7, 'Jepit-sendi, K = 0,7'], [2, 'Jepit-bebas, K = 2,0']] }, { k: 'Pu', l: 'Beban tekan', u: 'kN', d: 400, min: 0 }, { k: 'sf', l: 'Angka keamanan', d: 2, min: 1, maks: 20 }, ...bahan, { ...EB, l: 'Modulus E' }, { k: 'fy', l: 'Leleh, atau f<sub>c</sub>\' beton', u: 'MPa', d: 240, min: 1, maks: 5000 }, ...penampang], hitung(v) { const g = cek(v); if (g) return { galat: g }; const p = K.penampang(v), I = Math.min(p.Ix, p.Iy), r = K.tekuk({ E: v.E, fy: v.fy, I, A: p.A, K: v.Kf, L: v.Lk * 1e3 }), iz = r.P / v.sf / 1e3, ok = v.Pu <= iz;
+  return { utama: [[F(r.Pcr / 1e3, 1) + ' kN', 'Beban kritis Euler P<sub>cr</sub>'], [F(iz, 1) + ' kN', 'Beban izin'], [F(r.lam, 1), 'Kelangsingan KL/i'], [F(r.scr, 1) + ' MPa', 'Tegangan kritis']], pesan: [[ok ? '' : 'x', `Beban ${F(v.Pu)} kN ${ok ? 'tidak melebihi' : 'melebihi'} beban izin.`], ['i', r.euler ? `Kolom langsing: KL/i ≥ ${F(r.batas, 1)}, rumus Euler berlaku.` : `Kolom tidak langsing: KL/i < ${F(r.batas, 1)}. Rumus Euler tidak berlaku, jadi dibatasi kuat leleh A·f<sub>y</sub>. Tekuk inelastis tidak dihitung, sehingga hasil ini bisa terlalu besar.`]],
+    gambar: w => { const H = 350, y0 = 300, y1 = 70, L = y0 - y1, xa = w * .28, k = Math.min(w * .3 / p.B, 200 / p.H), f = { 1: t => Math.sin(Math.PI * t), .5: t => (1 - Math.cos(2 * Math.PI * t)) / 2, .7: t => { const z = 4.4934; return (Math.sin(z * t) - z * Math.cos(z * t) + z * (1 - t)) / 6.283 * 1; }, 2: t => 1 - Math.cos(Math.PI * t / 2) }[v.Kf], A = 34; let q = gr(xa, y0, xa, y1, '--line', 3) + `<path d="M${[...Array(61).keys()].map(i => (xa + A * f(i / 60)).toFixed(1) + ' ' + (y0 - i / 60 * L).toFixed(1)).join('L')}" fill="none" stroke="var(--pri)" stroke-width="4"/>`; const xt = v.Kf === 2 ? xa + A : xa; q += pn(xt, y1 - 46, xt, y1 - 6) + tx(xt, y1 - 52, F(v.Pu) + ' kN', '--red'); const J = y => gr(xa - 22, y, xa + 22, y, '--ink', 4); q += v.Kf === 1 ? `<path d="M${xa} ${y0}l-10 16h20z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.4"/>` : J(y0); if (v.Kf === .5) q += J(y1); if (v.Kf === 1 || v.Kf === .7) q += `<circle cx="${xa}" cy="${y1}" r="5" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.4"/>`; q += ukurV(y1, y0, xa - 46, F(v.Lk, 3) + ' m'); const cx = w * .72, yb = H / 2 + p.H * k / 2; q += bentuk(v, p, cx, yb, k) + (p.Iy <= p.Ix ? gr(cx, yb + 16, cx, yb - p.H * k - 16, '--red', 1.6, 'stroke-dasharray="9 4 2 4"') : garisNetral(cx, p.B * k / 2 + 16, H / 2)) + tx(cx, Math.min(H - 10, yb + 36), 'Tekuk terhadap sumbu ' + (p.Iy <= p.Ix ? 'y' : 'x'), '--red'); return [H, q]; },
+    langkah: [langkahBahan(v), ['Kelangsingan', `I terkecil = ${G(I)} mm⁴ (sumbu ${p.Iy <= p.Ix ? 'y' : 'x'}), A = ${G(p.A)} mm²`, `i = √(I/A) = √(${G(I)}/${G(p.A)}) = <b>${F(r.i, 2)} mm</b>`, `KL/i = ${F(v.Kf)}·${F(v.Lk * 1e3)}/${F(r.i, 2)} = <b>${F(r.lam, 2)}</b>`, `Batas Euler = π·√(E/f<sub>y</sub>) = π·√(${F(v.E)}/${F(v.fy)}) = ${F(r.batas, 2)}`], ['Beban kritis', '<p class="r">Rumus: P<sub>cr</sub> = π²·E·I/(K·L)²</p>', `P<sub>cr</sub> = π²·${F(v.E)}·${G(I)}/(${F(v.Kf)}·${F(v.Lk * 1e3)})²`, `<p class="h">P<sub>cr</sub> = ${F(r.Pcr / 1e3, 2)} kN, σ<sub>cr</sub> = P<sub>cr</sub>/A = ${F(r.scr, 2)} MPa</p>`, `Kuat leleh = A·f<sub>y</sub> = ${G(p.A)}·${F(v.fy)} = ${F(r.Py / 1e3, 2)} kN`], ['Beban izin', `P izin = min(P<sub>cr</sub>; A·f<sub>y</sub>)/${F(v.sf)} = ${F(r.P / 1e3, 2)}/${F(v.sf)}`, `<p class="h">P izin = ${F(iz, 2)} kN</p>`]] }; } }
+] }); }
+</script><script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));</script>
+</body></html>
