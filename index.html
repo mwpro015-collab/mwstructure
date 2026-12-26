@@ -138,7 +138,7 @@ svg text.r{fill:var(--red)}svg text.b{fill:var(--pri)}svg text.m{fill:var(--mut)
 <li><b>Pilih banyak:</b> tahan Shift lalu klik beberapa objek, atau Shift sambil menarik kotak. Ctrl+A memilih semuanya. Di HP, tekan Pilih banyak. Objek terpilih bisa dihapus, digeser, atau diubah sekaligus.</li>
 <li><b>Zoom:</b> roda mouse, cubit dua jari, atau tombol + dan −.</li></ol></details>
 <details id="d-grid"><summary>Pengaturan kanvas</summary><div class="f"><label>Tempel ke grid (m)<select id="s-snap"><option>1</option><option>0.5</option><option>0.25</option><option>0.1</option></select></label><label class="ck"><input type="checkbox" id="s-dim" checked>Angka jarak bentang</label></div></details>
-<details id="d-data"><summary>Simpan dan buka data</summary><p>Salin teks ini untuk menyimpan. Tempel teks lama lalu tekan Buka.</p><textarea id="io" aria-label="Data struktur"></textarea><div class="row"><button id="copy">Salin</button><button id="load">Buka</button><span id="iom" role="status"></span></div></details>
+<details id="d-data"><summary>Simpan dan buka dengan kode</summary><p>Kode ini berisi seluruh gambar Anda. Salin untuk menyimpan atau membagikannya. Untuk membuka gambar lain, hapus isinya, tempel kode, lalu tekan Buka kode.</p><textarea id="io" aria-label="Kode gambar" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button id="copy">Salin kode</button><button id="load">Buka kode</button><span id="iom" role="status"></span></div></details>
 <p id="catatan" style="font-size:14px;color:var(--mut);margin-top:18px"><b>Catatan penggunaan.</b> Aplikasi ini alat bantu belajar dan pemeriksaan awal, bukan pengganti perhitungan perencana. Cocokkan nilai bawaan SNI dengan dokumen resminya sebelum dipakai. Gambar dan isian kop hanya tersimpan di browser ini.</p>
 </aside>
 <dialog id="dpt" aria-labelledby="pth"><form id="ptf" method="dialog"><h2 id="pth">Buat portal</h2><div class="f">
@@ -1092,7 +1092,7 @@ function refresh(props=true){M=E.build(S);R=M.mem.length?E.solve(M):null;
  const kt=$('kabel-t');kt.hidden=!(ready&&M.mem.some(m=>m.sec.sec.t==='kabel'&&R.els.some(e=>e.m===m&&e.N0<-1e-6)));
  if(ready&&!dplay)liveD();
  output();if(props)propBox();draw();$('undo').disabled=!hist.length;$('redo').disabled=!fut.length;
- if(document.activeElement!==$('io'))$('io').value=JSON.stringify(S);
+ ioUp();
  keep()}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify({S,snap,dims,tst,tdc,simple}))}catch{}}
 const un=(r)=>r.d==='M'?'kN·m':'kN',ar=r=>Math.abs(r.v)<.005?'':r.d==='V'?(r.v>0?'ke atas':'ke bawah'):r.d==='H'?(r.v>0?'ke kanan':'ke kiri'):(r.v<0?'searah jarum jam':'berlawanan jarum jam');
@@ -1272,6 +1272,16 @@ function up(e){if(!ptr.has(e.pointerId))return;const m=ev(e);ptr.delete(e.pointe
 cv.onpointerup=cv.onpointercancel=up;cv.onpointerleave=()=>{if(!dr){hov=null;draw()}};
 cv.addEventListener('wheel',e=>{e.preventDefault();const m=ev(e);zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0016),m.px,m.py)},{passive:false});
 // ---------- perintah ----------
+// ---------- kode gambar: data dipadatkan, dikompres, lalu ditulis sebagai huruf dan angka ----------
+const SK=[null,'sendi','rol','rolv','jepit'];
+function pack(s){const ix=new Map(s.nodes.map((n,i)=>[n.id,i])),lb=s.lib||[],L=new Map(lb.map((q,i)=>[q.id,i+1])),x=v=>rd(v),o=[s.nodes.map(n=>[x(n.x),x(n.y),SK.indexOf(n.sup||null)+(n.hinge?8:0)]),s.mem.map(m=>{const a=[ix.get(m.i),ix.get(m.j),m.rb?1:0,L.get(m.p)||0,m.k||1];while(a.length>2&&a.at(-1)===[0,0,0,0,1][a.length-1])a.pop();return a}),s.loads.map(l=>l.t==='P'?[0,l.x,l.y,l.P,l.ang]:l.t==='M'?[1,l.x,l.y,l.M]:[2,l.x1,l.y1,l.x2,l.y2,l.q1,l.q2,l.ang]),[s.E,s.A,s.I,s.sec],lb.map(q=>[q.name,q.E,q.A,q.I,q.sec]),s.mv||0,s.eq||0];while(o.length>4&&(o.at(-1)===0||(Array.isArray(o.at(-1))&&!o.at(-1).length)))o.pop();return o}
+function unpack(o){const[N,B,Q,[E,A,I,sec],lb=[],mv,eq]=o;let id=1;const nodes=N.map(([x,y,f])=>({id:id++,x,y,sup:SK[f&7]??null,hinge:!!(f&8)})),lib=lb.map(([name,E,A,I,sec])=>({id:id++,name,E,A,I,sec}));
+ return{nodes,lib,mem:B.map(([i,j,rb=0,p=0,k=1])=>({id:id++,i:nodes[i].id,j:nodes[j].id,rb:!!rb,p:p?lib[p-1].id:null,k})),loads:Q.map(([t,...v])=>t===0?{id:id++,t:'P',x:v[0],y:v[1],P:v[2],ang:v[3]}:t===1?{id:id++,t:'M',x:v[0],y:v[1],M:v[2]}:{id:id++,t:'q',x1:v[0],y1:v[1],x2:v[2],y2:v[3],q1:v[4],q2:v[5],ang:v[6]}),E,A,I,sec,...(mv?{mv}:{}),...(eq?{eq}:{})}}
+const cek16=b=>{let a=1,c=0;for(const v of b){a=(a+v)%251;c=(c+a)%251}return(c*256+a).toString(16).padStart(4,'0')};
+const pipa=async(b,t)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(t)).arrayBuffer());
+async function toCode(s){const raw=new TextEncoder().encode(JSON.stringify(pack(s)));let v=0,b=raw;if(self.CompressionStream)try{b=await pipa(raw,new CompressionStream('deflate-raw'));v=1}catch{b=raw}let t='';for(const c of b)t+=String.fromCharCode(c);return`MW${v}-${cek16(b)}-${btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}`}
+async function fromCode(t){t=t.trim();if(t[0]==='{')return JSON.parse(t);const m=/^MW([01])-([0-9a-f]{4})-([\w-]+)$/i.exec(t.replace(/\s+/g,''));if(!m||m[3].length>4e5)throw Error('format');let bin='';try{bin=atob(m[3].replace(/-/g,'+').replace(/_/g,'/'))}catch{throw Error('potong')}const b=Uint8Array.from(bin,c=>c.charCodeAt(0));if(cek16(b)!==m[2].toLowerCase())throw Error('potong');return unpack(JSON.parse(new TextDecoder().decode(m[1]==='1'?await pipa(b,new DecompressionStream('deflate-raw')):b)))}
+let ioK='',ioT=0;function ioUp(){const k=JSON.stringify(S);if(k===ioK)return;ioK=k;$('iom').textContent='';clearTimeout(ioT);ioT=setTimeout(async()=>{const c=await toCode(JSON.parse(k));if(k===ioK&&document.activeElement!==$('io'))$('io').value=c},200)}
 const step=(a,b)=>{if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.pop());sel=start=null;settings();refresh();ui()};
 $('undo').onclick=()=>step(hist,fut);$('redo').onclick=()=>step(fut,hist);
 $('ml').onclick=()=>{const b=$('ml');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
@@ -1438,8 +1448,8 @@ $('s-sec').onchange=e=>{push();Z().sec={...Z().sec,t:e.target.value};if(Z().sec.
 $('s-dim').onchange=e=>{dims=e.target.checked;refresh()};
 for(const k of ['E','I','A','b','h','c','tw','tf']){let first=true;const el=$('s-'+k);el.onfocus=()=>first=true;el.oninput=()=>{const v=Number(el.value.trim().replace(',','.')),q=Z().sec,bad=!(v>0&&Number.isFinite(v))||(q.t==='pipa'&&(k==='h'&&2*v>=q.b||k==='b'&&2*q.h>=v))||(['wf','boks'].includes(q.t)&&['b','h','tw','tf'].includes(k)&&!okTb({...q,[k]:v}));el.setAttribute('aria-invalid',bad);if(bad)return;if(first){push();first=false}if(['b','h','c','tw','tf'].includes(k)){Z().sec={...q,[k]:v};section()}else Z()[k]=v;settings(el);refresh()}}
 $('s-snap').onchange=e=>{snap=+e.target.value;refresh()};
-$('copy').onclick=()=>{const t=$('io');navigator.clipboard?.writeText(t.value).then(()=>$('iom').textContent='Tersalin.',()=>{t.select();$('iom').textContent='Tekan Ctrl+C untuk menyalin.'})};
-$('load').onclick=()=>{let d=null;try{d=valid(JSON.parse($('io').value))}catch{}if(!d){$('iom').textContent='Data tidak bisa dibaca. Periksa teksnya.';return}push();S=d;sel=start=null;settings();fit();refresh();ui();$('iom').textContent='Data dibuka.'};
+$('copy').onclick=async()=>{const t=$('io'),c=await toCode(S);t.value=c;try{await navigator.clipboard.writeText(c);$('iom').textContent=`Kode tersalin, ${c.length} karakter.`}catch{t.focus();t.select();$('iom').textContent='Tekan Ctrl+C untuk menyalin.'}};
+$('load').onclick=async()=>{let d=null,e='';try{d=valid(await fromCode($('io').value))}catch(x){e=x.message}if(!d){$('iom').textContent=e==='potong'?'Kodenya tidak lengkap atau ada huruf yang berubah. Salin ulang seluruh kode.':'Kode tidak dikenali. Kode yang benar diawali MW1.';return}push();S=d;act=null;cj=-1;sel=start=null;setMode('S');settings();fit();refresh();ui();ioK='';ioUp();$('iom').textContent='Gambar dibuka.'};
 // ---------- ekspor PDF ----------
 const KF=['inst','unit','alamat','judul','proyek','nomor','oleh','cek','tgl'],KK='statika-kop-1';let logo=null;
 const dlP=self.claude?.use?self.claude.use('downloads').catch(()=>null):null;
