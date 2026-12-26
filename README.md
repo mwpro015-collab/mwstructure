@@ -11,6 +11,7 @@ Aplikasi ini alat bantu belajar dan pemeriksaan awal, bukan pengganti perhitunga
 - `mekanika-bahan/index.html`: kalkulator mekanika bahan
 - `tulangan/index.html`: kalkulator tulangan balok dan kolom
 - `desain-baja/index.html`: desain profil baja H, IWF, T, siku, 2C, dan 2L
+- `gempa/index.html`: hitungan gempa SNI 1726:2019
 
 ## Menerbitkan di GitHub Pages
 
