@@ -744,7 +744,7 @@ const Pdf = (() => {
   const w1 = '278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
   const w2 = '278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'.split(' ').map(Number);
   const win = { '½': [189, 834], '·': [183, 278], '²': [178, 333], '³': [179, 333], '±': [177, 584], '×': [215, 584], '–': [150, 556], '—': [151, 1000], '’': [146, 222], '‘': [145, 222], '“': [147, 333], '”': [148, 333], '‰': [137, 1000], '°': [176, 400], '…': [133, 1000], '•': [149, 350], '¼': [188, 834], '¹': [185, 333], 'Ø': [216, 778] };
-  const sym = { '√': [214, 549], 'τ': [116, 439], 'δ': [100, 494], 'α': [97, 631], 'ω': [119, 686], 'π': [112, 549], '−': [45, 549], '≤': [163, 549], '≥': [179, 549], 'Σ': [83, 592], 'σ': [115, 603], 'ε': [101, 439], 'Δ': [68, 612], '∫': [242, 274], 'φ': [102, 521], 'β': [98, 549], 'λ': [108, 549], 'ρ': [114, 549], 'ψ': [121, 686], 'ν': [110, 521], 'θ': [113, 521], '∞': [165, 713], '≈': [187, 549] };
+  const sym = { 'Ω': [87, 768], 'γ': [103, 411], '√': [214, 549], 'τ': [116, 439], 'δ': [100, 494], 'α': [97, 631], 'ω': [119, 686], 'π': [112, 549], '−': [45, 549], '≤': [163, 549], '≥': [179, 549], 'Σ': [83, 592], 'σ': [115, 603], 'ε': [101, 439], 'Δ': [68, 612], '∫': [242, 274], 'φ': [102, 521], 'β': [98, 549], 'λ': [108, 549], 'ρ': [114, 549], 'ψ': [121, 686], 'ν': [110, 521], 'θ': [113, 521], '∞': [165, 713], '≈': [187, 549] };
   const glyph = (ch, b) => {
     const c = ch.codePointAt(0);
     if (sym[ch]) return ['S', ...sym[ch]];
@@ -795,7 +795,9 @@ const Pdf = (() => {
     table(rows, { z = 9, x = L } = {}) {
       const nc = Math.max(...rows.map(r => r.cells.length)), len = runs => runs.reduce((s, r) => s + width(r.t, r.sub ? z * .72 : z, r.b), 0), cw = Array(nc).fill(0);
       rows.forEach(r => r.cells.forEach((c, i) => cw[i] = Math.max(cw[i], len(c.runs) + 16)));
-      const tot = cw.reduce((a, b) => a + b, 0), lim = CW - (x - L), k = tot > lim ? lim / tot : Math.min(lim / tot, 1.7); cw.forEach((v, i) => cw[i] = v * k);
+      const tot = cw.reduce((a, b) => a + b, 0), lim = CW - (x - L), k = Math.min(lim / tot, 1.7);
+      // bila terlalu lebar, kolom sempit tetap utuh dan hanya kolom lebar yang dipersempit
+      if (k < 1) { let sisa = lim, W = cw.map((_, i) => i), S; while ((S = W.filter(i => cw[i] <= sisa / W.length)).length && S.length < W.length) { S.forEach(i => sisa -= cw[i]); W = W.filter(i => !S.includes(i)); } const t = W.reduce((s, i) => s + cw[i], 0); W.forEach(i => cw[i] *= sisa / t); } else cw.forEach((v, i) => cw[i] = v * k);
       const sum = cw.reduce((a, b) => a + b, 0), hd = rows.find(r => r.head);
       const put = r => {
         const cells = r.cells.map((c, i) => this.wrap(c.runs.map(q => ({ ...q, b: q.b || r.head })), z, cw[i] - 10)), h = Math.max(...cells.map(c => c.length)) * z * 1.32 + 5;
@@ -814,7 +816,7 @@ const Pdf = (() => {
       this.op('Q\n'); this.y -= h * k + 6;
     }
     shape(e) {
-      const g = a => e.getAttribute(a), f = (a, d = 0) => g(a) === null ? d : parseFloat(g(a)), C = v => !v || v === 'none' ? null : { '--ink': INK, '--red': RED, '--pri': PRI, '--mut': MUT, '--bg': WHITE, '--g5': [188, 202, 213], '--g1': [227, 234, 239], '--line': [207, 217, 224], '--soft': WHITE, '--ok': PRI, '--ek': [168, 84, 0], '--bar': [11, 58, 94] }[v.slice(4, -1)] || INK;
+      const g = a => e.getAttribute(a), f = (a, d = 0) => g(a) === null ? d : parseFloat(g(a)), C = v => !v || v === 'none' ? null : v[0] === '#' && v.length === 7 ? [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)) : { '--ink': INK, '--red': RED, '--pri': PRI, '--mut': MUT, '--bg': WHITE, '--g5': [188, 202, 213], '--g1': [227, 234, 239], '--line': [207, 217, 224], '--soft': WHITE, '--ok': PRI, '--ek': [168, 84, 0], '--hj': [29, 122, 62], '--bar': [11, 58, 94] }[v.slice(4, -1)] || INK;
       if (g('visibility') === 'hidden') return;
       if (e.tagName === 'g') {
         this.op('q '); if (g('opacity') !== null) this.op(this.alpha(f('opacity', 1)));
@@ -824,6 +826,10 @@ const Pdf = (() => {
       if (e.tagName === 'text') {
         const t = e.textContent, z = 13, cl = g('class'), an = g('text-anchor'), x = f('x') - (an === 'middle' ? .5 : an === 'end' ? 1 : 0) * width(t, z, 0), col = { r: RED, b: PRI, m: MUT, d: MUT }[cl] || C((/fill:(var\(--[\w-]+\))/.exec(g('style') || '') || [])[1] || 'x');
         this.op('q ' + text(t, x, f('y'), z, { flip: 1, halo: 3.5 }) + text(t, x, f('y'), z, { flip: 1, col }) + 'Q\n'); return;
+      }
+      if (e.tagName === 'image') { // JPEG di dalam gambar
+        const u = g('href') || ''; if (!u.startsWith('data:image/jpeg;base64,')) return; this.jpg ||= new Map(); let m = this.jpg.get(u); if (!m) { const b = Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0)); let i = 2; while (i < b.length && !(b[i + 1] >= 0xC0 && b[i + 1] <= 0xC2)) i += 2 + (b[i + 2] << 8 | b[i + 3]); m = { w: b[i + 7] << 8 | b[i + 8], h: b[i + 5] << 8 | b[i + 6], data: b }; this.jpg.set(u, m); }
+        this.op('q 1 0 0 -1 0 0 cm '); this.image(m, f('x'), -f('y') - f('height'), f('width'), f('height')); this.op('Q\n'); return;
       }
       let d = '';
       const cir = (x, y, r) => { const q = r * .5523; return `${n(x + r)} ${n(y)} m ${n(x + r)} ${n(y + q)} ${n(x + q)} ${n(y + r)} ${n(x)} ${n(y + r)} c ${n(x - q)} ${n(y + r)} ${n(x - r)} ${n(y + q)} ${n(x - r)} ${n(y)} c ${n(x - r)} ${n(y - q)} ${n(x - q)} ${n(y - r)} ${n(x)} ${n(y - r)} c ${n(x + q)} ${n(y - r)} ${n(x + r)} ${n(y - q)} ${n(x + r)} ${n(y)} c h `; };
