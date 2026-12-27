@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Buku Proyek | MWStructure</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kumpulkan hitungan statika, beton, baja, gempa, fondasi, dan kuda-kuda satu bangunan ke dalam satu file Excel yang bisa dibuka lagi di web.">
+<link rel="canonical" href="https://mwpro015-collab.github.io/mwstructure/proyek/">
+<meta property="og:title" content="Buku Proyek | MWStructure"><meta property="og:description" content="Kumpulkan hitungan statika, beton, baja, gempa, fondasi, dan kuda-kuda satu bangunan ke dalam satu file Excel yang bisa dibuka lagi di web."><meta property="og:type" content="website"><meta property="og:url" content="https://mwpro015-collab.github.io/mwstructure/proyek/"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="MWStructure">
+<meta property="og:image" content="https://mwpro015-collab.github.io/mwstructure/pratinjau.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Contoh portal tiga sendi dengan beban dan reaksinya di MWStructure"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MWStructure","url":"https://mwpro015-collab.github.io/mwstructure/proyek/","description":"Kumpulkan hitungan statika, beton, baja, gempa, fondasi, dan kuda-kuda satu bangunan ke dalam satu file Excel yang bisa dibuka lagi di web.","inLanguage":"id","image":"https://mwpro015-collab.github.io/mwstructure/pratinjau.png","applicationCategory":"EducationalApplication","operatingSystem":"Semua, lewat browser","isAccessibleForFree":true}</script>
+<meta name="theme-color" content="#0b3a5e">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../ikon/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../ikon/ikon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1720);--ink:light-dark(#10202e,#e8eef3);--mut:light-dark(#4a5c6b,#a3b5c3);--line:light-dark(#cfd9e0,#2c3c49);--bar:light-dark(#0b3a5e,#0a2a44);--pri:light-dark(#0b5a96,#7cc0f5);--red:light-dark(#c4162a,#ff7b86);--soft:light-dark(#edf4f9,#162634);--ok:light-dark(#0b5a96,#7cc0f5);--ek:light-dark(#a85400,#ffb454);--hj:light-dark(#1d7a3e,#6fd08f)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid #ff5a68;outline-offset:2px;border-radius:4px}
+.w{padding-inline:max(16px,calc((100vw - 1280px)/2))}
+header{background:var(--bar);color:#fff;padding-block:14px 0}
+.at{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.at a{color:#fff;text-decoration:none;font-size:20px;font-weight:600;padding:6px 0}.at .s{font-size:16px;font-weight:400;margin-left:auto}#sat{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:15px;color:#d5e6f4}#sat+.s{margin-left:0}#sat select{width:auto;font-size:16px;min-height:40px;padding:0 6px;background:#ffffff1a;border-color:#ffffff40;color:#fff}#sat option{color:#10202e;background:#fff}@media(max-width:480px){#sat{font-size:0;gap:0}}.at a:hover{text-decoration:underline;text-underline-offset:4px}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:600;margin:8px 0 14px}
+#tab{display:flex;overflow-x:auto;gap:2px;scrollbar-width:thin}
+#tab button{flex:none;font:inherit;color:#d5e6f4;background:none;border:0;min-height:46px;padding:0 16px;border-radius:8px 8px 0 0;cursor:pointer}
+#tab button:hover{background:#ffffff1c}#tab [aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:28px 44px;padding-block:24px 60px;align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+form h2{grid-column:1/-1;font-size:17px;font-weight:600;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line)}form h2:first-child{border:0;padding:0;margin:0}
+label{font-size:14px;color:var(--mut);display:grid;gap:3px;align-content:end}label.l{grid-column:1/-1}
+input,select{font:inherit;width:100%;min-height:44px;border:1px solid light-dark(#a9bac7,#40535f);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 10px}
+[aria-invalid=true]{border:2px solid var(--red)}
+.ak{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ak button{font:inherit;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.ak .p{background:var(--bar);color:#fff;border-color:var(--bar)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;border-block:2px solid var(--ink);padding:14px 0;margin:0 0 18px}
+.key b{display:block;font-size:26px;font-weight:600;line-height:1.2}.key span{font-size:14px;color:var(--mut)}
+.pes{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}.pes li{padding-left:26px;position:relative}
+.pes li::before{content:"";position:absolute;left:2px;top:6px;width:13px;height:7px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
+.pes .x{color:var(--red);font-weight:500}.pes .x::before{content:"×";border:0;transform:none;font-size:24px;line-height:0;top:12px;width:auto}
+.pes .i{color:var(--mut)}.pes .i::before{content:"i";border:0;transform:none;top:0;left:7px;font-weight:600;width:auto}
+#gb svg{display:block;width:100%;background:var(--soft);border-radius:10px;margin-bottom:22px}
+svg text{font:500 14px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}
+.lk h2{font-size:20px;font-weight:600;line-height:1.25;margin:26px 0 6px}.lk h2:first-child{margin-top:0}
+.lk p{margin:3px 0}.lk .h{color:var(--pri);font-weight:600}.lk .r{color:var(--mut)}
+.sc{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:500;color:var(--mut)}th,td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}td.n,th.n{text-align:right}
+.ct{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:30px;max-width:72ch}
+sub,sup{line-height:0}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.key b{font-size:22px}.key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(pointer:coarse){input,select,textarea{font-size:16px!important}}
+@media print{:root{color-scheme:light}header{background:none;color:#000;padding:0}.at,#tab,.ak{display:none}main{display:block;padding:0}form{grid-template-columns:repeat(4,1fr);margin-bottom:16px}input,select{border:0;border-bottom:1px solid #999;border-radius:0;min-height:0;padding:0;appearance:none}#gb svg{break-inside:avoid}.lk h2{break-after:avoid}@page{size:A4;margin:16mm}}
+
+.lg td:nth-child(2){white-space:normal;min-width:150px}.lg td:first-child{font-weight:500}.ck .ya{color:var(--ok);font-weight:600}.ck .no{color:var(--red);font-weight:600}.ck .pr{color:var(--mut);font-weight:600}
+
+#kn:empty{display:none}#kn{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;margin:-10px 0 22px}#kn button{font:inherit;min-height:44px;min-width:92px;border:0;border-radius:6px;background:var(--bar);color:#fff;cursor:pointer}#kn input{min-height:44px;padding:0;border:0;background:none;accent-color:var(--pri)}@media print{#kn{display:none}}
+
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:18px 20px}dialog::backdrop{background:#0b1a28a0}dialog h2{margin:0 0 12px;font-size:20px}dialog form{display:block}.kf{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.kf .l{grid-column:1/-1}.kf input[type=file]{padding:9px 10px}.kf .ck2{display:flex;align-items:center;gap:10px}.kf .ck2 input{width:22px;min-height:22px;height:22px}.lgo{display:flex;align-items:center;gap:14px}.lgo img{height:52px;max-width:140px;background:#fff}#kp-msg{min-height:24px;margin:10px 0;color:var(--mut)}.lgo button{font:inherit;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}
+#kp-pihak{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.lgp{display:flex;align-items:center;gap:8px;margin-top:6px}.lgp img{height:44px;max-width:88px;object-fit:contain;background:#fff}.lgp button{font:inherit;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}
+textarea{width:100%;font:13px/1.5 Consolas,ui-monospace,monospace;border:1px solid light-dark(#a9bac7,#40535f);border-radius:6px;background:var(--bg);color:var(--ink);padding:9px 10px;resize:vertical;white-space:pre;overflow:auto}.tks{grid-column:1/-1}.pw{white-space:nowrap}.pi{position:relative;top:-.55em;margin-left:3px;width:15px;height:15px;padding:0;border:0;border-radius:50%;background:var(--pri);color:var(--bg);font:700 11px/15px "IBM Plex Sans",system-ui,sans-serif;text-align:center;cursor:pointer;vertical-align:baseline}.pi::after{content:"";position:absolute;inset:-9px -10px}.pi[aria-expanded=true]{background:var(--red)}#pk{position:absolute;z-index:9;width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px #0003;padding:12px 14px;font-size:15px;line-height:1.45}#pk p{margin:4px 0 6px}#pk small{color:var(--mut);font-size:13px}@media print{.pi,#pk{display:none}}.pk{background:light-dark(#d6e8f6,#1d3f5a);font-weight:600}.lb td:nth-child(2){white-space:normal;min-width:220px}.pes a{color:var(--pri)}td.pk,.pk+td{padding-left:8px}#gb.peta image{cursor:crosshair}#gb.dekat svg{touch-action:none}#gb.peta .kpt{pointer-events:none}#gb.peta .kpt text{fill:#10202e!important;stroke:#fff!important;stroke-width:3.5px}.tbp{display:flex;flex-wrap:wrap;gap:8px;padding:0!important}#kn .tbp button{padding:0 16px}#kn button:disabled{opacity:.45;cursor:default}#kn .pjg{grid-column:1/-1;justify-self:start;padding:0 16px}.kt{margin:8px 0 0;font-size:14px;color:var(--mut)}.tb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tb button,.tb .bk{display:inline-flex;align-items:center;font:inherit;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}.tb .bk{position:relative}.tb .bk input{position:absolute;inset:0;opacity:0;cursor:pointer}.tb .bk:focus-within{outline:3px solid #ff5a68;outline-offset:2px}#kn .kl{font-size:14px;color:var(--mut)}#gb.seret svg{touch-action:pan-y;cursor:grab}
+.kf textarea{font:inherit;line-height:1.35;white-space:pre-wrap;min-height:44px;field-sizing:content}.ktp{margin:0 0 12px;font-size:14px;color:var(--mut)}
+/* halaman elemen hingga memakai seluruh lebar layar */
+.lebar .w{padding-inline:max(16px,calc((100vw - 1840px)/2))}@media(min-width:861px){.lebar main{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px 32px}.lebar.luas main{grid-template-columns:minmax(0,1fr)}.lebar.luas main>div{order:-1}.lebar.luas form{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+.gt{max-height:470px;overflow:auto}.gt table{table-layout:fixed}.gt th,.gt td{padding:0 3px 5px 0;border:0;white-space:normal}.gt th{font-size:13px;line-height:1.25;vertical-align:bottom;position:sticky;top:0;background:var(--bg);z-index:1;overflow-wrap:anywhere}.gt th small{display:block;font-size:12px}.gt th:first-child{width:calc(32% + (4 - var(--n))*7%)}.gt th:last-child{width:32px}.gt td:last-child{padding-right:0}.gt input{padding:0 6px;min-height:40px;font-size:15px}.gt td button{font:inherit;font-size:20px;line-height:1;width:32px;min-height:40px;padding:0;border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer}.gt td button:hover{color:var(--red);background:var(--soft)}
+.tm{font:inherit;width:100%;min-height:44px;margin-top:3px;border:1px dashed light-dark(#a9bac7,#40535f);border-radius:6px;background:none;color:var(--pri);cursor:pointer}.tm:hover{background:var(--soft)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(pointer:coarse){.gt input{padding:0 5px;min-height:44px}.gt td button{min-height:44px}}@media print{.gt{max-height:none}.tm,.tks .tb,.tks .kt,.gt td button{display:none}}
+.lgj button{font:inherit;color:inherit;background:none;border:0;padding:0;width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer}.lgj button::after{content:"Sembunyikan";font-size:15px;font-weight:400;color:var(--pri);text-decoration:underline;text-underline-offset:4px}.lgj [aria-expanded=false]::after{content:"Tampilkan"}@media print{.lgj button::after{content:none}.lgj:has([aria-expanded=false]){display:none}}
+.s+.s{margin-left:0}.pry{background:var(--soft);border-radius:8px;padding:10px 14px;margin:0 0 18px}.pry p{margin:0}.pry .x{color:var(--red);font-weight:500}.pry div{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.pry button,.pry a{font:inherit;min-height:40px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:var(--pri);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.pry-t{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.pry-t button{font:inherit;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.pry-t .p{background:var(--bar);color:#fff;border-color:var(--bar)}#pry-m{color:var(--red);min-height:24px;margin:6px 0 0;font-size:15px}@media print{.pry{display:none}}
+#kp-isi{border:1px solid var(--line);border-radius:6px;margin:12px 0 0;padding:4px 12px 8px;display:flex;flex-wrap:wrap;gap:0 18px}#kp-isi label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px;color:var(--ink)}#kp-isi input{width:20px;height:20px;min-height:0;flex:none;padding:0}#kp-isi legend{font-size:14px;color:var(--mut);padding:0 4px}
+.ik{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}form .ak{flex-wrap:nowrap;gap:6px}form .ak button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;font-size:15px}dialog form .ak{flex-wrap:wrap}dialog form .ak button{flex:none;padding:0 16px;font-size:16px}.tb{align-items:center}.tb button,.tb .bk{gap:6px;font-size:15px;padding:0 12px}.te{font-size:14px;color:var(--mut)}
+#kp-tema{margin-bottom:12px}
+header{padding-bottom:4px}.pk0{display:block;max-width:1100px}.pd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-bottom:22px}.pa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pa button,.pa .bk{display:inline-flex;align-items:center;font:inherit;font-size:16px;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;position:relative}.pa button,.pa .bk{gap:7px;padding:0 16px}.pa .p{background:var(--bar);color:#fff;border-color:var(--bar);font-weight:600}.pa button:disabled{opacity:.45;cursor:default}.bk input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}.bk:focus-within{outline:3px solid #ff5a68;outline-offset:2px}
+#kb{margin:12px 0 0;min-height:26px}#kb.x{color:var(--red);font-weight:500}#kb button{font:inherit;border:0;background:none;color:var(--pri);text-decoration:underline;text-underline-offset:4px;min-height:40px;padding:0 0 0 12px;cursor:pointer}
+.dp{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--ink)}.dp li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:4px 24px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.dp input{font-weight:600;font-size:17px;border-color:transparent;padding:0 8px;margin-left:-9px;min-height:40px}.dp input:hover,.dp input:focus{border-color:light-dark(#a9bac7,#40535f)}.dp small{display:block;font-size:14px;color:var(--mut)}.dp .hs{margin:0}.dp .st{font-weight:600}.st.lolos{color:var(--ok)}.st.gagal,.st.periksa{color:var(--red)}.st.selesai{color:var(--mut)}.dp .tb0{display:flex;gap:6px;align-items:center}.dp a{color:var(--pri);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;padding:0 6px}.dp button{font:inherit;font-size:22px;width:44px;min-height:44px;border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer}.dp button:hover{color:var(--red);background:var(--soft)}
+.ks{margin:24px 0 0;border-top:2px solid var(--ink);padding-top:18px}.ks p{max-width:60ch;margin:0 0 12px}.ks ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 22px}.ks a{color:var(--pri);display:inline-block;padding:9px 0;text-underline-offset:4px}
+@media(max-width:760px){.pd{grid-template-columns:minmax(0,1fr)}.dp li{grid-template-columns:minmax(0,1fr) auto}.dp li>div:first-child{grid-column:1/-1}}
+@media(max-width:480px){.pa{flex-wrap:nowrap;gap:6px}.pa button,.pa .bk{flex:1 1 auto;justify-content:center;padding:0 6px;font-size:15px;gap:5px}}
+</style></head><body>
+<header class="w"><div class="at"><a href="../index.html">MWStructure</a><a class="s" href="../index.html#fitur">Semua fitur</a></div><h1>Buku Proyek</h1></header>
+<main class="w pk0"><div class="pd"><label>Nama proyek<input id="p-nama" maxlength="120" autocomplete="off"></label><label>Lokasi<input id="p-lokasi" maxlength="120" autocomplete="off"></label><label>Disusun oleh<input id="p-oleh" maxlength="120" autocomplete="off"></label></div>
+<div class="pa"><button type="button" class="p" id="unduh" title="Unduh satu Excel berisi semua hitungan" aria-label="Excel, unduh proyek"><svg class="ik" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 16.5h12"/></svg>Excel</button><button type="button" class="p" id="pdf" title="Unduh satu PDF berisi semua hitungan" aria-label="PDF, unduh proyek"><svg class="ik" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 16.5h12"/></svg>PDF</button><label class="bk" title="Buka Excel proyek"><svg class="ik" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 16V4h5l2 2.5h8V16z"/></svg><input type="file" id="buka" accept=".xlsx" aria-label="Buka Excel proyek">Buka</label><button type="button" id="baru" title="Mulai proyek baru"><svg class="ik" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5zM12 2.5V6h3.5"/></svg>Baru</button></div>
+<p id="kb" role="status"></p><ul class="dp" id="dp"></ul>
+<div class="ks" id="ks"><p id="ks-t"></p><ul><li><a href="../statika/index.html">Statika</a></li><li><a href="../mekanika-bahan/index.html">Mekanika bahan</a></li><li><a href="../tulangan/index.html">Beton bertulang</a></li><li><a href="../desain-baja/index.html">Profil baja</a></li><li><a href="../gempa/index.html">Gempa</a></li><li><a href="../cerucuk/index.html">Cerucuk dan tiang</a></li><li><a href="../kuda-kuda/index.html">Kuda-kuda atap</a></li></ul></div>
+<p class="ct">Proyek hanya tersimpan di browser ini. Unduh Excel-nya sebagai cadangan atau untuk dipindah ke perangkat lain. Hitungan ini alat bantu belajar dan pemeriksaan awal, bukan pengganti perhitungan perencana.</p></main>
+
+<script>
+
+// Penulis PDF kecil: A4, huruf standar Helvetica dan Symbol, gambar vektor dari SVG.
+const Pdf = (() => {
+  const W = 595.28, H = 841.89;
+  // ---- template laporan. L, R, atas, bw = tepi halaman; sk, tk = besar huruf teks dan tabel; ld = jarak baris; tabel: garis, buku, atau kisi ----
+  const TEMA = {
+    standar: { nama: 'Standar', ket: 'Kop instansi, judul biru', L: 62, R: 50, atas: 45, bw: 52, pri: [11, 90, 150], sk: 1, tk: 1, ld: 1.38, z2: 13, z3: 10.8, tabel: 'garis' },
+    akademik: { nama: 'Akademik', ket: 'Sampul, huruf Times, bab bernomor', L: 113.4, R: 85, atas: 85, bw: 85, pri: [0, 0, 0], sk: 1.12, tk: 1.05, ld: 1.55, z2: 13, z3: 11.6, tabel: 'buku', serif: 1, nomor: 1, sampul: 1 },
+    konsultan: { nama: 'Konsultan', ket: 'Bingkai dan kotak identitas tiap halaman', L: 52, R: 38, atas: 30, bw: 44, pri: [11, 58, 94], sk: .96, tk: .97, ld: 1.36, z2: 11, z3: 10, tabel: 'kisi', nomor: 1, bingkai: 1 },
+    ringkas: { nama: 'Ringkas', ket: 'Huruf kecil, hemat halaman, tanpa legenda', L: 40, R: 34, atas: 34, bw: 46, pri: [11, 90, 150], sk: .86, tk: .86, ld: 1.26, z2: 10.2, z3: 9.2, tabel: 'garis', padat: 1 }
+  };
+  let T = TEMA.standar, L = T.L, R = T.R, CW = W - L - R; const pakai = n => { T = TEMA[n] || TEMA.standar; L = T.L; R = T.R; CW = W - L - R; };
+  const w1 = '278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
+  const w2 = '278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'.split(' ').map(Number);
+  const w3 = '250 333 408 500 500 833 778 180 333 333 500 564 250 333 250 278 500 500 500 500 500 500 500 500 500 500 278 278 564 564 564 444 921 722 667 667 722 611 556 722 722 333 389 722 611 889 722 722 556 722 667 556 611 722 722 944 722 722 611 333 278 333 469 500 333 444 500 444 500 444 333 500 500 278 278 500 278 778 500 500 500 500 333 389 278 500 500 722 500 500 444 480 200 480 541'.split(' ').map(Number);
+  const w4 = '250 333 555 500 500 1000 833 278 333 333 500 570 250 333 250 278 500 500 500 500 500 500 500 500 500 500 333 333 570 570 570 500 930 722 667 722 722 667 611 778 778 389 500 778 667 944 722 778 611 778 722 556 667 722 722 1000 722 722 667 333 278 333 581 500 333 500 556 444 556 444 333 500 556 278 333 556 278 833 556 500 556 556 444 389 333 556 500 722 500 500 444 394 220 394 520'.split(' ').map(Number);
+  const winS = { '½': 750, '·': 250, '²': 300, '³': 300, '±': 564, '×': 564, '–': 500, '—': 1000, '’': 333, '‘': 333, '“': 444, '”': 444, '‰': 1000, '°': 400, '…': 1000, '•': 350, '¼': 750, '¹': 300, 'Ø': 722 };
+  const win = { '½': [189, 834], '·': [183, 278], '²': [178, 333], '³': [179, 333], '±': [177, 584], '×': [215, 584], '–': [150, 556], '—': [151, 1000], '’': [146, 222], '‘': [145, 222], '“': [147, 333], '”': [148, 333], '‰': [137, 1000], '°': [176, 400], '…': [133, 1000], '•': [149, 350], '¼': [188, 834], '¹': [185, 333], 'Ø': [216, 778] };
+  const sym = { 'Ω': [87, 768], 'γ': [103, 411], '√': [214, 549], 'τ': [116, 439], 'δ': [100, 494], 'α': [97, 631], 'ω': [119, 686], 'π': [112, 549], '−': [45, 549], '≤': [163, 549], '≥': [179, 549], 'Σ': [83, 592], 'σ': [115, 603], 'ε': [101, 439], 'Δ': [68, 612], '∫': [242, 274], 'φ': [102, 521], 'β': [98, 549], 'λ': [108, 549], 'ρ': [114, 549], 'ψ': [121, 686], 'ν': [110, 521], 'θ': [113, 521], '∞': [165, 713], '≈': [187, 549] };
+  const glyph = (ch, b) => {
+    const c = ch.codePointAt(0);
+    if (sym[ch]) return ['S', ...sym[ch]];
+    const su = { '⁴': 52, '⁶': 54, '⁰': 48, 'ⁿ': 110, 'ᵏ': 107, '⁻': 45, '⁵': 53, '⁷': 55, '⁸': 56, '⁹': 57 }[ch]; if (su) return ['U', su, 340];
+    const dn = { '₁': 49, '₂': 50, 'ₑ': 101 }[ch]; if (dn) return ['V', dn, 345]; if (ch === '\u0304') return ['M', 175, 0];
+    if (c >= 32 && c < 127) return [b ? 'B' : 'F', c, (T.serif ? b ? w4 : w3 : b ? w2 : w1)[c - 32]];
+    if (win[ch]) return [b ? 'B' : 'F', win[ch][0], T.serif ? winS[ch] : win[ch][1]];
+    if (c === 160) return ['F', 32, T.serif ? 250 : 278]; const lain = T.serif ? 500 : 556;
+    return c > 160 && c < 256 ? [b ? 'B' : 'F', c, lain] : [b ? 'B' : 'F', 63, lain];
+  };
+  const urai = t => [...t.normalize('NFC').replace(/ȳ/g, 'y\u0304').replace(/⅔/g, '2/3').replace(/⅓/g, '1/3').replace(/⅕/g, '1/5')];
+  const width = (t, z, b) => urai(t).reduce((s, c) => s + glyph(c, b)[2], 0) * z / 1000;
+  const n = v => String(Math.round(v * 1000) / 1000);
+  const rgb = c => c.map(v => n(v / 255)).join(' ');
+  const INK = [16, 32, 46], RED = [196, 22, 42], PRI = [11, 90, 150], MUT = [82, 99, 114], WHITE = [255, 255, 255];
+  // operator teks pada (x, y); s = -1 bila sumbu y terbalik (di dalam gambar)
+  function text(t, x, y, z, o = {}) {
+    const s = o.flip ? -1 : 1; let out = 'BT ' + (o.halo ? `1 Tr ${rgb(WHITE)} RG ${n(o.halo)} w 1 j ` : `0 Tr ${rgb(o.col || INK)} rg `), run = '', f = null, x0 = x;
+    const flush = () => { if (run) out += `/${f === 'U' || f === 'V' || f === 'M' ? 'F' : f} ${n(f === 'U' || f === 'V' ? z * .62 : z)} Tf 1 0 0 ${s} ${n(f === 'M' ? x0 - z * .417 : x0)} ${n(f === 'U' ? y + s * z * .36 : f === 'V' ? y - s * z * .14 : y)} Tm (${run}) Tj `; run = ''; x0 = x; };
+    for (const ch of urai(t)) { const [g, c, w] = glyph(ch, o.b); if (g !== f) { flush(); f = g; } run += c === 40 || c === 41 || c === 92 ? '\\' + String.fromCharCode(c) : String.fromCharCode(c); x += w * z / 1000; }
+    flush(); return out + 'ET\n';
+  }
+  class Doc {
+    constructor(head) { this.pages = []; this.gs = new Map(); this.imgs = []; this.head = head; this.bab0 = ''; this.ke = 0; this.add(); }
+    get hal() { return this.pages.length - (T.sampul ? 1 : 0); }
+    add() { this.c = []; this.pages.push(this.c); this.y = H - T.atas; this.head(this, this.pages.length); this.top = this.y; }
+    need(h) { if (this.y - h < T.bw && this.y < this.top - 1) this.add(); }
+    op(s) { this.c.push(s); }
+    text(t, x, y, z, o) { this.op(text(t, x, y, z, o)); }
+    line(x1, y1, x2, y2, w = .7, c = INK) { this.op(`${rgb(c)} RG ${n(w)} w ${n(x1)} ${n(y1)} m ${n(x2)} ${n(y2)} l S\n`); }
+    alpha(a) { const k = n(a); if (!this.gs.has(k)) this.gs.set(k, 'G' + this.gs.size); return `/${this.gs.get(k)} gs `; }
+    // baris = [{t, b, sub, col}], dibungkus per kata
+    wrap(runs, z, w) {
+      const lines = [[]]; let x = 0;
+      for (const r of runs) for (const t of r.t.split(/( +)/)) {
+        if (!t) continue; const q = r.sub ? z * .72 : z, k = width(t, q, r.b);
+        const prev = lines.at(-1).at(-1);
+        if (x + k > w && x > 0 && !(r.sub) && (!prev || / $/.test(prev.t) || /^ /.test(t))) { lines.push([]); x = 0; if (/^ +$/.test(t)) continue; }
+        lines.at(-1).push({ ...r, t, x, q }); x += k;
+      }
+      return lines;
+    }
+    para(runs, { z = 10, x = L, w = CW - (x - L), gap = 3, lead = T.ld, utuh } = {}) {
+      if (!utuh) { z *= T.sk; gap *= T.sk; }
+      for (const ln of this.wrap(runs, z, w)) { this.need(z * lead); this.y -= z * lead; for (const r of ln) this.text(r.t, x + r.x, this.y + (r.sub ? -z * .18 : 0), r.q, r); }
+      this.y -= gap;
+    }
+    // bab0 = awalan nomor subbab; null berarti tanpa nomor
+    bab(t, no) { this.bab0 = no + '.'; this.ke = 0; const z = T.z2 + 2; this.need(120); this.para([{ t: no + '. ' + t, b: true, col: T.nomor ? T.pri : INK }], { z, gap: 2, utuh: 1, lead: 1.3 }); }
+    heading(t, lv) {
+      const z = lv === 2 ? T.z2 : T.z3, p = T.padat ? .6 : 1; if (lv === 2 && T.nomor && this.bab0 !== null) t = `${this.bab0}${++this.ke}${this.bab0 ? '' : '.'} ${t}`; this.need((lv === 2 ? 105 : 52) * (T.padat ? .8 : 1)); this.y -= (lv === 2 ? 11 : 6) * p;
+      if (lv === 2 && T.bingkai) { this.op(`${rgb([226, 236, 244])} rg ${n(L)} ${n(this.y - z * 1.62)} ${n(CW)} ${n(z * 1.62)} re f\n`); this.y += z * .22; this.para([{ t, b: true, col: T.pri }], { x: L + 6, z, gap: z * .46 + 4, utuh: 1, lead: 1.38 }); return; }
+      this.para([{ t, b: true, col: lv === 2 ? T.pri : INK }], { z, gap: lv === 2 ? 4 * p : 2, utuh: 1, lead: 1.38 }); if (lv === 2 && T.padat) { this.line(L, this.y - .8, W - R, this.y - .8, .5, [170, 184, 196]); this.y -= 3.4; }
+    }
+    // rows: [{cells:[{runs, right}], head}]
+    table(rows, { z = 9, x = L } = {}) {
+      z *= T.tk; if (CW < 420 && Math.max(...rows.map(r => r.cells.length)) > 9) z *= .84; const jenis = T.tabel, sela = T.padat ? 3 : 5;
+      const nc = Math.max(...rows.map(r => r.cells.length)), len = runs => runs.reduce((s, r) => s + width(r.t, r.sub ? z * .72 : z, r.b), 0), cw = Array(nc).fill(0);
+      rows.forEach(r => r.cells.forEach((c, i) => cw[i] = Math.max(cw[i], len(c.runs) + 16)));
+      const tot = cw.reduce((a, b) => a + b, 0), lim = CW - (x - L), k = Math.min(lim / tot, 1.7);
+      // bila terlalu lebar, kolom sempit tetap utuh dan hanya kolom lebar yang dipersempit
+      if (k < 1) { let sisa = lim, W = cw.map((_, i) => i), S; while ((S = W.filter(i => cw[i] <= sisa / W.length)).length && S.length < W.length) { S.forEach(i => sisa -= cw[i]); W = W.filter(i => !S.includes(i)); } const t = W.reduce((s, i) => s + cw[i], 0); W.forEach(i => cw[i] *= sisa / t); } else cw.forEach((v, i) => cw[i] = v * k);
+      const sum = cw.reduce((a, b) => a + b, 0), hd = rows.find(r => r.head);
+      const put = r => {
+        const cells = r.cells.map((c, i) => this.wrap(c.runs.map(q => ({ ...q, b: q.b || r.head })), z, cw[i] - 10)), h = Math.max(...cells.map(c => c.length)) * z * 1.32 + sela;
+        if (this.y - h < T.bw) { this.add(); if (hd && r !== hd) put(hd); }
+        const y0 = this.y; if (r.head && jenis !== 'buku') this.op(`0.93 0.957 0.976 rg ${n(x)} ${n(y0 - h)} ${n(sum)} ${n(h)} re f\n`); if (jenis === 'buku' && (r.head || r === rows[0])) this.line(x, y0, x + sum, y0, 1);
+        let cx = x; cells.forEach((ls, i) => { ls.forEach((ln, j) => { const e = ln.at(-1), lw = e ? e.x + width(e.t, e.q, e.b) : 0, dx = r.cells[i].right ? cw[i] - 6 - lw : 5; for (const q of ln) this.text(q.t, cx + dx + q.x, y0 - 2 - z * (.98 + j * 1.32) - (q.sub ? z * .18 : 0), q.q, q); }); cx += cw[i]; });
+        this.y -= h; if (jenis === 'buku') { if (r.head || r === rows.at(-1)) this.line(x, this.y, x + sum, this.y, r.head ? .6 : 1); return; } this.line(x, this.y, x + sum, this.y, .4, [170, 184, 196]);
+        if (jenis === 'kisi') { this.line(x, y0, x + sum, y0, .4, [170, 184, 196]); let vx = x; for (const c of [0, ...cw]) { vx += c; this.line(vx, y0, vx, this.y, .4, [170, 184, 196]); } }
+      };
+      this.y -= 3; this.need(Math.min(rows.length, 4) * (z * 1.32 + sela)); rows.forEach(put); this.y -= 6;
+    }
+    // gambar vektor dari isi <svg>; 1 px = 0,75 pt sehingga 1 cm layar = 1 cm kertas
+    figure(svg, w, h, maks = 1) {
+      const k = Math.min(.75, CW / w, maks); this.need(h * k + 4); const x = L + (CW - w * k) / 2;
+      this.op(`q ${n(k)} 0 0 ${n(-k)} ${n(x)} ${n(this.y)} cm 0 0 ${n(w)} ${n(h)} re W n 1 J 1 j\n`);
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.innerHTML = svg; for (const c of el.children) this.shape(c);
+      this.op('Q\n'); this.y -= h * k + 6;
+    }
+    shape(e) {
+      const g = a => e.getAttribute(a), f = (a, d = 0) => g(a) === null ? d : parseFloat(g(a)), C = v => !v || v === 'none' ? null : v[0] === '#' && v.length === 7 ? [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)) : { '--ink': INK, '--red': RED, '--pri': PRI, '--mut': MUT, '--bg': WHITE, '--g5': [188, 202, 213], '--g1': [227, 234, 239], '--line': [207, 217, 224], '--soft': WHITE, '--ok': PRI, '--ek': [168, 84, 0], '--hj': [29, 122, 62], '--bar': [11, 58, 94] }[v.slice(4, -1)] || INK;
+      if (g('visibility') === 'hidden') return;
+      if (e.tagName === 'g') {
+        this.op('q '); if (g('opacity') !== null) this.op(this.alpha(f('opacity', 1)));
+        for (const [, t, v] of (g('transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) { const p = v.split(/[ ,]+/).map(Number); if (t === 'translate') this.op(`1 0 0 1 ${n(p[0])} ${n(p[1] || 0)} cm `); if (t === 'scale') this.op(`${n(p[0])} 0 0 ${n(p[0])} 0 0 cm `); if (t === 'rotate') { const a = p[0] * Math.PI / 180; this.op(`${n(Math.cos(a))} ${n(Math.sin(a))} ${n(-Math.sin(a))} ${n(Math.cos(a))} 0 0 cm `); } }
+        for (const c of e.children) this.shape(c); this.op('Q\n'); return;
+      }
+      if (e.tagName === 'text') {
+        const t = e.textContent, z = f('data-z', 13), tb = g('data-b') === '1', cl = g('class'), an = g('text-anchor'), x = f('x') - (an === 'middle' ? .5 : an === 'end' ? 1 : 0) * width(t, z, tb), col = { r: RED, b: PRI, m: MUT, d: MUT }[cl] || C(g('data-c') || (/fill:(var\(--[\w-]+\))/.exec(g('style') || '') || [])[1] || 'x');
+        this.op('q ' + text(t, x, f('y'), z, { flip: 1, halo: 3.5, b: tb }) + text(t, x, f('y'), z, { flip: 1, col, b: tb }) + 'Q\n'); return;
+      }
+      if (e.tagName === 'image') { // JPEG di dalam gambar
+        const u = g('href') || ''; if (!u.startsWith('data:image/jpeg;base64,')) return; this.jpg ||= new Map(); let m = this.jpg.get(u); if (!m) { const b = Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0)); let i = 2; while (i < b.length && !(b[i + 1] >= 0xC0 && b[i + 1] <= 0xC2)) i += 2 + (b[i + 2] << 8 | b[i + 3]); m = { w: b[i + 7] << 8 | b[i + 8], h: b[i + 5] << 8 | b[i + 6], data: b }; this.jpg.set(u, m); }
+        this.op('q 1 0 0 -1 0 0 cm '); this.image(m, f('x'), -f('y') - f('height'), f('width'), f('height')); this.op('Q\n'); return;
+      }
+      let d = '';
+      const cir = (x, y, r) => { const q = r * .5523; return `${n(x + r)} ${n(y)} m ${n(x + r)} ${n(y + q)} ${n(x + q)} ${n(y + r)} ${n(x)} ${n(y + r)} c ${n(x - q)} ${n(y + r)} ${n(x - r)} ${n(y + q)} ${n(x - r)} ${n(y)} c ${n(x - r)} ${n(y - q)} ${n(x - q)} ${n(y - r)} ${n(x)} ${n(y - r)} c ${n(x + q)} ${n(y - r)} ${n(x + r)} ${n(y - q)} ${n(x + r)} ${n(y)} c h `; };
+      if (e.tagName === 'line') d = `${n(f('x1'))} ${n(f('y1'))} m ${n(f('x2'))} ${n(f('y2'))} l `;
+      if (e.tagName === 'circle') d = cir(f('cx'), f('cy'), f('r'));
+      if (e.tagName === 'polyline') d = g('points').trim().split(/\s+/).map((p, i) => p.split(',').map(v => n(+v)).join(' ') + (i ? ' l ' : ' m ')).join('');
+      if (e.tagName === 'rect') { const x = f('x'), y = f('y'), w = f('width'), h = f('height'), q = Math.min(f('rx'), w / 2, h / 2), t = q * .4477; d = q ? `${n(x + q)} ${n(y)} m ${n(x + w - q)} ${n(y)} l ${n(x + w - t)} ${n(y)} ${n(x + w)} ${n(y + t)} ${n(x + w)} ${n(y + q)} c ${n(x + w)} ${n(y + h - q)} l ${n(x + w)} ${n(y + h - t)} ${n(x + w - t)} ${n(y + h)} ${n(x + w - q)} ${n(y + h)} c ${n(x + q)} ${n(y + h)} l ${n(x + t)} ${n(y + h)} ${n(x)} ${n(y + h - t)} ${n(x)} ${n(y + h - q)} c ${n(x)} ${n(y + q)} l ${n(x)} ${n(y + t)} ${n(x + t)} ${n(y)} ${n(x + q)} ${n(y)} c h ` : `${n(x)} ${n(y)} ${n(w)} ${n(h)} re `; }
+      if (e.tagName === 'path') {
+        const T = g('d').match(/[MLHVAQZmlhvaqz]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || []; let i = 0, c = '', x = 0, y = 0, xm = 0, ym = 0; const N = () => parseFloat(T[i++]);
+        while (i < T.length) {
+          if (/[a-z]$/i.test(T[i]) && T[i].length === 1) c = T[i++];
+          if (c === 'Z' || c === 'z') { d += 'h '; x = xm; y = ym; continue; }
+          if (c === 'Q' || c === 'q') { const a = c === 'q' ? x : 0, b = c === 'q' ? y : 0, p = N() + a, q = N() + b, X = N() + a, Y = N() + b; d += `${n(x + (p - x) * 2 / 3)} ${n(y + (q - y) * 2 / 3)} ${n(X + (p - X) * 2 / 3)} ${n(Y + (q - Y) * 2 / 3)} ${n(X)} ${n(Y)} c `; x = X; y = Y; continue; }
+          if (c === 'A' || c === 'a') {
+            const r = N(); N(); N(); const lg = N(), sw = N(), X = N() + (c === 'a' ? x : 0), Y = N() + (c === 'a' ? y : 0), dx = X - x, dy = Y - y, q = Math.hypot(dx, dy), hh = Math.sqrt(Math.max(0, r * r - q * q / 4));
+            let best = null; for (const s of [1, -1]) { const ox = (x + X) / 2 - s * hh * dy / q, oy = (y + Y) / 2 + s * hh * dx / q, a = Math.atan2(y - oy, x - ox); let b = Math.atan2(Y - oy, X - ox) - a; if (sw && b < 0) b += 2 * Math.PI; if (!sw && b > 0) b -= 2 * Math.PI; if (hh < q * 1e-4 || (Math.abs(b) > Math.PI) === !!lg) best = [ox, oy, a, b]; }
+            if (best) for (let j = 1; j <= 24; j++) { const a = best[2] + best[3] * j / 24; d += `${n(best[0] + r * Math.cos(a))} ${n(best[1] + r * Math.sin(a))} l `; } x = X; y = Y; continue;
+          }
+          if (c === 'H') x = N(); else if (c === 'V') y = N(); else if (c === 'h') x += N(); else if (c === 'v') y += N(); else if (c === 'l' || c === 'm') { x += N(); y += N(); } else { x = N(); y = N(); }
+          d += `${n(x)} ${n(y)} ${c === 'M' || c === 'm' ? 'm' : 'l'} `; if (c === 'M' || c === 'm') { xm = x; ym = y; c = c === 'M' ? 'L' : 'l'; }
+        }
+      }
+      const fl = e.tagName === 'line' || g('fill') === 'none' ? null : C(g('fill') || 'x'), st = C(g('stroke')), fa = f('fill-opacity', 1), sa = f('stroke-opacity', 1); if (!fl && !st) return;
+      const dash = g('stroke-dasharray');
+      if (fl) this.op(`q ${fa < 1 ? this.alpha(fa) : ''}${rgb(fl)} rg ${d}${g('fill-rule') === 'evenodd' ? 'f*' : 'f'} Q\n`);
+      if (st) this.op(`q ${sa < 1 ? this.alpha(sa) : ''}${dash ? `[${dash}] 0 d ` : ''}${rgb(st)} RG ${n(f('stroke-width', 1))} w ${d}S Q\n`);
+    }
+    image(im, x, y, w, h) { let i = this.imgs.indexOf(im); if (i < 0) i = this.imgs.push(im) - 1; this.op(`q ${n(w)} 0 0 ${n(h)} ${n(x)} ${n(y)} cm /I${i} Do Q\n`); }
+    // logo pihak proyek berjajar di bawah kop; daftar = [[keterangan, gambar]]
+    pihak(daftar) {
+      const A = daftar.filter(d => d[1]); if (!A.length) return; const w = CW / A.length, h = 66, y = this.y + 5, g = [170, 184, 196];
+      A.forEach(([t, m], i) => { const s = Math.min((w - 24) / m.w, 42 / m.h), a = m.w * s, b = m.h * s, x = L + i * w; this.text(t, x + (w - width(t, 7.8)) / 2, y - 11, 7.8, { col: MUT }); this.image(m, x + (w - a) / 2, y - 16 - 23 - b / 2, a, b); if (i) this.line(x, y - 3, x, y - h + 3, .5, g); });
+      this.line(L, y - h, W - R, y - h, .6, g); this.y = y - h - 8;
+    }
+    save(title, foot) {
+      const mulai = T.sampul ? 1 : 0, nh = this.pages.length - mulai;
+      this.pages.forEach((c, i) => { if (i < mulai) return; const p = `Halaman ${i + 1 - mulai} dari ${nh}`; if (T.bingkai) { c.push(text(`${i + 1} dari ${nh}`, W - R - 72, this.yHal, 8.5, {})); return; } if (T.sampul) { const q = String(i); c.push(text(q, L + (CW - width(q, 11)) / 2, 45, 11, {})); return; } c.push(`${rgb([170, 184, 196])} RG .5 w ${n(L)} ${n(T.bw - 10)} m ${n(W - R)} ${n(T.bw - 10)} l S\n`, text(foot, L, T.bw - 22, 8, { col: MUT }), text(p, W - R - width(p, 8), T.bw - 22, 8, { col: MUT })); });
+      const out = [], off = []; let len = 0; const put = s => { const b = typeof s === 'string' ? Uint8Array.from(s, c => c.charCodeAt(0) & 255) : s; out.push(b); len += b.length; };
+      const obj = (i, ...p) => { off[i] = len; put(`${i} 0 obj\n`); p.forEach(put); put('\nendobj\n'); }, np = this.pages.length, G = [...this.gs], g0 = 7, i0 = g0 + G.length, p0 = i0 + this.imgs.length;
+      put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+      obj(1, '<</Type/Catalog/Pages 2 0 R/Lang(id)>>'); obj(2, `<</Type/Pages/Count ${np}/Kids[${this.pages.map((_, i) => p0 + 2 * i + ' 0 R').join(' ')}]>>`);
+      obj(3, `<</Type/Font/Subtype/Type1/BaseFont/${T.serif ? 'Times-Roman' : 'Helvetica'}/Encoding/WinAnsiEncoding>>`); obj(4, `<</Type/Font/Subtype/Type1/BaseFont/${T.serif ? 'Times-Bold' : 'Helvetica-Bold'}/Encoding/WinAnsiEncoding>>`); obj(5, '<</Type/Font/Subtype/Type1/BaseFont/Symbol>>');
+      obj(6, `<</Title<FEFF${[...Array(title.length).keys()].map(i => title.charCodeAt(i).toString(16).padStart(4, '0')).join('')}>/Producer(MWStructure)>>`);
+      G.forEach(([a], i) => obj(g0 + i, `<</Type/ExtGState/ca ${a}/CA ${a}>>`));
+      this.imgs.forEach((m, i) => obj(i0 + i, `<</Type/XObject/Subtype/Image/Width ${m.w}/Height ${m.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${m.data.length}>>stream\n`, m.data, '\nendstream'));
+      const res = `<</Font<</F 3 0 R/B 4 0 R/S 5 0 R>>/ExtGState<<${G.map(([, k], i) => `/${k} ${g0 + i} 0 R`).join('')}>>/XObject<<${this.imgs.map((_, i) => `/I${i} ${i0 + i} 0 R`).join('')}>>>>`;
+      this.pages.forEach((c, i) => { const s = c.join(''); obj(p0 + 2 * i, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources${res}/Contents ${p0 + 2 * i + 1} 0 R>>`); obj(p0 + 2 * i + 1, `<</Length ${s.length}>>stream\n`, s, '\nendstream'); });
+      const x = len; put(`xref\n0 ${off.length}\n0000000000 65535 f \n` + off.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<</Size ${off.length}/Root 1 0 R/Info 6 0 R>>\nstartxref\n${x}\n%%EOF\n`);
+      return new Blob(out, { type: 'application/pdf' });
+    }
+  }
+  const PIHAK = [['owner', 'Pemilik proyek (owner)'], ['konsultan', 'Konsultan'], ['kontraktor', 'Kontraktor']];
+  // data URL JPEG menjadi gambar PDF, dan berkas pilihan pengguna menjadi data URL JPEG paling besar 500 px
+  async function muat(u) { if (!u) return null; const i = new Image(); i.src = u; await i.decode(); return { w: i.naturalWidth, h: i.naturalHeight, data: Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0)) }; }
+  async function kecilkan(berkas) { const u = URL.createObjectURL(berkas), i = new Image(); try { i.src = u; await i.decode(); const k = Math.min(1, 500 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.max(1, i.width * k | 0); c.height = Math.max(1, i.height * k | 0); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .92); } finally { URL.revokeObjectURL(u); } }
+  const sahLogo = o => Object.fromEntries(PIHAK.map(([k]) => [k, typeof o?.[k] === 'string' && o[k].startsWith('data:image/jpeg;base64,') ? o[k] : null]));
+  const muatPihak = o => Promise.all(PIHAK.map(async ([k, t]) => [t, await muat(o[k])]));
+  // isian tiga logo: berkas, pratinjau, dan tombol hapus
+  function isianPihak(wadah, ambil, ubah, galat) {
+    wadah.innerHTML = PIHAK.map(([k, t]) => `<div class="pk"><label><span>Logo ${k}</span><input type="file" data-l="${k}" accept="image/png,image/jpeg,image/webp"></label><div class="lgp" hidden><img alt="Logo ${k}"><button type="button" data-h="${k}">Hapus</button></div></div>`).join('');
+    const tampil = () => { const o = ambil(); for (const [k] of PIHAK) { const i = wadah.querySelector(`[data-l="${k}"]`).closest('.pk'), g = i.querySelector('.lgp'); g.hidden = !o[k]; if (o[k]) g.querySelector('img').src = o[k]; else i.querySelector('input').value = ''; } };
+    wadah.onchange = async e => { const k = e.target.dataset.l, f = e.target.files?.[0]; if (!k || !f) return; try { ubah(k, await kecilkan(f)); galat(''); } catch { galat('Berkas logo tidak bisa dibaca. Pakai PNG atau JPG.'); } tampil(); };
+    wadah.onclick = e => { const k = e.target.dataset.h; if (k) { ubah(k, null); tampil(); } }; return tampil;
+  }
+  // isian kop boleh beberapa baris (Enter); satu() untuk nama berkas dan judul di kepala halaman lanjutan
+  const baris = t => String(t || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 6), satu = t => baris(t).join(' ');
+  // awal laporan sesuai template: kop atau sampul, judul, dan identitas. k = isian kop, im = logo, lh = logo pihak
+  function mulai({ tema, judul, k, im, lh }) {
+    pakai(tema); const tl = baris(judul), title = tl.join(' '), mid = (L + W - R) / 2, s = x => String(x || '').trim(), G = [170, 184, 196];
+    const muat = (D, t, x, y, z, b, w, tengah, col) => { while (z > 6 && width(t, z, b) > w) z -= .25; D.text(t, tengah ? x - width(t, z, b) / 2 : x, y, z, { b, col }); return z; };
+    const gbr = (D, m, x, y, w, h) => { const q = Math.min(w / m.w, h / m.h); D.image(m, x + (w - m.w * q) / 2, y + (h - m.h * q) / 2, m.w * q, m.h * q); };
+    const bungkus = (D, t, z, b, w, maks) => D.wrap([{ t, b }], z, w).slice(0, maks).map(l => l.map(r => r.t).join('').trim());
+    if (T.sampul) { // sampul, lalu isi mulai halaman 1
+      const D = new Doc(() => {}); let y = H - 120; const tulis = (t, z, b, jarak = 1.35) => { for (const q of bungkus(D, t, z, b, CW, 4)) { y -= z * jarak; D.text(q, mid - width(q, z, b) / 2, y, z, { b }); } };
+      for (const t of tl) tulis(t.toUpperCase(), 16, 1); if (s(k.proyek)) { y -= 14; tulis(s(k.proyek), 13, 0); }
+      if (im) gbr(D, im, mid - 65, 430, 130, 130); y = 385; if (s(k.oleh)) { tulis('Disusun oleh:', 12, 0); y -= 4; tulis(s(k.oleh), 13, 1); } if (s(k.nomor)) tulis(s(k.nomor), 12, 0); if (s(k.cek)) { y -= 12; tulis('Diperiksa oleh:', 12, 0); y -= 4; tulis(s(k.cek), 13, 1); }
+      if (lh.some(l => l[1])) { D.y = 262; D.pihak(lh); } y = 178; for (const t of baris(k.inst)) tulis(t.toUpperCase(), 13, 1, 1.25); for (const t of baris(k.unit)) tulis(t, 12, 1, 1.25); for (const t of baris(k.alamat)) tulis(t, 10.5, 0, 1.25); if (s(k.tgl)) tulis(s(k.tgl), 12, 0, 1.4);
+      D.add(); return D;
+    }
+    if (T.bingkai) return new Doc((D, n) => { // kotak identitas di tiap halaman
+      const x0 = L - 10, x1 = W - R + 10, y0 = H - 28, kr = 78, kn = 150, y1 = y0 - 62, y2 = y1 - 17, garis = (...a) => D.line(...a, .8, INK), xk = x1 - kn, xt = x0 + (im ? kr : 0), wt = xk - xt;
+      garis(x0, y0, x1, y0); garis(x0, 28, x1, 28); garis(x0, y0, x0, 28); garis(x1, y0, x1, 28); garis(x0, y1, x1, y1); garis(x0, y2, x1, y2); garis(xk, y0, xk, y1); if (im) { garis(xt, y0, xt, y1); gbr(D, im, x0 + 7, y1 + 6, kr - 14, 50); }
+      const A = [...baris(k.inst).slice(0, 1).map(t => [t.toUpperCase(), 10, 1, INK]), ...baris(k.unit).slice(0, 1).map(t => [t, 8.4, 0, MUT]), ...bungkus(D, title, 11.5, 1, wt - 16, 2).map(t => [t, 11.5, 1, T.pri])], th = A.reduce((q, a) => q + a[1] * 1.3, 0); let y = y0 - (62 - th) / 2; for (const [t, z, b, c] of A) { y -= z * 1.02; muat(D, t, xt + wt / 2, y, z, b, wt - 14, 1, c); y -= z * .28; }
+      [['Nomor', s(k.nomor)], ['Tanggal', s(k.tgl)], ['Halaman', '']].forEach(([a, b], i) => { const v = y0 - i * 62 / 3; if (i) D.line(xk, v, x1, v, .4, G); D.text(a, xk + 6, v - 13.5, 8, { col: MUT }); if (b) muat(D, b, x1 - 82, v - 13.5, 8.5, 0, 78); }); D.yHal = y0 - 2 * 62 / 3 - 13.5;
+      const w = (x1 - x0) / 3; [['Proyek', k.proyek], ['Disusun', k.oleh], ['Diperiksa', k.cek]].forEach(([a, b], i) => { const x = x0 + i * w; if (i) D.line(x, y1, x, y2, .4, G); D.text(a, x + 6, y1 - 11.5, 8, { col: MUT }); muat(D, s(b) || '–', x + 48, y1 - 11.5, 8.5, 1, w - 52); }); D.y = y2 - 8; if (n === 1) D.pihak(lh);
+    });
+    const D = new Doc((D, n) => {
+      if (n > 1 && !(k.tiap && !T.padat)) { D.text(title, L, D.y, 8.5, { col: MUT }); D.line(L, D.y - 6, W - R, D.y - 6, .5, G); D.y -= T.padat ? 12 : 16; return; }
+      if (T.padat) { const A = [...baris(k.inst), ...baris(k.unit)].join(', '); if (A || im) { let x = L; if (im) { const q = Math.min(60 / im.w, 24 / im.h); D.image(im, L, D.y - 14, im.w * q, im.h * q); x += im.w * q + 8; } if (A) muat(D, A, x, D.y - 5, 9, 1, W - R - x); D.y -= 20; D.line(L, D.y, W - R, D.y, 1); D.y -= 4; } D.pihak(lh); return; }
+      const A = [[s(k.inst).toUpperCase(), 14.5, 1], [k.unit || '', 11.5, 1], [k.alamat || '', 8.8, 0]].flatMap(([t, z, b]) => baris(t).map(q => [q, z, b])); if (!A.length && !im) { D.y += 8; D.pihak(lh); return; }
+      let lw = 0; const top = D.y + 10, th = A.reduce((q, t) => q + t[1] * 1.32, 0), bh = Math.max(th, im ? 58 : 0); if (im) { const q = Math.min(78 / im.w, 58 / im.h); lw = im.w * q; D.image(im, L, top - bh / 2 - im.h * q / 2, lw, im.h * q); }
+      let y = top - (bh - th) / 2; const w = CW - (lw ? 2 * lw + 20 : 0); for (const [t, z, b] of A) { y -= z * 1.05; muat(D, t, mid, y, z, b, w, 1); y -= z * .27; } D.y = top - bh - 7; D.line(L, D.y, W - R, D.y, 2); D.line(L, D.y - 2.8, W - R, D.y - 2.8, .6); D.y -= 12; D.pihak(lh);
+    });
+    if (T.padat) { for (const t of tl) { D.y -= 15; muat(D, t, L, D.y, 13, 1, CW); } const I = [s(k.proyek) && 'Proyek: ' + s(k.proyek), s(k.nomor) && 'Nomor: ' + s(k.nomor), s(k.oleh) && 'Disusun: ' + s(k.oleh), s(k.cek) && 'Diperiksa: ' + s(k.cek), s(k.tgl)].filter(Boolean).join('  •  '); D.y -= 2; if (I) D.para([{ t: I, col: MUT }], { z: 9.6, gap: 1 }); return D; }
+    D.y -= 20; tl.forEach((t, i) => { if (i) D.y -= 19; muat(D, t, mid, D.y, 15, 1, CW, 1); }); D.y -= 12;
+    for (const [a, b] of [['Proyek / tugas', k.proyek], ['Nomor / NIM', k.nomor], ['Disusun oleh', k.oleh], ['Diperiksa oleh', k.cek], ['Tanggal', k.tgl]]) if (s(b)) { D.y -= 13.5; D.text(a, L, D.y, 9.8, {}); D.text(':', L + 82, D.y, 9.8, {}); muat(D, b, L + 90, D.y, 9.8, 0, CW - 90); } D.y -= 6; return D;
+  }
+  // pilihan template dengan gambar kecil; ubah(kunci) dipanggil saat dipilih
+  function isianTema(wadah, ambil, ubah) {
+    const g = (y, w, x = 8, h = 2.4, c = 'g') => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`, isi = (y, n) => Array.from({ length: n }, (_, i) => g(y + i * 5, 44 - i % 3 * 7)).join('');
+    const GB = { standar: g(6, 26, 17, 3, 't') + g(11, 44, 8, 1, 't') + g(16, 30, 15, 3, 't') + g(24, 16, 8, 3, 'p') + isi(30, 3) + g(48, 20, 8, 3, 'p') + isi(54, 5), akademik: g(12, 36, 12, 3, 't') + g(17, 26, 17, 3, 't') + '<circle class="b" cx="30" cy="38" r="8"/>' + g(54, 18, 21) + g(59, 24, 18, 2.4, 't') + g(70, 32, 14, 3, 't'), konsultan: '<path class="b" d="M4 4h52v76H4zM4 18h52M4 23h52M17 4v14M42 4v14"/>' + g(9, 18, 20, 3, 't') + g(28, 46, 7, 5, 'k') + isi(37, 3) + g(54, 46, 7, 5, 'k') + isi(63, 3), ringkas: g(5, 28, 5, 3, 't') + Array.from({ length: 17 }, (_, i) => g(12 + i * 4, i % 6 ? 50 - i % 4 * 6 : 18, 5, i % 6 ? 1.6 : 2.4, i % 6 ? 'g' : 'p')).join('') };
+    wadah.innerHTML = `<style>.tpl{border:0;padding:0;margin:0;min-width:0}.tpl legend{font-size:14px;color:var(--mut);padding:0;margin-bottom:5px}.tpl>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tpl label{display:block;align-content:start;position:relative;border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;color:var(--ink);font-size:15px;line-height:1.3}.tpl label:has(:checked){border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}.tpl label:has(:focus-visible){outline:3px solid #ff5a68;outline-offset:2px}.tpl input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.tpl svg{display:block;width:60px;height:84px;margin:0 auto 6px;background:#fff;border:1px solid #cfd9e0}.tpl b{display:block;font-weight:600}.tpl small{display:block;font-size:13px;line-height:1.3;color:var(--mut)}.tpl .g{fill:#c3ced6}.tpl .t{fill:#10202e}.tpl .p{fill:#0b5a96}.tpl .k{fill:#cfe0ee}.tpl .b{fill:none;stroke:#10202e;stroke-width:1}@media(max-width:560px){.tpl>div{grid-template-columns:1fr 1fr}}</style><fieldset class="tpl"><legend>Template</legend><div>${Object.entries(TEMA).map(([k, t]) => `<label><input type="radio" name="tpl" value="${k}"><svg viewBox="0 0 60 84" aria-hidden="true">${GB[k]}</svg><b>${t.nama}</b><small>${t.ket}</small></label>`).join('')}</div></fieldset>`;
+    const tampil = () => { for (const i of wadah.querySelectorAll('input')) { i.checked = i.value === sahTema(ambil()); i.toggleAttribute('autofocus', i.checked); } }; wadah.onchange = e => { if (e.target.name === 'tpl') ubah(e.target.value); }; tampil(); return tampil;
+  }
+  const sahTema = t => Object.hasOwn(TEMA, t) ? t : 'standar';
+  return { TEMA, mulai, isianTema, sahTema, get L() { return L; }, get R() { return R; }, get CW() { return CW; }, get PRI() { return T.pri; }, get BW() { return T.bw; }, get T() { return T; }, baris, satu, PIHAK, muat, kecilkan, sahLogo, muatPihak, isianPihak, Doc, width, W, H, INK, MUT, RED };
+})();
+// Laporan PDF A4 berkop untuk halaman kalkulator. Penulis PDF-nya (Pdf) diambil dari index.html saat dirakit.
+const LaporanPdf = (() => {
+  const KF = ['inst', 'unit', 'alamat', 'proyek', 'nomor', 'oleh', 'cek'], KK = 'statika-kop-1'; // kop sama dengan kalkulator statika
+  const L = [['inst', 'Instansi atau perusahaan', 180, 1, 1], ['unit', 'Fakultas, bagian, atau divisi', 220, 1, 1], ['alamat', 'Alamat dan kontak', 280, 1, 1], ['judul', 'Judul laporan', 220, 1, 1], ['proyek', 'Proyek atau tugas', 80], ['nomor', 'Nomor atau NIM', 50], ['oleh', 'Disusun oleh', 60], ['cek', 'Diperiksa oleh', 60], ['tgl', 'Tanggal', 40]];
+  const bacaKop = () => { try { return JSON.parse(localStorage.getItem(KK) || '{}') || {}; } catch { return {}; } };
+  // isi HTML menjadi baris teks bergaya
+  function runs(el, dasar = {}) { const R = [[]], go = (e, s) => { for (const c of e.childNodes) if (c.nodeType === 3) { const t = c.data.replace(/\s+/g, ' '); if (t && (t !== ' ' || R.at(-1).length)) R.at(-1).push({ t, ...s }); } else if (c.nodeType === 1 && c.tagName !== 'BUTTON') { if (c.tagName === 'BR') { R.push([]); continue; } go(c, { ...s, b: s.b || c.tagName === 'B', sub: s.sub || c.tagName === 'SUB' }); } }; go(el, dasar); return R.filter(l => l.length); }
+  const html = (t, d) => { const e = document.createElement('div'); e.innerHTML = t; return runs(e, d).flat(); };
+  const baris = t => [...t.rows].map(r => ({ head: !!r.querySelector('th'), cells: [...r.cells].map(c => ({ runs: runs(c, c.classList.contains('no') ? { b: true, col: Pdf.RED } : c.classList.contains('ya') ? { b: true, col: Pdf.PRI } : {}).flat(), right: c.classList.contains('n') })) }));
+  // legenda dibagi dua kolom berdampingan supaya hemat halaman
+  const duaKolom = R => { const [k, ...B] = R, n = Math.ceil(B.length / 2), kosong = k.cells.map(() => ({ runs: [] })); if (B.length < 8) return R; return [{ head: true, cells: [...k.cells, ...k.cells] }, ...Array.from({ length: n }, (_, i) => ({ cells: [...B[i].cells, ...(B[n + i]?.cells || kosong)] }))]; };
+  async function buat({ judul, k, utama, pesan, gambar, langkah, isi, pilih, logo, lp, tema }) {
+    const P = Pdf; judul = P.baris(judul).join('\n'); const kaki = P.satu(judul), im = await P.muat(logo), lh = await P.muatPihak(lp), awal = () => P.mulai({ tema, judul, k, im, lh });
+    // isi(D, hal) menulis badan laporan dan mengembalikan nomor halaman tiap bagian; diulang sampai nomornya tetap
+    if (isi) { let hal = [], D; for (let i = 0; i < 5; i++) { D = awal(); const b = isi(D, hal, pilih); if (b.join() === hal.join()) break; hal = b; } return D.save(kaki, kaki); }
+    const D = awal();
+    const S = (t, right, d) => ({ runs: html(t, d), right });
+    D.heading('Hasil', 2); D.table(utama.map(([n, l]) => ({ cells: [S(l), S(n, 1, { b: true })] })));
+    for (const [j, t] of pesan) D.para([{ t: j === 'x' ? '× ' : '• ', b: true, col: j === 'x' ? P.RED : P.PRI }, ...html(t, j === 'x' ? { col: P.RED } : {})], { z: 9.4, gap: 1.5 });
+    // gambar pertama dikecilkan sampai 70% supaya muat di sisa halaman; bila tetap tidak muat, ditaruh setelah bagian pertama langkah
+    const ada = gambar.length > 0, k0 = ada ? Math.min(.75, P.CW / gambar[0].w) : 0, muatK = () => (D.y - P.BW - 48) / gambar[0].h; let sudah = !ada, bagian = 0;
+    const taruh = () => { sudah = true; const k = muatK(); if (k < .7 * k0) D.need(1e4); D.heading('Gambar', 2); gambar.forEach((g, i) => D.figure(g.svg, g.w, g.h, i ? 1 : Math.min(k0, k < .7 * k0 ? 1 : k))); }; if (ada && muatK() >= .7 * k0) taruh();
+    const w = document.createElement('div'); w.innerHTML = langkah; for (const e of w.children) { const c = e.classList; if (P.T.padat && (c.contains('lgj') || e.querySelector('.lg'))) continue; if (e.tagName === 'H2' && bagian++ && !sudah) taruh(); if (e.tagName === 'H2') D.heading(e.textContent, 2); else if (e.tagName === 'DIV') D.table(e.querySelector('.lg') ? duaKolom(baris(e.querySelector('table'))) : baris(e.querySelector('table')), { z: e.querySelector('.lg, .cp') ? 8 : 8.8 }); else for (const l of runs(e, c.contains('h') ? { b: true, col: P.PRI } : c.contains('r') ? { col: P.MUT } : {})) D.para(l, { gap: 1.5 }); }
+    if (!sudah) taruh(); return D.save(kaki, kaki);
+  }
+  let logo = null, lp = Pdf.sahLogo(), tema = 'standar', data = null; const dlg = document.createElement('dialog'); dlg.setAttribute('aria-labelledby', 'pdj');
+  dlg.innerHTML = `<form method="dialog"><h2 id="pdj">Simpan PDF A4</h2><p class="ktp">Tekan Enter di instansi, unit, alamat, atau judul untuk membuat baris baru.</p><div id="kp-tema"></div><div class="kf">${L.map(([k, l, m, w, br]) => `<label${w ? ' class="l"' : ''}><span>${l}</span>${br ? `<textarea id="kp-${k}" rows="2" maxlength="${m}"></textarea>` : `<input id="kp-${k}" maxlength="${m}" autocomplete="off">`}</label>`).join('')}<label class="l"><span>Logo instansi (PNG atau JPG)</span><input type="file" id="kp-logo" accept="image/png,image/jpeg,image/webp"></label><div class="l lgo" hidden><img id="kp-im" alt="Logo pada kop"><button type="button" id="kp-rm">Hapus logo</button></div><div class="l" id="kp-pihak"></div><label class="l ck2"><input type="checkbox" id="kp-tiap"><span>Kop di tiap halaman</span></label></div><fieldset id="kp-isi" hidden><legend>Isi laporan</legend></fieldset><p id="kp-msg" role="status"></p><div class="ak"><button type="button" class="p" id="kp-ok">Unduh PDF</button><button type="button" id="kp-no">Tutup</button></div></form>`; document.body.append(dlg);
+  const $ = i => dlg.querySelector('#kp-' + i), tampilLogo = () => { dlg.querySelector('.lgo').hidden = !logo; if (logo) $('im').src = logo; };
+  const nilai = () => ({ ...Object.fromEntries(KF.map(k => [k, $(k).value])), tiap: $('tiap').checked }), simpan = () => { const o = { ...bacaKop(), ...nilai(), logo, lp, tema }; try { localStorage.setItem(KK, JSON.stringify(o)); } catch { try { localStorage.setItem(KK, JSON.stringify({ ...o, logo: null, lp: null })); } catch {} } };
+  const tampilPihak = Pdf.isianPihak($('pihak'), () => lp, (k, u) => { lp[k] = u; simpan(); }, t => { $('msg').textContent = t; });
+  const cekT = () => { $('tiap').closest('label').hidden = tema !== 'standar'; }, tampilTema = Pdf.isianTema($('tema'), () => tema, k => { tema = k; cekT(); simpan(); });
+  dlg.addEventListener('input', simpan); $('no').onclick = () => dlg.close(); $('rm').onclick = () => { logo = null; $('logo').value = ''; tampilLogo(); simpan(); };
+  $('logo').onchange = async e => { const q = e.target.files[0]; if (!q) return; try { logo = await Pdf.kecilkan(q); $('msg').textContent = ''; tampilLogo(); simpan(); } catch { $('msg').textContent = 'Berkas logo tidak bisa dibaca. Pakai PNG atau JPG.'; } };
+  const unduh = async () => { const b = $('ok'), judul = $('judul').value.trim() || data.judul; b.disabled = true; $('msg').textContent = 'Membuat PDF…'; try { const B = await buat({ ...data, judul, pilih: Object.fromEntries([...dlg.querySelectorAll('#kp-isi input')].map(e => [e.dataset.i, e.checked])), k: { ...nilai(), tgl: $('tgl').value }, logo, lp, tema }), nm = (Pdf.satu(judul).replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ +/g, ' ').trim() || 'Laporan') + '.pdf', a = document.createElement('a'); a.href = URL.createObjectURL(B); a.download = nm; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); $('msg').textContent = 'PDF siap: ' + nm; } catch (e) { console.error(e); $('msg').textContent = 'PDF tidak jadi dibuat. Coba tekan Unduh PDF lagi.'; } finally { b.disabled = false; } };
+  $('ok').onclick = unduh; dlg.querySelector('form').addEventListener('submit', e => { e.preventDefault(); unduh(); });
+  return { buka(d) { data = d; const o = bacaKop(); for (const k of KF) $(k).value = typeof o[k] === 'string' ? o[k] : ''; for (const [k, t] of Object.entries(d.awalan || {})) if (t) $(k).value = t; $('isi').hidden = !d.pilihan; $('isi').innerHTML = '<legend>Isi laporan</legend>' + (d.pilihan || []).map(([k, t]) => `<label class="ck2"><input type="checkbox" data-i="${k}" checked><span>${t}</span></label>`).join(''); $('tiap').checked = !!o.tiap; logo = /^data:image\/jpeg;base64,/.test(o.logo || '') ? o.logo : null; lp = Pdf.sahLogo(o.lp); tema = Pdf.sahTema(o.tema); tampilTema(); cekT(); $('judul').value = d.judul; $('tgl').value = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); $('msg').textContent = ''; tampilLogo(); tampilPihak(); dlg.showModal(); } };
+})();
+// Penulis dan pembaca Excel (.xlsx) sederhana, tanpa pustaka luar
+const Excel = (() => {
+  const te = new TextEncoder(), td = new TextDecoder(), T = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n; }), crc = b => { let c = ~0; for (const x of b) c = T[(c ^ x) & 255] ^ c >>> 8; return ~c >>> 0; };
+  const aman = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), buka = s => s.replace(/&(#x?[\da-f]+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1)) : { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[e] ?? m);
+  const huruf = i => (i > 25 ? huruf(Math.floor(i / 26) - 1) : '') + String.fromCharCode(65 + i % 26);
+  function zip(F) { // tanpa pemampatan
+    const L = [], P = []; let o = 0; const kepala = (n, f) => { const b = new Uint8Array(n), d = new DataView(b.buffer); f((i, x) => d.setUint16(i, x, true), (i, x) => d.setUint32(i, x, true)); return b; };
+    for (const [nama, isi] of F) { const n = te.encode(nama), b = typeof isi === 'string' ? te.encode(isi) : isi, c = crc(b); L.push(kepala(30, (s, w) => { w(0, 0x04034b50); s(4, 20); s(12, 33); w(14, c); w(18, b.length); w(22, b.length); s(26, n.length); }), n, b); P.push(kepala(46, (s, w) => { w(0, 0x02014b50); s(4, 20); s(6, 20); s(14, 33); w(16, c); w(20, b.length); w(24, b.length); s(28, n.length); w(42, o); }), n); o += 30 + n.length + b.length; }
+    const u = P.reduce((t, b) => t + b.length, 0), semua = [...L, ...P, kepala(22, (s, w) => { w(0, 0x06054b50); s(8, F.length); s(10, F.length); w(12, u); w(16, o); })], R = new Uint8Array(semua.reduce((t, b) => t + b.length, 0)); let i = 0; for (const b of semua) { R.set(b, i); i += b.length; } return R;
+  }
+  // lembar Data (judul kolom di baris 1) dan lembar Petunjuk. kolom = [[judul, lebar]], baris = [[...]]
+  const ns = 'http://schemas.openxmlformats.org/', kepala = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  function tulis({ kolom, baris, judul, petunjuk = [] }) {
+    const sel = (v, r, c, s) => { const a = `r="${huruf(c)}${r}" s="${s}"`; return typeof v === 'number' ? `<c ${a}><v>${v}</v></c>` : v === '' || v == null ? `<c ${a}/>` : `<c ${a} t="inlineStr"><is><t xml:space="preserve">${aman(v)}</t></is></c>`; };
+    const lembar = (lebar, isi, atas = '') => `${kepala}<worksheet xmlns="${ns}spreadsheetml/2006/main">${atas}<cols>${lebar.map((l, i) => `<col min="${i + 1}" max="${i + 1}" width="${l}" customWidth="1"/>`).join('')}</cols><sheetData>${isi.join('')}</sheetData></worksheet>`;
+    const kosong = Array(Math.max(0, 30 - baris.length)).fill(kolom.map(() => '')), data = [`<row r="1" ht="32" customHeight="1">${kolom.map((k, i) => sel(k[0], 1, i, 1)).join('')}</row>`, ...[...baris, ...kosong].map((b, i) => `<row r="${i + 2}">${kolom.map((_, c) => sel(b[c] ?? '', i + 2, c, 2)).join('')}</row>`)];
+    const batas = '<border><left/><right/><top/><bottom/><diagonal/></border>', garis = n => `<${n} style="thin"><color rgb="FFB8C6D1"/></${n}>`;
+    return zip([['[Content_Types].xml', `${kepala}<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${[1, 2].map(i => `<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels', `${kepala}<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${ns}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml', `${kepala}<workbook xmlns="${ns}spreadsheetml/2006/main" xmlns:r="${ns}officeDocument/2006/relationships"><sheets><sheet name="Data" sheetId="1" r:id="rId1"/><sheet name="Petunjuk" sheetId="2" r:id="rId2"/></sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels', `${kepala}<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${ns}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${ns}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${ns}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml', `${kepala}<styleSheet xmlns="${ns}spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF0D3B5E"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0D3B5E"/></patternFill></fill></fills><borders count="2">${batas}<border>${['left', 'right', 'top', 'bottom'].map(garis).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf borderId="1" applyBorder="1"/><xf fontId="2" applyFont="1"/><xf applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>`],
+      ['xl/worksheets/sheet1.xml', lembar(kolom.map(k => k[1]), data, '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>')],
+      ['xl/worksheets/sheet2.xml', lembar([90], [judul, '', ...petunjuk].map((t, i) => `<row r="${i + 1}">${sel(t, i + 1, 0, i ? 4 : 3)}</row>`))]]);
+  }
+  async function bongkar(b) {
+    const d = new DataView(b.buffer, b.byteOffset, b.length); let e = b.length - 22; while (e >= 0 && d.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw Error('zip'); const F = new Map(); let p = d.getUint32(e + 16, true);
+    for (let i = d.getUint16(e + 10, true); i > 0 && d.getUint32(p, true) === 0x02014b50; i--) { const n = d.getUint16(p + 28, true); F.set(td.decode(b.subarray(p + 46, p + 46 + n)).replace(/^\//, ''), { cara: d.getUint16(p + 10, true), pjg: d.getUint32(p + 20, true), asli: d.getUint32(p + 24, true), di: d.getUint32(p + 42, true) }); p += 46 + n + d.getUint16(p + 30, true) + d.getUint16(p + 32, true); }
+    return async nama => { const f = F.get(nama); if (!f) return null; if (f.asli > 5e7) throw Error('besar'); const a = f.di + 30 + d.getUint16(f.di + 26, true) + d.getUint16(f.di + 28, true), x = b.subarray(a, a + f.pjg); if (!f.cara) return td.decode(x); if (f.cara !== 8) throw Error('zip'); return new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); };
+  }
+  const atr = (t, n) => { const m = t.match(new RegExp(`(?:^|\\s)${n}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`)); return m ? buka(m[1] ?? m[2]) : null; }, teks = x => [...x.replace(/<(?:\w+:)?rPh\b[\s\S]*?<\/(?:\w+:)?rPh>/g, '').matchAll(/<(?:\w+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?t>/g)].map(m => buka(m[1])).join('');
+  // isi lembar bernama Data, atau lembar pertama: larik baris berisi angka atau teks
+  async function baca(b) {
+    const ambil = await bongkar(b), wb = await ambil('xl/workbook.xml'); if (!wb) throw Error('zip'); const S = [...wb.matchAll(/<(?:\w+:)?sheet\s([^>]*)>/g)].map(m => ({ nama: atr(m[1], 'name'), id: atr(m[1], '\\w+:id') })), s = S.find(x => /^data$/i.test(x.nama.trim())) || S[0], rel = [...(await ambil('xl/_rels/workbook.xml.rels')).matchAll(/<(?:\w+:)?Relationship\s([^>]*)>/g)].map(m => m[1]), t = atr(rel.find(r => atr(r, 'Id') === s.id), 'Target'), xml = await ambil(t[0] === '/' ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '')), ss = await ambil('xl/sharedStrings.xml'), SS = ss ? [...ss.matchAll(/<(?:\w+:)?si(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?si>|<(?:\w+:)?si\s*\/>/g)].map(m => teks(m[1] || '')) : [], R = [];
+    for (const m of xml.matchAll(/<(?:\w+:)?row(?:\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?row>)/g)) { const o = []; let c = -1; for (const k of (m[1] || '').matchAll(/<(?:\w+:)?c(\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g)) { const a = k[1] || '', r = atr(a, 'r'), j = atr(a, 't'); c = r ? [...r.replace(/\d/g, '')].reduce((n, h) => n * 26 + h.charCodeAt(0) - 64, 0) - 1 : c + 1; if (c > 200) continue; const v = (k[2] || '').match(/<(?:\w+:)?v(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?v>/)?.[1]; o[c] = j === 's' ? SS[+v] ?? '' : j === 'inlineStr' ? teks(k[2] || '') : v == null ? '' : j && j !== 'n' ? buka(v) : +v; } R.push(Array.from(o, x => x ?? '')); }
+    return R;
+  }
+  // baris Excel menjadi teks isian "Nama ; a ; b". wajib = jumlah kolom yang harus terisi; kolom pilihan yang kosong di tengah dianggap nol
+  function keTeks(R, { kolom, wajib = kolom.length }) {
+    const rapi = x => typeof x === 'number' ? String(+x.toPrecision(12)) : x.replace(/[;|\t\r\n#]+/g, ' ').trim(), ang = x => typeof x === 'number' || /^[-+−]?[\d.,]*\d$/.test(x.trim()), i = R.findIndex(b => b.slice(1).some(x => x !== '' && ang(x))); if (i < 0) return null; let n = 0;
+    return [kolom.map(k => k[2] || k[0]).join(' ; '), ...R.slice(i).map(b => b.slice(0, kolom.length).map(rapi)).filter(b => b.some(x => x)).map(b => { n++; while (b.at(-1) === '') b.pop(); return b.map((x, j) => j ? x || (j >= wajib ? '0' : '?') : !x ? 'No. ' + n : ang(x) ? 'No. ' + x : x).join(' ; '); })].join('\n') + '\n';
+  }
+  const dariTeks = t => t.split('\n').slice(1).filter(b => b.trim()).map(b => b.split(';').map((x, i) => i && x.trim() !== '' && !isNaN(x) ? +x : x.trim()));
+  // buku hasil dengan beberapa lembar: L = [{nama, kolom: [[judul, lebar]], baris}]; baris judul dibekukan
+  function buku(L) {
+    const sel = (v, r, c, s) => { const a = `r="${huruf(c)}${r}" s="${s}"`; return typeof v === 'number' ? Number.isFinite(v) ? `<c ${a}><v>${v}</v></c>` : `<c ${a}/>` : v === '' || v == null ? `<c ${a}/>` : `<c ${a} t="inlineStr"><is><t xml:space="preserve">${aman(v)}</t></is></c>`; }, sisi = n => `<${n} style="thin"><color rgb="FFB8C6D1"/></${n}>`, rel = `${ns}officeDocument/2006/relationships`;
+    return zip([['[Content_Types].xml', `${kepala}<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${L.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels', `${kepala}<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml', `${kepala}<workbook xmlns="${ns}spreadsheetml/2006/main" xmlns:r="${rel}"><sheets>${L.map((l, i) => `<sheet name="${aman(l.nama.slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels', `${kepala}<Relationships xmlns="${ns}package/2006/relationships">${L.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${rel}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${L.length + 1}" Type="${rel}/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml', `${kepala}<styleSheet xmlns="${ns}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0D3B5E"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${sisi('left')}${sisi('right')}${sisi('top')}${sisi('bottom')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/></cellXfs></styleSheet>`],
+      ...L.map((l, i) => [`xl/worksheets/sheet${i + 1}.xml`, `${kepala}<worksheet xmlns="${ns}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${l.kolom.map((k, c) => `<col min="${c + 1}" max="${c + 1}" width="${k[1]}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1" ht="32" customHeight="1">${l.kolom.map((k, c) => sel(k[0], 1, c, 1)).join('')}</row>${l.baris.map((b, r) => `<row r="${r + 2}">${l.kolom.map((_, c) => sel(b[c], r + 2, c, 2)).join('')}</row>`).join('')}</sheetData></worksheet>`])]);
+  }
+  // buku bebas: L = [{nama, lebar, baris: [[nilai | {v, g}]], tautan: [{sel: [baris, kolom], ke}], gambar: [{data, w, h, baris}], gabung, beku}]. g = nama gaya sel
+  const GAYA = { biasa: 0, kepala: 1, sel: 2, judul: 3, panjang: 4, bab: 5, sub: 6, redup: 7, ya: 8, tidak: 9, tebal: 10, hasil: 11, tautan: 12, pranala: 13 };
+  // teks dengan indeks bawah (di antara \uE010 dan \uE011) menjadi potongan bergaya; huruf dan warnanya mengikuti gaya sel
+  const HURUF = { kepala: ['FFFFFF', 1], judul: ['0D3B5E', 1, 16], bab: ['0D3B5E', 1, 13], sub: ['10202E', 1], redup: ['4A5C6B'], ya: ['0B5A96', 1], tidak: ['C4162A', 1], tebal: ['10202E', 1, 12], hasil: ['0B5A96', 1], tautan: ['0B5A96'], pranala: ['0B5A96'] };
+  const isiTeks = (v, g) => { const t = String(v).slice(0, 32700); if (!/[\uE010\uE011]/.test(t)) return `<t xml:space="preserve">${aman(t)}</t>`; const [c = '10202E', b, z = 11] = HURUF[g] || [], rp = s => `<rPr>${b ? '<b/>' : ''}${s ? '<vertAlign val="subscript"/>' : ''}<sz val="${z}"/><color rgb="FF${c}"/><rFont val="Calibri"/></rPr>`; return t.split(/(\uE010[^\uE011]*\uE011?)/).filter(Boolean).map(p => { const s = p[0] === '\uE010', q = p.replace(/[\uE010\uE011]/g, ''); return q ? `<r>${rp(s)}<t xml:space="preserve">${aman(q)}</t></r>` : ''; }).join(''); };
+  function susun(L) {
+    const rel = `${ns}officeDocument/2006/relationships`, tipe = `${ns}package/2006/relationships`, dr = `${ns}drawingml/2006`, sisi = n => `<${n} style="thin"><color rgb="FFB8C6D1"/></${n}>`, warna = (b, c, z = 11, x = '') => `<font>${b ? '<b/>' : ''}${x}<sz val="${z}"/><color rgb="FF${c}"/><name val="Calibri"/></font>`, rata = (h, v = 'top') => `<alignment ${h ? `horizontal="${h}" ` : ''}vertical="${v}" wrapText="1"/>`, xf = (fo, bo = 0, fi = 0, al = '') => `<xf numFmtId="0" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyFont="1" applyFill="1" applyBorder="1"${al ? ` applyAlignment="1">${al}</xf>` : '/>'}`;
+    const gaya = `${kepala}<styleSheet xmlns="${ns}spreadsheetml/2006/main"><fonts count="10">${warna(0, '10202E')}${warna(1, 'FFFFFF')}${warna(1, '0D3B5E', 16)}${warna(1, '0D3B5E', 13)}${warna(1, '10202E')}${warna(0, '4A5C6B')}${warna(1, '0B5A96')}${warna(1, 'C4162A')}${warna(0, '0B5A96', 11, '<u/>')}${warna(1, '10202E', 12)}</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0D3B5E"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${['left', 'right', 'top', 'bottom'].map(sisi).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="14">${xf(0)}${xf(1, 1, 2, rata('center', 'center'))}${xf(0, 1, 0, rata('left'))}${xf(2)}${xf(0, 0, 0, rata('left'))}${xf(3)}${xf(4)}${xf(5)}${xf(6, 1, 0, rata('left'))}${xf(7, 1, 0, rata('left'))}${xf(9, 1, 0, rata('left'))}${xf(6, 0, 0, rata('left'))}${xf(8, 1, 0, rata('left'))}${xf(8)}</cellXfs></styleSheet>`;
+    const F = [], media = []; L.forEach((l, i) => {
+      const gb = [], tinggi = (t, w) => 15.5 * String(t).split('\n').reduce((n, b) => n + Math.max(1, Math.ceil(b.length * 1.08 / w)), 0), lb = l.lebar, W = l.gabung ? lb.slice(0, l.gabung).reduce((a, b) => a + b, 0) : 0;
+      const isi = l.baris.map((b, r) => { let ht = ''; const C = b.map((x, c) => { const o = x && typeof x === 'object' ? x : { v: x }, v = o.v, a = `r="${huruf(c)}${r + 1}" s="${GAYA[o.g] ?? 0}"`; if (b.length === 1 && /^(panjang|hasil)$/.test(o.g) && W) { gb.push(`A${r + 1}:${huruf(l.gabung - 1)}${r + 1}`); const t = tinggi(v, W); if (t > 16) ht = ` ht="${Math.min(400, t)}" customHeight="1"`; } return typeof v === 'number' && Number.isFinite(v) ? `<c ${a}><v>${v}</v></c>` : v === '' || v == null ? `<c ${a}/>` : `<c ${a} t="inlineStr"><is>${isiTeks(v, o.g)}</is></c>`; }).join(''); return b.length ? `<row r="${r + 1}"${ht}>${C}</row>` : ''; }).join('');
+      const G = l.gambar || [], beku = l.beku ? `<pane ySplit="${l.beku}" topLeftCell="A${l.beku + 1}" activePane="bottomLeft" state="frozen"/>` : '', T = l.tautan || [];
+      F.push([`xl/worksheets/sheet${i + 1}.xml`, `${kepala}<worksheet xmlns="${ns}spreadsheetml/2006/main" xmlns:r="${rel}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0"${i ? '' : ' tabSelected="1"'} workbookViewId="0">${beku}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${lb.map((w, c) => `<col min="${c + 1}" max="${c + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${isi}</sheetData>${gb.length ? `<mergeCells count="${gb.length}">${gb.map(x => `<mergeCell ref="${x}"/>`).join('')}</mergeCells>` : ''}${T.length ? `<hyperlinks>${T.map(t => `<hyperlink ref="${huruf(t.sel[1])}${t.sel[0] + 1}" location="${aman("'" + t.ke.replace(/'/g, "''") + "'!A1")}" display="${aman(t.ke)}"/>`).join('')}</hyperlinks>` : ''}<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="${W > 130 || !W ? 'landscape' : 'portrait'}" fitToWidth="1" fitToHeight="0"/>${G.length ? '<drawing r:id="rId1"/>' : ''}</worksheet>`]);
+      if (!G.length) return; F.push([`xl/worksheets/_rels/sheet${i + 1}.xml.rels`, `${kepala}<Relationships xmlns="${tipe}"><Relationship Id="rId1" Type="${rel}/drawing" Target="../drawings/drawing${i + 1}.xml"/></Relationships>`]); const px = x => Math.round(x * 9525), R = [];
+      F.push([`xl/drawings/drawing${i + 1}.xml`, `${kepala}<xdr:wsDr xmlns:xdr="${dr}/spreadsheetDrawing" xmlns:a="${dr}/main" xmlns:r="${rel}">${G.map((q, j) => { media.push(q.data); R.push(`<Relationship Id="rId${j + 1}" Type="${rel}/image" Target="../media/image${media.length}.png"/>`); return `<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${q.baris}</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from><xdr:ext cx="${px(q.w)}" cy="${px(q.h)}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${j + 2}" name="Gambar ${j + 1}" descr="Gambar hitungan"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${j + 1}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${px(q.w)}" cy="${px(q.h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`; }).join('')}</xdr:wsDr>`], [`xl/drawings/_rels/drawing${i + 1}.xml.rels`, `${kepala}<Relationships xmlns="${tipe}">${R.join('')}</Relationships>`]); });
+    const ct = 'application/vnd.openxmlformats-officedocument.'; return zip([['[Content_Types].xml', `${kepala}<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="${ct}spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}spreadsheetml.styles+xml"/>${L.map((l, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${ct}spreadsheetml.worksheet+xml"/>${l.gambar?.length ? `<Override PartName="/xl/drawings/drawing${i + 1}.xml" ContentType="${ct}drawing+xml"/>` : ''}`).join('')}</Types>`],
+      ['_rels/.rels', `${kepala}<Relationships xmlns="${tipe}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml', `${kepala}<workbook xmlns="${ns}spreadsheetml/2006/main" xmlns:r="${rel}"><sheets>${L.map((l, i) => `<sheet name="${aman(l.nama)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels', `${kepala}<Relationships xmlns="${tipe}">${L.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${rel}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${L.length + 1}" Type="${rel}/styles" Target="styles.xml"/></Relationships>`], ['xl/styles.xml', gaya], ...F, ...media.map((d, i) => [`xl/media/image${i + 1}.png`, d])]);
+  }
+  return { susun, buku, tulis, baca, keTeks, dariTeks };
+})();
+if (typeof module !== 'undefined') module.exports = Excel;
+// Buku Proyek: hitungan dari semua kalkulator dikumpulkan di browser ini, lalu diunduh sebagai satu Excel yang bisa dibuka lagi.
+const Proyek = (() => {
+  const KP = 'mw-proyek', HAL = { statika: 'Kalkulator Statika', 'mekanika-bahan': 'Mekanika Bahan', tulangan: 'Beton Bertulang', 'desain-baja': 'Profil Baja', gempa: 'Hitungan Gempa', cerucuk: 'Cerucuk dan Tiang', 'kuda-kuda': 'Kuda-Kuda Atap' };
+  const TANPA = /^(mekanika-bahan\/|statika\/|gempa\/(spektrum|situs|kombinasi)$)/, JENIS = { lolos: 'Lolos', gagal: 'Tidak lolos', selesai: 'Selesai', periksa: 'Perlu diperiksa' };
+  const kosong = () => { let k = {}; try { k = JSON.parse(localStorage.getItem('statika-kop-1') || '{}') || {}; } catch {} const s = x => typeof x === 'string' ? x.slice(0, 120) : ''; return { v: 1, nama: s(k.proyek), lokasi: '', oleh: s(k.oleh), L: [] }; };
+  // hanya menerima bentuk yang dikenal; dipakai untuk simpanan browser dan berkas dari luar
+  const sahItem = q => q && typeof q === 'object' && HAL[q.hal] && /^[a-z-]{1,30}$/.test(q.tab) && typeof q.nama === 'string' && q.data && typeof q.data === 'object' ? { id: /^[a-z0-9]{4,20}$/.test(q.id) ? q.id : idBaru(), nama: q.nama.slice(0, 60), hal: q.hal, tab: q.tab, jenis: String(q.jenis || '').slice(0, 80), waktu: String(q.waktu || '').slice(0, 40), satuan: String(q.satuan || 'kN').slice(0, 5), status: JENIS[q.status] ? q.status : 'selesai', utama: larik(q.utama, 8), pesan: larik(q.pesan, 60), isian: larik(q.isian, 400), tabel: larik(q.tabel, 40), langkah: larik(q.langkah, 6000), gambar: Array.isArray(q.gambar) ? q.gambar.filter(g => typeof g === 'string' && g.startsWith('<svg')).slice(0, 12) : [], data: q.data } : null;
+  const larik = (a, n) => Array.isArray(a) ? a.filter(Array.isArray).slice(0, n) : [], idBaru = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const sah = p => { const o = kosong(); if (!p || p.v !== 1 || !Array.isArray(p.L)) return null; const s = x => typeof x === 'string' ? x.slice(0, 120) : ''; return { ...o, nama: s(p.nama), lokasi: s(p.lokasi), oleh: s(p.oleh), L: p.L.map(sahItem).filter(Boolean) }; };
+  const muat = () => { try { return sah(JSON.parse(localStorage.getItem(KP) || 'null')) || kosong(); } catch { return kosong(); } };
+  const simpan = p => { try { localStorage.setItem(KP, JSON.stringify(p)); return true; } catch { return false; } };
+  const status = (hal, tab, pesan) => { const x = pesan.some(p => p[0] === 'x'); return TANPA.test(hal + '/' + tab) ? x ? 'periksa' : 'selesai' : x ? 'gagal' : pesan.some(p => p[0] === '') ? 'lolos' : 'selesai'; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // ---- mengambil isi halaman ----
+  const teks = e => { const k = e.cloneNode(true); for (const b of k.querySelectorAll('.pi,button,input,select,svg,.sr')) b.remove(); for (const b of k.querySelectorAll('sup')) b.prepend('^'); for (const b of k.querySelectorAll('sub')) { b.prepend('\uE010'); b.append('\uE011'); } for (const b of k.querySelectorAll('br')) b.replaceWith('\n'); for (const b of k.querySelectorAll('.eq,.res')) b.before('\n'); return k.textContent.replace(/[ \t\u00a0]+/g, ' ').trim(); };
+  const polos = t => String(t).replace(/[\uE010\uE011]/g, '');
+  const nilai = t => /^[−-]?\d+(,\d+)?$/.test(t) ? Number(t.replace('−', '-').replace(',', '.')) : t;
+  // baris: ['h', judul] | ['s', subjudul] | ['p', teks] | ['b', hasil] | ['k', sel…] kepala tabel | ['t', sel…]
+  function baris(E) {
+    const R = []; for (const e of E) { const g = e.tagName; if (e.matches('.lgj,.key,.jb,.ui,.cap,.lg,svg,button,label') || e.querySelector(':scope>.lg') || e.hidden) continue;
+      if (g === 'H2') R.push(['h', teks(e)]); else if (g === 'H3') R.push(['s', teks(e)]);
+      else if (g === 'TABLE' || (g === 'DIV' && e.querySelector('table') && !e.querySelector('h2,h3'))) for (const r of (g === 'TABLE' ? e : e.querySelector('table')).rows) R.push([r.querySelector('th') && !r.querySelector('td') ? 'k' : 't', ...[...r.cells].map(c => nilai(teks(c)))]);
+      else if (g === 'OL' || g === 'UL') [...e.children].forEach((l, i) => teks(l).split('\n').filter(Boolean).forEach((t, j) => R.push(['p', (g === 'OL' && !j ? i + 1 + '. ' : '') + t])));
+      else if (g === 'DIV' && e.querySelector('h2,h3,table,p')) R.push(...baris(e.children)); else for (const t of teks(e).split('\n')) if (t.trim()) R.push([e.matches('.h') ? 'b' : 'p', t.trim()]); }
+    return R;
+  }
+  // salinan gambar dengan warna terang dan gaya yang ditulis langsung di tiap elemen
+  function potret(svg, { judul = '', y = 0, t: tp = 0 } = {}) {
+    const akar = document.documentElement, lama = akar.style.colorScheme, PW = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'fill-opacity', 'stroke-opacity', 'font-size', 'font-weight', 'text-anchor', 'paint-order'], AW = { fill: 'rgb(0, 0, 0)', stroke: 'none', 'stroke-width': '1px', 'stroke-dasharray': 'none', 'stroke-linecap': 'butt', 'stroke-linejoin': 'miter', 'fill-opacity': '1', 'stroke-opacity': '1', 'font-size': '', 'font-weight': '', 'text-anchor': 'start', 'paint-order': 'normal' };
+    akar.style.colorScheme = 'light'; try {
+      const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, w = vb?.width || r.width, h = vb?.height || r.height; if (!w || !h) return null; const buang = [];
+      const salin = (a, b, induk) => { const c = getComputedStyle(a); if (c.display === 'none' || c.visibility === 'hidden') { buang.push(b); return; } const o = {}; for (const p of PW) { o[p] = c.getPropertyValue(p); if (o[p] !== induk[p]) b.setAttribute(p, o[p]); else b.removeAttribute(p); } b.removeAttribute('style'); b.removeAttribute('class'); if (c.opacity !== '1') b.setAttribute('opacity', c.opacity); for (let i = 0; i < a.children.length; i++) salin(a.children[i], b.children[i], o); };
+      const k = svg.cloneNode(true); salin(svg, k, AW); for (const b of buang) b.remove(); for (const n of ['id', 'role', 'aria-label', 'height', 'width']) k.removeAttribute(n); k.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); k.setAttribute('viewBox', vb?.width ? `${vb.x} ${vb.y} ${w} ${h}` : `0 0 ${w} ${h}`); k.setAttribute('width', w); k.setAttribute('height', h); k.setAttribute('font-family', 'IBM Plex Sans, Segoe UI, system-ui, sans-serif');
+      if (tp || judul) { const t0 = tp || h, J = judul ? 30 : 0; k.setAttribute('viewBox', `${vb?.width ? vb.x : 0} ${(vb?.width ? vb.y : 0) + y - J} ${w} ${t0 + J}`); k.setAttribute('height', t0 + J); if (J) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'text'); e.setAttribute('x', 14); e.setAttribute('y', (vb?.width ? vb.y : 0) + y - 9); e.setAttribute('font-size', 15); e.setAttribute('font-weight', 600); e.setAttribute('fill', '#10202e'); e.textContent = judul; k.append(e); } }
+      const t = new XMLSerializer().serializeToString(k).replace(/(\d+\.\d{2})\d+/g, '$1').replace(/rgb\((\d+), (\d+), (\d+)\)/g, (_, ...c) => '#' + c.slice(0, 3).map(x => (+x).toString(16).padStart(2, '0')).join('')); return t.length > 250000 ? null : t;
+    } finally { akar.style.colorScheme = lama; }
+  }
+  async function png(svg) { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode(); const w = im.naturalWidth, h = im.naturalHeight, k = Math.min(2, 2400 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const x = c.getContext('2d'); x.fillStyle = '#edf4f9'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); const b = await new Promise(r => c.toBlob(r, 'image/png')); return { data: new Uint8Array(await b.arrayBuffer()), w, h }; }
+
+  // ---- Excel ----
+  const s = (v, g) => ({ v, g }), hasil = u => `${u[0]}\n${u[1]}`;
+  const namaLembar = (n, ada) => { const d = n.replace(/[[\]:*?/\\]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^'+|'+$/g, '').slice(0, 27) || 'Hitungan'; let k = d, i = 2; while (ada.has(k.toLowerCase())) k = `${d} ${i++}`; ada.add(k.toLowerCase()); return k; };
+  function lembarProyek(p, G = new Map(), tanggal = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })) {
+    const ada = new Set(['ringkasan', 'data', 'history']), nm = new Map(p.L.map(q => [q.id, namaLembar(q.nama, ada)])), n = k => p.L.filter(q => q.status === k).length, X = [];
+    const R = [[s(p.nama || 'Buku Proyek', 'judul')], ['Lokasi', p.lokasi || '–'], ['Disusun oleh', p.oleh || '–'], ['Tanggal unduh', tanggal], ['Jumlah hitungan', `${p.L.length}, ${n('lolos')} lolos, ${n('gagal')} tidak lolos`], [], ['No.', 'Nama', 'Jenis hitungan', 'Status', 'Hasil 1', 'Hasil 2', 'Hasil 3', 'Hasil 4', 'Yang perlu diperiksa'].map(t => s(t, 'kepala'))], tautan = [];
+    p.L.forEach((q, i) => { tautan.push({ sel: [R.length, 1], ke: nm.get(q.id) }); R.push([s(i + 1, 'sel'), s(q.nama, 'tautan'), s(`${HAL[q.hal]}: ${q.jenis}`, 'sel'), s(JENIS[q.status], q.status === 'lolos' ? 'ya' : /gagal|periksa/.test(q.status) ? 'tidak' : 'sel'), ...[0, 1, 2, 3].map(j => s(q.utama[j] ? hasil(q.utama[j]) : '', 'sel')), s(q.pesan.filter(m => m[0] === 'x').map(m => m[1]).join('\n'), 'sel')]); });
+    R.push([], [s('Tekan nama hitungan untuk membuka lembarnya. Untuk mengubah angka, buka file ini di halaman Buku Proyek MWStructure, ubah di kalkulatornya, lalu unduh lagi. Angka yang diganti di Excel tidak dihitung ulang.', 'panjang')], [s('Alat bantu belajar dan pemeriksaan awal, bukan pengganti perhitungan perencana.', 'panjang')]);
+    X.push({ nama: 'Ringkasan', lebar: [16, 24, 30, 15, 26, 26, 26, 26, 44], baris: R, tautan, gabung: 9 });
+    // rekap: hitungan sejenis berjajar, satu baris satu hitungan
+    const K = new Map(); for (const q of p.L) { const k = q.hal + '/' + q.tab; K.set(k, [...(K.get(k) || []), q]); }
+    for (const L of K.values()) { if (L.length < 2) continue; const kol = []; for (const q of L) for (const b of q.isian) if (b.length > 1) { const j = b[0] + (b[2] ? ` (${b[2]})` : ''); if (!kol.includes(j)) kol.push(j); } const T = [];
+      const br = L.map((q, i) => { T.push({ sel: [i + 2, 0], ke: nm.get(q.id) }); const m = new Map(q.isian.filter(b => b.length > 1).map(b => [b[0] + (b[2] ? ` (${b[2]})` : ''), b[1]])); return [s(q.nama, 'tautan'), s(JENIS[q.status], q.status === 'lolos' ? 'ya' : /gagal|periksa/.test(q.status) ? 'tidak' : 'sel'), ...[0, 1, 2, 3].map(j => s(q.utama[j] ? hasil(q.utama[j]) : '', 'sel')), ...kol.map(j => s(m.get(j) ?? '', 'sel'))]; });
+      X.push({ nama: namaLembar('Rekap ' + L[0].jenis, ada), lebar: [24, 14, 24, 24, 24, 24, ...kol.map(() => 15)], baris: [[s(`Rekap ${L[0].jenis}`, 'judul')], ['Nama', 'Status', 'Hasil 1', 'Hasil 2', 'Hasil 3', 'Hasil 4', ...kol].map(t => s(t, 'kepala')), ...br], tautan: T, beku: 2 }); }
+    for (const q of p.L) { const B = [[s(q.nama, 'judul')], [s(`${HAL[q.hal]}: ${q.jenis}. Dihitung ${q.waktu}.`, 'redup')], [s('Kembali ke Ringkasan', 'pranala')], [], ['Status', s(JENIS[q.status], q.status === 'lolos' ? 'ya' : /gagal|periksa/.test(q.status) ? 'tidak' : 'sel')].map((x, i) => i ? x : s(x, 'sel'))], gambar = [];
+      B.push([], [s('Hasil', 'bab')], ...q.utama.map(u => [s(u[1], 'sel'), s(u[0], 'tebal')]), ...q.pesan.map(m => [s((m[0] === 'x' ? '✗ ' : m[0] === 'i' ? '• ' : '✓ ') + m[1], 'panjang')]));
+      if (q.isian.length || q.tabel.length) { B.push([], [s('Data masukan', 'bab')]); for (const b of q.isian) B.push(b.length > 1 ? [s(b[0], 'sel'), s(b[1], 'sel'), s(b[2] || '', 'sel')] : [s(b[0], 'sub')]); for (const [j, ...r] of q.tabel) { B.push([s(j, 'sub')]); r.forEach((x, i) => B.push((Array.isArray(x) ? x : []).map(c => s(c, i ? 'sel' : 'kepala')))); } }
+      const g = G.get(q.id) || []; if (g.length) { B.push([], [s('Gambar', 'bab')]); for (const a of g) { const w = Math.min(620, a.w), h = a.h * w / a.w; gambar.push({ data: a.data, w, h, baris: B.length }); for (let i = 0; i < Math.ceil(h / 20) + 1; i++) B.push([]); } }
+      if (q.langkah.length) for (const [t, ...c] of q.langkah) { if (t === 'h') B.push([], [s(c[0], 'bab')]); else if (t === 's') B.push([s(c[0], 'sub')]); else if (t === 'k') B.push(c.map(x => s(x, 'kepala'))); else if (t === 't') B.push(c.map(x => s(x, 'sel'))); else B.push([s(c[0], t === 'b' ? 'hasil' : 'panjang')]); }
+      const nk = Math.max(6, ...B.map(b => b.length)); X.push({ nama: nm.get(q.id), lebar: [32, 26, ...Array(nk - 2).fill(15)], baris: B, tautan: [{ sel: [2, 0], ke: 'Ringkasan' }], gambar, gabung: Math.min(nk, 8) }); }
+    X.push({ nama: 'Data', lebar: [24, 24, 12, 30], baris: dataLembar(p) }); return X;
+  }
+  // lembar Data: isi proyek dalam potongan teks supaya file bisa dibuka lagi; sel Excel paling panjang 32767 huruf
+  const POT = 30000, ascii = t => t.replace(/[^\x20-\x7e]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')), potong = t => { const o = []; for (let i = 0; i < t.length; i += POT) o.push('~' + t.slice(i, i + POT) + '~'); return o; };
+  const dataLembar = p => { const { L, ...k } = p, b = (n, x) => { const t = ascii(JSON.stringify(x)); return [n, 'panjang ' + t.length, '', ...potong(t)]; }; return [['MWStructure Buku Proyek v1', 'Jangan ubah lembar ini. Isinya dipakai web untuk membuka kembali proyek.'], b('proyek', k), ...L.map(q => b('hitungan', q))]; };
+  function dariData(R) {
+    if (!R.length || !/^MWStructure Buku Proyek v1/.test(R[0][0])) return null; let k = null; const L = []; let rusak = 0;
+    for (const r of R.slice(1)) { if (r[0] !== 'proyek' && r[0] !== 'hitungan') continue; try { const t = r.slice(3).map(x => String(x)).filter(x => x).map(x => x.slice(1, -1)).join(''); if (t.length !== +String(r[1]).replace(/\D/g, '')) throw 0; const o = JSON.parse(t); if (r[0] === 'proyek') k = o; else { const q = sahItem(o); if (!q) throw 0; L.push(q); } } catch { rusak++; } }
+    return k || L.length ? { p: sah({ v: 1, ...(k || {}), L }) || kosong(), rusak } : null;
+  }
+  async function excel(p) { const G = new Map(); for (const q of p.L) { const a = []; for (const g of q.gambar) try { a.push(await png(g)); } catch {} G.set(q.id, a); } return Excel.susun(lembarProyek(p, G)); }
+  const namaBerkas = p => 'Buku Proyek' + (p.nama ? ' ' + p.nama.replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) : '') + '.xlsx';
+
+  // ---- tombol di kalkulator: hal, tab() -> {id, nama}, ambil() -> isi hitungan atau null, wadah = tempat pemberitahuan ----
+  function pasang({ hal, tab, ambil, wadah, kosongnya, lama }) {
+    const KA = 'mw-aktif-' + hal, aktif = () => { let i = null; try { i = sessionStorage.getItem(KA); } catch {} return muat().L.find(q => q.id === i && q.hal === hal && q.tab === tab().id) || null; }, setAktif = i => { try { i ? sessionStorage.setItem(KA, i) : sessionStorage.removeItem(KA); } catch {} };
+    let kabar = '', gagal = false, balik = lama || null; const alamat = '../proyek/index.html';
+    wadah.className = 'pry'; wadah.setAttribute('role', 'status');
+    const segar = () => { const a = aktif(), n = muat().L.length; wadah.hidden = !a && !kabar; wadah.innerHTML = (kabar ? `<p${gagal ? ' class="x"' : ''}>${kabar}</p>` : `<p>Hitungan dari proyek: <b>${esc(a?.nama || '')}</b></p>`) + `<div>${a ? '<button type="button" data-p="perbarui">Perbarui</button>' : ''}${balik ? '<button type="button" data-p="balik">Isian lama</button>' : ''}<a href="${alamat}">Buka proyek (${n})</a></div>`; const j = document.getElementById('pry-n'); if (j) j.textContent = n ? ` (${n})` : ''; };
+    const isi = async () => { const d = await ambil(); if (!d) return null; return { ...d, hal, tab: tab().id, jenis: tab().pendek || tab().nama, waktu: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }), status: status(hal, tab().id, d.pesan) }; };
+    const taruh = p => simpan(p) || (gagal = true, kabar = 'Tempat simpan di browser ini penuh. Unduh dulu Excel proyeknya, lalu hapus sebagian hitungan.', segar(), false);
+    const dlg = document.createElement('dialog'); dlg.setAttribute('aria-labelledby', 'pry-j'); dlg.innerHTML = '<form method="dialog"><h2 id="pry-j">Tambahkan ke proyek</h2><label>Nama hitungan<input id="pry-nm" maxlength="60" autocomplete="off"></label><p id="pry-m" role="status"></p><div class="pry-t"><button type="button" data-d="batal">Tutup</button><button class="p">Tambahkan</button></div></form>'; document.body.append(dlg); const nm = dlg.querySelector('#pry-nm'), ms = dlg.querySelector('#pry-m');
+    dlg.querySelector('[data-d]').onclick = () => dlg.close();
+    dlg.querySelector('form').onsubmit = async e => { e.preventDefault(); const p = muat(), n = nm.value.trim(); if (!n) { ms.textContent = 'Isi namanya dulu, misalnya Balok B1.'; return; } if (p.L.some(q => q.nama.toLowerCase() === n.toLowerCase())) { ms.textContent = 'Nama itu sudah dipakai di proyek. Pakai nama lain.'; return; } const d = await isi(); dlg.close(); if (!d) return; const id = idBaru(); p.L.push(sahItem({ ...d, id, nama: n })); if (!taruh(p)) return; setAktif(id); gagal = false; balik = null; kabar = `<b>${esc(n)}</b> sudah masuk ke proyek.`; segar(); };
+    wadah.onclick = async e => { const b = e.target.closest('button')?.dataset.p; if (b === 'balik') { balik(); return; } if (b !== 'perbarui') return; const a = aktif(), d = await isi(); if (!a) return; if (!d) { gagal = true; kabar = kosongnya; segar(); return; } const p = muat(), i = p.L.findIndex(q => q.id === a.id); p.L[i] = sahItem({ ...d, id: a.id, nama: a.nama }); if (!taruh(p)) return; gagal = false; balik = null; kabar = `<b>${esc(a.nama)}</b> sudah diperbarui di proyek.`; segar(); };
+    segar(); return { segar() { kabar = ''; gagal = false; segar(); }, setAktif, async tambah() { if (!await ambil()) { gagal = true; kabar = kosongnya; segar(); wadah.scrollIntoView({ block: 'center' }); return; } const p = muat(), d = (tab().pendek || tab().nama).replace(/^\w+: /, '').replace(/^./, c => c.toUpperCase()); let i = 1; while (p.L.some(q => q.nama.toLowerCase() === `${d} ${i}`.toLowerCase())) i++; nm.value = `${d} ${i}`; ms.textContent = ''; dlg.showModal(); nm.select(); } };
+  }
+  // hitungan yang diminta lewat alamat ?proyek=id; alamatnya dibersihkan supaya muat ulang tidak menimpa isian baru
+  function diminta(hal) { const u = new URL(location.href), i = u.searchParams.get('proyek'); if (!i) return null; u.searchParams.delete('proyek'); try { history.replaceState(null, '', u); } catch {} const q = muat().L.find(q => q.id === i && q.hal === hal) || null; if (q) try { sessionStorage.setItem('mw-aktif-' + hal, q.id); } catch {} return q; }
+  return { HAL, JENIS, kosong, sah, muat, simpan, status, esc, teks, nilai, polos, baris, potret, png, lembarProyek, dataLembar, dariData, excel, namaBerkas, pasang, diminta, idBaru };
+})();
+if (typeof module !== 'undefined') module.exports = Proyek;
+// Laporan PDF Buku Proyek: ringkasan dengan nomor halaman, lalu tiap hitungan mulai di halaman baru
+const LaporanProyek = p => {
+  const P = Pdf, J = Proyek.JENIS, angka = x => typeof x === 'number' ? String(+x.toPrecision(12)).replace('.', ',').replace('-', '−') : String(x ?? '');
+  // teks berpenanda indeks bawah menjadi potongan bergaya
+  const R = (t, g = {}) => angka(t).replace(/\n/g, ' ').replace(/↻/g, 'searah jarum jam').split(/(\uE010[^\uE011]*\uE011?)/).filter(Boolean).map(s => ({ ...g, t: Proyek.polos(s), sub: s[0] === '\uE010' })).filter(r => r.t);
+  const sel = (t, g, kanan) => ({ runs: R(t, g), right: kanan ?? typeof t === 'number' }), warna = q => q.status === 'lolos' ? { b: true, col: P.PRI } : /gagal|periksa/.test(q.status) ? { b: true, col: P.RED } : { b: true };
+  // kolom yang isinya angka semua dirata kanan beserta judulnya; kolom campuran rata kiri
+  const petak = T => { const n = Math.max(...T.map(r => r.c.length)), K = Array.from({ length: n }, (_, i) => { const B = T.filter(r => !r.head).map(r => r.c[i]).filter(x => x !== undefined && x !== ''); return B.length > 0 && B.every(x => typeof x === 'number'); }); return T.map(r => ({ head: r.head, cells: r.c.map((x, i) => sel(x, {}, K[i])) })); };
+  // gambar simpanan: gaya warisan ditulis ke tiap elemen, sebab penulis PDF hanya membaca atribut elemen itu sendiri
+  const WR = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'fill-opacity', 'stroke-opacity', 'font-size', 'font-weight', 'text-anchor'], hex = c => { const m = /^rgba?\(([^)]+)\)$/.exec(c || ''); if (!m) return [c, 1]; const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return ['#' + [r, g, b].map(x => Math.round(x).toString(16).padStart(2, '0')).join(''), a]; };
+  function gambar(t) {
+    const s = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement; if (s.tagName !== 'svg') return null; const [x, y, w, h] = (s.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number); if (!(w > 0 && h > 0)) return null;
+    const turun = (e, I) => { const o = { ...I }; for (const k of WR) if (e.hasAttribute(k)) o[k] = e.getAttribute(k); const op = e.tagName === 'g' ? 1 : parseFloat(e.getAttribute('opacity') ?? 1); if (e.tagName !== 'g' && e !== s) { for (const [k, d] of [['fill', '#000000'], ['stroke', 'none']]) { const [c, a] = hex(o[k] || d); e.setAttribute(k, c === 'transparent' || !a ? 'none' : c); e.setAttribute(k + '-opacity', parseFloat(o[k + '-opacity'] ?? 1) * a * op); } if (o['stroke-width']) e.setAttribute('stroke-width', parseFloat(o['stroke-width'])); const d = (o['stroke-dasharray'] || '').match(/[\d.]+/g); if (d) e.setAttribute('stroke-dasharray', d.join(' ')); else e.removeAttribute('stroke-dasharray'); if (o['text-anchor']) e.setAttribute('text-anchor', o['text-anchor']);
+      if (e.tagName === 'text') { e.setAttribute('data-z', parseFloat(o['font-size']) || 13); e.setAttribute('data-b', parseFloat(o['font-weight']) >= 600 ? 1 : 0); if (/^#[\da-f]{6}$/i.test(e.getAttribute('fill'))) e.setAttribute('data-c', e.getAttribute('fill')); } } for (const c of e.children) turun(c, o); };
+    turun(s, {}); return { w, h, svg: `<g transform="translate(${-x || 0} ${-y || 0})">${s.innerHTML}</g>` };
+  }
+  const G = new Map(p.L.map(q => [q.id, q.gambar.map(t => { try { return gambar(t); } catch { return null; } }).filter(Boolean)]));
+  function isi(D, hal, pilih) {
+    const n = k => p.L.filter(q => q.status === k).length, awal = []; D.bab0 = null; D.heading('Ringkasan', 2);
+    D.para(R(`${p.L.length} hitungan, ${n('lolos')} lolos, ${n('gagal')} tidak lolos${n('periksa') ? `, ${n('periksa')} perlu diperiksa` : ''}. Status Selesai berarti hitungan itu tidak punya syarat lolos.`), { z: 9.4 });
+    D.table([{ head: 1, cells: [sel('No.'), sel('Nama'), sel('Jenis hitungan'), sel('Hasil utama'), sel('Status'), sel('Hal.', {}, true)] }, ...p.L.map((q, i) => ({ cells: [sel(String(i + 1)), sel(q.nama, { b: true }), sel(`${Proyek.HAL[q.hal]}: ${q.jenis}`), sel(q.utama.filter(u => u[0] !== J[q.status]).slice(0, 2).map(u => `${u[0]} (${u[1]})`).join('; ')), sel(J[q.status], warna(q)), sel(String(hal[i] || 88), {}, true)] }))], { z: 8.6 });
+    p.L.forEach((q, i) => {
+      if (P.T.padat) { D.need(230); D.y -= 14; } else D.add(); awal.push(D.hal); D.bab(q.nama, i + 1); D.para([...R(`${Proyek.HAL[q.hal]}: ${q.jenis}. Dihitung ${q.waktu}. Status: `, { col: P.MUT }), ...R(J[q.status], warna(q))], { z: 9.4, gap: 4 });
+      if (q.utama.length) { D.heading('Hasil', 2); D.table(q.utama.map(u => ({ cells: [sel(u[1]), sel(u[0], { b: true }, true)] }))); }
+      for (const [k, t] of q.pesan) D.para([{ t: k === 'x' ? '× ' : '• ', b: true, col: k === 'x' ? P.RED : P.PRI }, ...R(t, k === 'x' ? { col: P.RED } : {})], { z: 9.4, gap: 1.5 });
+      if (pilih.isian !== false && (q.isian.length || q.tabel.length)) {
+        D.heading('Data masukan', 2); let T = []; const tutup = () => { if (T.length) D.table(T, { z: 8.8 }); T = []; };
+        // dua pasang berjajar supaya hemat halaman; judul kelompok memulai tabel baru
+        for (const b of q.isian) { if (b.length < 2) { tutup(); D.heading(Proyek.polos(b[0]), 3); continue; } const c = [sel(b[0]), sel(`${angka(b[1])}${b[2] ? ' ' + b[2] : ''}`, { b: true }, false)], a = T.at(-1); if (a && a.cells.length === 2) a.cells.push(...c); else T.push({ cells: c }); } tutup();
+        for (const [j, ...r] of q.tabel) { D.heading(Proyek.polos(j), 3); D.table(petak(r.map((x, k) => ({ head: !k, c: Array.isArray(x) ? x : [] }))), { z: 8.8 }); }
+      }
+      const g = G.get(q.id); if (pilih.gambar !== false && g.length) { const k = a => Math.min(.75, P.CW / a.w, (D.top - P.BW - 60) / a.h); D.need(g[0].h * k(g[0]) + 44); D.heading('Gambar', 2); for (const a of g) D.figure(a.svg, a.w, a.h, k(a)); }
+      if (pilih.langkah !== false) { let T = []; const tutup = () => { if (T.length) D.table(petak(T), { z: 8.8 }); T = []; }; for (const [t, ...c] of q.langkah) { if (t === 'k') { if (T.length && !T.at(-1).head) tutup(); T.push({ head: 1, c }); continue; } if (t === 't') { T.push({ c }); continue; } tutup(); if (t === 'h') D.heading(Proyek.polos(c[0]), 2); else if (t === 's') D.heading(Proyek.polos(c[0]), 3); else D.para(R(c[0], t === 'b' ? { b: true, col: P.PRI } : {}), { gap: 1.5 }); } tutup(); }
+    }); return awal;
+  }
+  return { judul: 'Buku Proyek' + (p.nama ? ' ' + p.nama : ''), awalan: { proyek: [p.nama, p.lokasi].filter(Boolean).join(', ').slice(0, 80), oleh: p.oleh.slice(0, 60) }, pilihan: [['isian', 'Data masukan'], ['gambar', 'Gambar'], ['langkah', 'Langkah hitungan']], isi };
+};
+// Halaman Buku Proyek
+{ const $ = i => document.getElementById(i), esc = Proyek.esc; let p = Proyek.muat(), urung = null;
+const kabar = (t, x = 0, tombol = '') => { $('kb').className = x ? 'x' : ''; $('kb').innerHTML = esc(t) + tombol; };
+const simpan = () => { if (Proyek.simpan(p)) return true; kabar('Tempat simpan di browser ini penuh, jadi perubahan terakhir tidak tersimpan. Unduh Excel-nya, lalu hapus sebagian hitungan.', 1); return false; };
+function daftar() {
+  $('dp').hidden = !p.L.length; $('unduh').disabled = $('pdf').disabled = !p.L.length; for (const k of ['nama', 'lokasi', 'oleh']) $('p-' + k).value = p[k];
+  $('ks-t').textContent = p.L.length ? 'Tambah hitungan lain dari:' : 'Belum ada hitungan. Buka salah satu kalkulator, isi datanya, lalu tekan Proyek.';
+  $('dp').innerHTML = p.L.map((q, i) => `<li><div><input data-n="${i}" value="${esc(q.nama)}" maxlength="60" aria-label="Nama hitungan ${i + 1}" autocomplete="off"><small>${Proyek.HAL[q.hal]}: ${esc(q.jenis)}</small></div><p class="hs"><span class="st ${q.status}">${Proyek.JENIS[q.status]}</span><small>${esc(Proyek.polos(q.utama.slice(0, 2).map(u => `${u[1]}: ${u[0]}`).join('; ')))}</small></p><div class="tb0"><a href="../${q.hal}/index.html?proyek=${q.id}#${q.tab}" aria-label="Ubah ${esc(q.nama)}">Ubah</a><button type="button" data-h="${i}" aria-label="Hapus ${esc(q.nama)}">×</button></div></li>`).join('');
+}
+for (const k of ['nama', 'lokasi', 'oleh']) $('p-' + k).oninput = e => { p[k] = e.target.value; simpan(); };
+$('dp').addEventListener('change', e => { const i = e.target.dataset.n; if (i === undefined) return; const n = e.target.value.trim(); if (!n || p.L.some((q, j) => j !== +i && q.nama.toLowerCase() === n.toLowerCase())) { kabar(n ? 'Nama itu sudah dipakai hitungan lain.' : 'Nama hitungan tidak boleh kosong.', 1); e.target.value = p.L[i].nama; return; } p.L[i].nama = n; if (simpan()) kabar(''); });
+$('dp').addEventListener('click', e => { const i = e.target.dataset.h; if (i === undefined) return; urung = JSON.stringify(p); const [q] = p.L.splice(+i, 1); simpan(); daftar(); kabar(`${q.nama} dihapus.`, 0, '<button type="button" data-u>Urungkan</button>'); });
+$('kb').addEventListener('click', e => { const d = e.target.dataset; if ('u' in d && urung) { p = Proyek.sah(JSON.parse(urung)); urung = null; simpan(); daftar(); kabar('Sudah dikembalikan.'); } });
+$('baru').onclick = () => { if (!p.L.length && !p.nama) { kabar('Proyek ini masih kosong.'); return; } urung = JSON.stringify(p); p = { ...Proyek.kosong(), nama: '', lokasi: '' }; simpan(); daftar(); kabar('Proyek baru dimulai.', 0, '<button type="button" data-u>Kembalikan proyek lama</button>'); };
+$('unduh').onclick = async () => { const b = $('unduh'); b.disabled = true; kabar('Membuat Excel…'); try { const x = await Proyek.excel(p), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([x], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); a.download = Proyek.namaBerkas(p); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); kabar(`${a.download} dibuat, ${p.L.length} hitungan.`); } catch (e) { console.error(e); kabar('Excel tidak bisa dibuat. Coba muat ulang halaman ini.', 1); } b.disabled = false; };
+$('pdf').onclick = () => LaporanPdf.buka(LaporanProyek(p));
+$('buka').onchange = async e => {
+  const q = e.target.files[0]; e.target.value = ''; if (!q) return; try {
+    if (q.size > 6e7) throw 0; const r = Proyek.dariData(await Excel.baca(new Uint8Array(await q.arrayBuffer()))); if (!r) { kabar(`${q.name} bukan Buku Proyek MWStructure, atau lembar Data-nya sudah dihapus.`, 1); return; }
+    const lama = p, isi = lama.L.length; urung = isi ? JSON.stringify(lama) : null; p = r.p; if (!Proyek.simpan(p)) { p = lama; kabar('Tempat simpan di browser ini tidak cukup untuk proyek itu.', 1); return; }
+    daftar(); kabar(`${p.L.length} hitungan dibuka dari ${q.name}.${r.rusak ? ` ${r.rusak} hitungan rusak dan dilewati.` : ''}`, 0, isi ? '<button type="button" data-u>Kembalikan proyek lama</button>' : '');
+  } catch { kabar(`${q.name} tidak bisa dibaca. Pastikan berkasnya .xlsx dari Buku Proyek.`, 1); }
+};
+addEventListener('pageshow', e => { if (e.persisted) { p = Proyek.muat(); daftar(); } }); addEventListener('storage', e => { if (e.key === 'mw-proyek') { p = Proyek.muat(); daftar(); } });
+daftar(); }
+</script><script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));</script>
+</body></html>
