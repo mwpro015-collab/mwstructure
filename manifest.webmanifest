@@ -1,7 +1,7 @@
 {
   "name": "MWStructure",
   "short_name": "MWStructure",
-  "description": "Platform digital untuk mahasiswa, akademisi, dan praktisi teknik sipil: kalkulator statika balok, gerber, portal, dan rangka batang, simulasi gempa, dan simulasi beban bergerak.",
+  "description": "Platform teknik sipil di browser: statika, simulasi gempa dan beban bergerak, tulangan beton, fondasi, profil dan sambungan baja, gempa SNI, cerucuk, kuda-kuda atap, dan Buku Proyek.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
