@@ -12,6 +12,7 @@ Aplikasi ini alat bantu belajar dan pemeriksaan awal, bukan pengganti perhitunga
 - `tulangan/index.html`: kalkulator tulangan balok dan kolom
 - `desain-baja/index.html`: desain profil baja H, IWF, T, siku, 2C, dan 2L
 - `gempa/index.html`: hitungan gempa SNI 1726:2019
+- `cerucuk/index.html`: cerucuk galam dan tiang fondasi untuk bangunan dan jalan
 
 ## Menerbitkan di GitHub Pages
 
