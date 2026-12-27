@@ -10,7 +10,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MWStructure","url":"https://mwpro015-collab.github.io/mwstructure/statika/","description":"Gambar balok, balok gerber, portal, dan rangka batang di grid, lalu lihat reaksi tumpuan, diagram gaya dalam N, L, M, Cremona, dan hitungan manual.","inLanguage":"id","image":"https://mwpro015-collab.github.io/mwstructure/pratinjau.png","applicationCategory":"EducationalApplication","operatingSystem":"Semua, lewat browser","isAccessibleForFree":true}</script>
 <meta name="theme-color" content="#0b3a5e">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../ikon/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../ikon/ikon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1720);--ink:light-dark(#10202e,#e8eef3);--mut:light-dark(#526372,#9db0bf);--line:light-dark(#d5dde3,#2b3a47);--g1:light-dark(#e3eaef,#1c2833);--g5:light-dark(#bccad5,#32444f);--bar:light-dark(#0b3a5e,#0a2a44);--pri:light-dark(#0b5a96,#6fb8f0);--red:light-dark(#c4162a,#ff7b86);--tint:light-dark(#edf4f9,#172430);--ok:light-dark(#0b5a96,#6fb8f0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -85,12 +85,14 @@ svg text{font:500 13px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink);pain
 svg text.r{fill:var(--red)}svg text.b{fill:var(--pri)}svg text.m{fill:var(--mut);font-weight:400}
 .pn text{stroke:var(--tint)}
 @media(max-width:900px){body{grid-template:auto minmax(0,56%) minmax(0,1fr)/minmax(0,1fr);grid-template-rows:auto minmax(0,1.35fr) minmax(0,1fr)}aside{border-left:0;border-top:3px solid var(--bar)}main{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}#tools{grid-row:auto;flex-direction:row;overflow:auto hidden;border:0;border-bottom:1px solid var(--line)}#tools button{width:66px}header .r{margin-left:0}#prop{position:fixed;left:8px;right:8px;bottom:8px;max-width:none;padding:8px 10px;z-index:2}}
-@media(max-width:600px){#lv{width:100%}#lv button{flex:1;min-height:36px}#zoom{display:flex;top:6px;bottom:auto;right:6px}#zoom button{min-height:40px;width:44px}#hint{right:12px;font-size:13px}#hint[data-t=pilih]{display:none}header{padding:6px 10px}header button{padding:0 9px}header select{max-width:none;flex:1}header .r{width:100%}header .r button{flex:1;min-height:38px}}
+@media(max-width:600px){#lv{margin-left:auto}#lv button{min-height:38px}#zoom{top:6px;bottom:auto;right:4px}#zoom button{min-height:40px;width:40px}#ml{top:auto;bottom:24px;left:6px;min-height:34px;padding:0 8px}#hint{right:12px;font-size:13px}#hint[data-t=pilih]{display:none}header{padding:6px 10px;gap:6px}header button{padding:0 10px}header select{max-width:none;flex:1 1 90px;min-height:40px}header .r{flex-wrap:nowrap;gap:5px}header .r button{min-height:40px;min-width:40px;font-size:0}header .r button::after{content:attr(data-s);font-size:16px}#undo::after,#redo::after{font-size:21px!important}}
+@media(max-width:359px){h1{font-size:17px}#lv button{padding:0 6px;font-size:15px}header .r button{padding:0 6px;min-width:34px}}
+@media(pointer:coarse){input,select,textarea{font-size:16px!important}}
 @media print{body{display:block;overflow:visible;height:auto}dialog,header,#tools,#views,#zoom,#hint,#prop,details{display:none}main{display:block;height:380px}#wrap{height:380px}aside{border:0;overflow:visible}}
 </style></head><body>
 <header><h1><a href="../index.html" title="Ke halaman depan" style="color:inherit;text-decoration:none">MWStructure</a></h1><div id="lv" role="group" aria-label="Tingkat input"><button id="lv-1">Sederhana</button><button id="lv-2">Lengkap</button></div>
 <select id="ex" aria-label="Buka contoh"><option value="">Buka contoh…</option></select>
-<div class="r"><button id="new">Kanvas baru</button><button id="undo" title="Ctrl+Z">Urungkan</button><button id="redo" title="Ctrl+Y">Ulangi</button><button id="pdfb">Ekspor PDF</button></div></header>
+<div class="r"><button id="new" data-s="Baru" aria-label="Kanvas baru">Kanvas baru</button><button id="undo" data-s="↶" aria-label="Urungkan" title="Ctrl+Z">Urungkan</button><button id="redo" data-s="↷" aria-label="Ulangi" title="Ctrl+Y">Ulangi</button><button id="pdfb" data-s="PDF" aria-label="Ekspor PDF">Ekspor PDF</button></div></header>
 <main><nav id="tools" aria-label="Alat gambar"></nav><div id="views" role="group" aria-label="Tampilan kanvas"></div>
 <div id="wrap"><svg id="cv" role="application" aria-label="Kanvas gambar struktur, grid 1 meter"></svg><div id="hint"><span></span></div>
 <button id="ml" class="adv" aria-pressed="false" title="Sama dengan menahan Shift">Pilih banyak</button><div id="zoom"><button id="zi" aria-label="Perbesar">+</button><button id="zo" aria-label="Perkecil">−</button><button id="zf">Pas</button></div>
@@ -1115,6 +1117,18 @@ function cremG(w,h){const c=CR,wide=w>h*1.15&&w>560,A=wide?[0,0,w*.5,h]:[0,0,w,h
  const mx=(x0+x1)/2,my=(y0+y1)/2;for(const o of g){const x=px(o.p[0]),y=py(o.p[1]),l=o.p[0]<=mx;s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--ink)"/>`+tx(x+(l?-9:9),y+(o.p[1]>my?-5:14),o.t.sort().join(', '),'',l?'end':'start')}
  const bx=wide?B[0]+16:16,by=h-12;return s+ln(bx,by,bx+37.8,by,'var(--ink)',2)+ln(bx,by-4,bx,by+4,'var(--ink)',2)+ln(bx+37.8,by-4,bx+37.8,by+4,'var(--ink)',2)+tx(bx+46,by+4,'1 cm = '+F(nice,3)+' kN','','start')}
 // ---------- kanvas ----------
+// teks yang bertumpuk digeser sedikit; bila tetap bertumpuk yang kurang penting disembunyikan sampai gambar diperbesar
+// urutan penting: nilai gaya, nama titik, jarak bentang, angka sumbu
+function rapi(){const K=cv.getBoundingClientRect(),kotak=r=>({x0:r.left+1,x1:r.right-1,y0:r.top+3,y1:r.bottom-3}),pt=c=>c==='r'||c==='b'?0:c===''?1:c==='d'?2:3;
+ const put=['zoom','ml'].map(i=>$(i).getBoundingClientRect()).filter(r=>r.width).map(kotak);
+ const T=[...cv.querySelectorAll('text')].map((t,i)=>({t,i,p:pt(t.getAttribute('class')||''),s:t.textContent,...kotak(t.getBoundingClientRect())})).filter(b=>b.x1>K.left&&b.x0<K.right&&b.y1>K.top&&b.y0<K.bottom).sort((a,b)=>a.p-b.p||a.i-b.i);
+ for(const b of T){const e=b.p?0:b.x0<K.left?K.left-b.x0+2:b.x1>K.right?K.right-b.x1-2:0,kena=(x,y)=>put.find(o=>b.x0+x<o.x1&&b.x1+x>o.x0&&b.y0+y<o.y1&&b.y1+y>o.y0),q=kena(e,0);let m=q?null:[e,0];
+  if(q&&b.p<2&&!T.some(o=>o!==b&&o.lama&&o.s===b.s&&(b.s.endsWith('kN/m')&&o===q.b||Math.abs(o.x0-b.x0)+Math.abs(o.y0-b.y0)<3)))m=(b.p?[[26,0],[0,30],[26,30]]:[[e,-13],[e,13],[e,-26],[e,26]]).find(d=>!kena(...d)&&b.y0+d[1]>K.top&&b.y1+d[1]<K.bottom);
+  if(!m){b.t.setAttribute('visibility','hidden');continue}if(m[0]||m[1])b.t.setAttribute('transform',`translate(${m[0]} ${m[1]})`);
+  if(!b.p&&b.t.parentNode===cv)cv.append(b.t); // angka di atas bulatan titik
+  b.lama=1;put.push({b,x0:b.x0+m[0],x1:b.x1+m[0],y0:b.y0+m[1],y1:b.y1+m[1],s:b.s})}}
+document.fonts?.addEventListener('loadingdone',()=>draw());
+const tulis=s=>{cv.innerHTML=s;rapi()};
 function draw(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;let s='';
  if(mode==='C'&&ready&&CR&&!CR.err){cv.innerHTML=`<g transform="translate(${V.x} ${V.y}) scale(${V.s})">${cremG(w-(w>560?64:0),h-(h>420?64:0))}</g>`;return}
  const step=V.s>=13?1:5,x0=Math.floor(-V.x/V.s/step)*step,x1=(w-V.x)/V.s,y0=Math.floor((V.y-h)/V.s/step)*step,y1=V.y/V.s;
@@ -1123,9 +1137,9 @@ function draw(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;let s='';
  for(let x=x0;x<=x1;x+=step){x%5?a+=`M${sx(x)} 0V${h}`:b+=`M${sx(x)} 0V${h}`;if(x%every===0&&sx(x)>24)t+=tx(sx(x),h-4,F(x),'m')}
  for(let y=y0;y<=y1;y+=step){y%5?a+=`M0 ${sy(y)}H${w}`:b+=`M0 ${sy(y)}H${w}`;if(y%every===0&&sy(y)<h-22)t+=tx(4,sy(y)+4,F(y),'m','start')}
  s+=`<path d="${a}" stroke="var(--g1)"/><path d="${b}" stroke="var(--g5)"/>`+t;
- if(mode==='D'&&ready){cv.innerHTML=s+simD(w,h);return}
- if(mode==='G'&&gpOK&&QK){cv.innerHTML=s+simQ(w,h);return}
- if(mode==='B'&&mvOK){cv.innerHTML=s+simG(w,h);return}
+ if(mode==='D'&&ready){tulis(s+simD(w,h));return}
+ if(mode==='G'&&gpOK&&QK){tulis(s+simQ(w,h));return}
+ if(mode==='B'&&mvOK){tulis(s+simG(w,h));return}
  const res=ready&&'NVML'.includes(mode);
  let top;if(res){const g=diagG({...V,w},mode,Math.min(80,h*.17));s+=g.s;top=g.top}const qk=res&&tkE();
  s+=top?frameG(V).replace(/<line[^>]*stroke-linecap="round"\/>/g,"")+top:frameG(V);
@@ -1137,7 +1151,7 @@ function draw(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;let s='';
  if(hov&&tool!=='pilih'&&tool!=='hapus'&&tool!=='potong'){const X=sx(hov.x),Y=sy(hov.y);if(start){s+=ln(sx(start.x),sy(start.y),X,Y,'var(--red)',4,'stroke-dasharray="8 6"');const L=Math.hypot(hov.x-start.x,hov.y-start.y);if(L)s+=tx((X+sx(start.x))/2,(Y+sy(start.y))/2-12,F(L)+' m','r')}
   s+=`<circle cx="${X}" cy="${Y}" r="7" fill="none" stroke="var(--red)" stroke-width="2.5"/>`+tx(X+12,Y+24,`${F(hov.x)}; ${F(hov.y)}`,'r','start')}
  if(dr?.box){const a=dr.m,b=dr.box;s+=`<path d="M${a.px} ${a.py}H${b.px}V${b.py}H${a.px}Z" fill="var(--pri)" fill-opacity=".12" stroke="var(--pri)" stroke-width="1.5" stroke-dasharray="6 4"/>`}
- cv.innerHTML=s}
+ tulis(s)}
 // ---------- hitung ulang ----------
 function refresh(props=true){M=E.build(S);R=M.mem.length?E.solve(M):null;
  const r=M.R.length,cek=[[M.mem.length,M.mem.length?`${M.mem.length} batang tergambar`:'Gambar minimal satu batang'],
@@ -1295,7 +1309,7 @@ potong:['Penampang','M7 4h16M7 22h16M15 4v18','Ketuk batang untuk memasang penam
 hapus:['Hapus','M5 7h20M12 7V4h6v3M8 7l1 16h12l1-16M13 12v7M17 12v7','Ketuk objek yang ingin dihapus.']};
 $('tools').innerHTML=Object.entries(TL).map(([k,[t,d]])=>`<button id="t-${k}" data-t="${k}" class="${['portal','rangka','potong'].includes(k)?'adv':''}">${I(d)}${t}</button>`).join('');
 $('views').innerHTML=[['S','Struktur'],['N','N'],['V','L'],['M','M'],['L','Lendutan'],['C','Cremona'],['D','Beban'],['B','Kendaraan'],['G','Gempa']].map(([k,t])=>`<button id="v-${k}" data-v="${k}" class="${'LCDBG'.includes(k)?'adv':''}">${t}</button>`).join('');
-function ui(){for(const b of $('tools').children)b.setAttribute('aria-pressed',b.dataset.t===tool);for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===mode);$('ml').hidden=tool!=='pilih'||mode==='C'||mode==='B'||mode==='D'||mode==='G';$('hint').dataset.t=!'SBG'.includes(mode)&&!ready?'':tool;$('hint').firstChild.textContent=!'SBG'.includes(mode)&&!ready?'Diagram belum tersedia. Lengkapi syarat yang bertanda silang.':mode==='D'?'Tekan Putar pada Simulasi hasil beban. Bentuk lendutan diperbesar agar terlihat.':mode==='G'?'Tekan Putar pada Simulasi gempa. Goyangan diperbesar agar terlihat.':mode==='B'?'Tekan Putar di panel hasil, atau geser posisi kendaraan.':mode==='C'?'Garis pada poligon di kanan adalah gaya batang. Pilih titik di panel hasil untuk menyorotnya.':tool==='potong'?'Ketuk batang untuk memasang penampang '+nmS(Z())+'. Pilih penampang lain di panel Elastisitas dan penampang.':TL[tool][2]}
+function ui(){for(const b of $('tools').children)b.setAttribute('aria-pressed',b.dataset.t===tool);for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===mode);{const v=$('views'),t=v.querySelector('[aria-pressed=true]');if(t)v.scrollLeft=t.offsetLeft-v.offsetLeft-(v.clientWidth-t.offsetWidth)/2}$('ml').hidden=tool!=='pilih'||mode==='C'||mode==='B'||mode==='D'||mode==='G';$('hint').dataset.t=!'SBG'.includes(mode)&&!ready?'':tool;$('hint').firstChild.textContent=!'SBG'.includes(mode)&&!ready?'Diagram belum tersedia. Lengkapi syarat yang bertanda silang.':mode==='D'?'Tekan Putar pada Simulasi hasil beban. Bentuk lendutan diperbesar agar terlihat.':mode==='G'?'Tekan Putar pada Simulasi gempa. Goyangan diperbesar agar terlihat.':mode==='B'?'Tekan Putar di panel hasil, atau geser posisi kendaraan.':mode==='C'?'Garis pada poligon di kanan adalah gaya batang. Pilih titik di panel hasil untuk menyorotnya.':tool==='potong'?'Ketuk batang untuk memasang penampang '+nmS(Z())+'. Pilih penampang lain di panel Elastisitas dan penampang.':TL[tool][2]}
 $('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='portal'){$('dpt').showModal();ptInfo();return}tool=b.dataset.t;start=hov=null;if(tool==='potong')$('d-set').open=true;if(tool!=='pilih')setMode('S');sel=null;propBox();ui();draw()};
 $('views').onclick=e=>{const b=e.target.closest('button');if(!b)return;setMode(b.dataset.v);if(mode==='D'){liveD();$('dfsec').scrollIntoView({block:'start'});setTimeout(()=>playD(true),0)}if(mode==='G')$('gpsec').scrollIntoView({block:'start'});if(mode==='B')$('mvsec').scrollIntoView({block:'start'});tool='pilih';start=hov=null;ui();draw()};
 // ---------- penunjuk ----------
