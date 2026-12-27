@@ -1,6 +1,6 @@
 # MWStructure
 
-Aplikasi web untuk menggambar dan menghitung balok, balok gerber, portal, dan rangka batang. Hasilnya diagram N, D, M, reaksi tumpuan, hitungan manual, dan laporan PDF. Semua perhitungan berjalan di browser.
+Aplikasi web untuk menggambar dan menghitung balok, balok gerber, portal, dan rangka batang. Hasilnya diagram N, L, M, reaksi tumpuan, hitungan manual, dan laporan PDF. Semua perhitungan berjalan di browser.
 
 Aplikasi ini alat bantu belajar dan pemeriksaan awal, bukan pengganti perhitungan perencana. Cocokkan nilai bawaan SNI dengan dokumen resminya sebelum dipakai.
 
