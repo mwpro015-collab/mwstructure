@@ -41,6 +41,7 @@ main{position:relative;overflow:hidden;display:grid;grid-template:auto minmax(0,
 #hint span{background:var(--bar);color:#fff;padding:5px 10px;border-radius:6px;display:inline-block}
 #zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:4px;text-align:center;font-size:13px}
 #zoom button{width:48px;padding:0;font-size:22px}#zoom #zf{font-size:14px}
+#sat{position:absolute;right:12px;top:12px;display:flex;gap:7px;align-items:center;font-size:13px;color:var(--mut)}#sat select{min-height:38px;padding:0 6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
 #ml{position:absolute;left:12px;top:12px;min-height:38px;font-size:14px}#ml[aria-pressed=true]{background:var(--bar);color:#fff}
 #prop{position:absolute;left:12px;bottom:12px;right:76px;max-width:720px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px #0003;padding:10px 12px}
 #prop h2{font-size:15px;margin:0 0 6px}
@@ -85,17 +86,17 @@ svg text{font:500 13px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink);pain
 svg text.r{fill:var(--red)}svg text.b{fill:var(--pri)}svg text.m{fill:var(--mut);font-weight:400}
 .pn text{stroke:var(--tint)}
 @media(max-width:900px){body{grid-template:auto minmax(0,56%) minmax(0,1fr)/minmax(0,1fr);grid-template-rows:auto minmax(0,1.35fr) minmax(0,1fr)}aside{border-left:0;border-top:3px solid var(--bar)}main{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}#tools{grid-row:auto;flex-direction:row;overflow:auto hidden;border:0;border-bottom:1px solid var(--line)}#tools button{width:66px}header .r{margin-left:0}#prop{position:fixed;left:8px;right:8px;bottom:8px;max-width:none;padding:8px 10px;z-index:2}}
-@media(max-width:600px){#lv{margin-left:auto}#lv button{min-height:38px}#zoom{top:6px;bottom:auto;right:4px}#zoom button{min-height:40px;width:40px}#ml{top:auto;bottom:24px;left:6px;min-height:34px;padding:0 8px}#hint{right:12px;font-size:13px}#hint[data-t=pilih]{display:none}header{padding:6px 10px;gap:6px}header button{padding:0 10px}header select{max-width:none;flex:1 1 90px;min-height:40px}header .r{flex-wrap:nowrap;gap:5px}header .r button{min-height:40px;min-width:40px;font-size:0}header .r button::after{content:attr(data-s);font-size:16px}#undo::after,#redo::after{font-size:21px!important}}
+@media(max-width:600px){#lv{margin-left:auto}#lv button{min-height:38px}#zoom{top:6px;bottom:auto;right:4px}#zoom button{min-height:40px;width:40px}#sat{left:6px;right:auto;top:6px;font-size:0;gap:0}#sat select{min-height:40px}#ml{top:auto;bottom:24px;left:6px;min-height:34px;padding:0 8px}#hint{right:12px;font-size:13px}#hint[data-t=pilih]{display:none}header{padding:6px 10px;gap:6px}header button{padding:0 10px}header select{max-width:none;flex:1 1 90px;min-height:40px}header .r{flex-wrap:nowrap;gap:5px}header .r button{min-height:40px;min-width:40px;font-size:0}header .r button::after{content:attr(data-s);font-size:16px}#undo::after,#redo::after{font-size:21px!important}}
 @media(max-width:359px){h1{font-size:17px}#lv button{padding:0 6px;font-size:15px}header .r button{padding:0 6px;min-width:34px}}
 @media(pointer:coarse){input,select,textarea{font-size:16px!important}}
-@media print{body{display:block;overflow:visible;height:auto}dialog,header,#tools,#views,#zoom,#hint,#prop,details{display:none}main{display:block;height:380px}#wrap{height:380px}aside{border:0;overflow:visible}}
+@media print{body{display:block;overflow:visible;height:auto}dialog,header,#tools,#views,#zoom,#sat,#hint,#prop,details{display:none}main{display:block;height:380px}#wrap{height:380px}aside{border:0;overflow:visible}}
 </style></head><body>
 <header><h1><a href="../index.html" title="Ke halaman depan" style="color:inherit;text-decoration:none">MWStructure</a></h1><div id="lv" role="group" aria-label="Tingkat input"><button id="lv-1">Sederhana</button><button id="lv-2">Lengkap</button></div>
 <select id="ex" aria-label="Buka contoh"><option value="">Buka contoh…</option></select>
 <div class="r"><button id="new" data-s="Baru" aria-label="Kanvas baru">Kanvas baru</button><button id="undo" data-s="↶" aria-label="Urungkan" title="Ctrl+Z">Urungkan</button><button id="redo" data-s="↷" aria-label="Ulangi" title="Ctrl+Y">Ulangi</button><button id="pdfb" data-s="PDF" aria-label="Ekspor PDF">Ekspor PDF</button></div></header>
 <main><nav id="tools" aria-label="Alat gambar"></nav><div id="views" role="group" aria-label="Tampilan kanvas"></div>
 <div id="wrap"><svg id="cv" role="application" aria-label="Kanvas gambar struktur, grid 1 meter"></svg><div id="hint"><span></span></div>
-<button id="ml" class="adv" aria-pressed="false" title="Sama dengan menahan Shift">Pilih banyak</button><div id="zoom"><button id="zi" aria-label="Perbesar">+</button><button id="zo" aria-label="Perkecil">−</button><button id="zf">Pas</button></div>
+<label id="sat">Satuan<select id="satu" aria-label="Satuan gaya"><option>kN</option><option>kg</option><option>ton</option></select></label><button id="ml" class="adv" aria-pressed="false" title="Sama dengan menahan Shift">Pilih banyak</button><div id="zoom"><button id="zi" aria-label="Perbesar">+</button><button id="zo" aria-label="Perkecil">−</button><button id="zf">Pas</button></div>
 <div id="prop" hidden></div></div></main>
 <aside><ul id="cek" aria-live="polite"></ul><p id="lv-t" hidden></p><p id="kabel-t" role="status" hidden style="color:var(--red);font-weight:500">Ada kabel yang tertekan. Lihat bagian Elastisitas.</p><details id="d-set" class="adv"><summary><span>Elastisitas dan penampang<small id="s-sum"></small></span></summary><div class="f"><label class="w">Penampang yang disunting<select id="s-act"></select></label><div class="w row" style="margin:0"><button id="s-add">Tambah</button><button id="s-put">Pasang ke batang</button><button id="s-all">Semua batang</button><button id="s-del">Hapus</button></div>
 <label class="w" id="l-nm">Nama penampang<input id="s-nm" maxlength="30" autocomplete="off"></label>
@@ -279,8 +280,11 @@ const Engine = (() => {
     const c = nodes.reduce((t, n, i) => t + (n.pin ? Math.max(0, ends[i] - 1) : mem.filter(m => m.rb && (m.i === i || m.j === i)).length), 0);
     const atJoint = pieces.every(p => p.node !== undefined && !p.m);
     const deg = 3 * mem.length + R.length - 3 * nodes.length - c;
-    return { nodes, mem, NL, pieces, loose, amb, active, R, c, deg, truss, atJoint, ends };
+    return { nodes, mem, NL, pieces, loose, amb, active, R, c, deg, truss, atJoint, ends, kU: faktor(S.u) };
   }
+
+  // 1 kN dalam satuan gaya yang dipakai gambar: kN, kg (kilogram-gaya), atau ton
+  const faktor = u => u === 'kg' ? 1 / .00980665 : u === 'ton' ? 1 / 9.80665 : 1;
 
   function solve(M) {
     let nd = 0; const nxy = M.nodes.map(() => { nd += 2; return nd - 2; });
@@ -289,7 +293,7 @@ const Engine = (() => {
     for (const m of M.mem) {
       const cuts = [0, m.L, ...m.P.map(p => p.a), ...m.M.map(p => p.a), ...m.q.flatMap(q => [q.a, q.b])].sort((a, b) => a - b).filter((v, i, a) => !i || v - a[i - 1] > EPS);
       cuts[cuts.length - 1] = m.L;
-      const a = M.nodes[m.i], EI0 = m.E * 1000 * m.I * 1e-8, EA = m.E * 1000 * m.A * 1e-4; // MPa, cm4, cm2 -> kN
+      const a = M.nodes[m.i], EI0 = m.E * 1000 * M.kU * m.I * 1e-8, EA = m.E * 1000 * M.kU * m.A * 1e-4; // MPa, cm4, cm2 -> kN, lalu ke satuan gaya
       const st = cuts.map((x, k) => {
         if (k === 0) return [nxy[m.i], m.rb || rot[m.i] < 0 ? nd++ : rot[m.i]];
         if (k === cuts.length - 1) return [nxy[m.j], m.rb || rot[m.j] < 0 ? nd++ : rot[m.j]];
@@ -736,7 +740,7 @@ const Engine = (() => {
       Q.units.forEach((w, j) => { const q = w.R.els.find(q => q.m.id === e.m.id), x = e.x0, a = val(q, x), c = f[j]; n.N0 += c * a.N; n.V0 += c * a.V; n.M0 += c * a.M; n.u0 += c * a.u; n.v0 += c * a.v; n.t0 += c * (q.t0 + (q.M0 * x + q.V0 * x * x / 2) / q.EI); }); return n; });
     return { els, reac: base.reac.map((r, i) => ({ ...r, v: (st ? r.v : 0) + Q.units.reduce((t, w, j) => t + f[j] * w.R.reac[i].v, 0) })) };
   }
-  return { fmt, SUP, props, crack, along, build, solve, levels, ground, quake, lateral, combine, portal, joints, cremona, lanes, axleX, trainAt, moving, influence, val, zeroV, samples, steps, EPS };
+  return { faktor, fmt, SUP, props, crack, along, build, solve, levels, ground, quake, lateral, combine, portal, joints, cremona, lanes, axleX, trainAt, moving, influence, val, zeroV, samples, steps, EPS };
 })();
 </script>
 <script id="pdf">
@@ -942,9 +946,18 @@ EX['Beban bergerak']={'Truk T di balok 20 m':()=>({...gerak(mk([[0,0,'sendi'],[2
 'Truk T di jembatan baja Pratt':()=>gerak(EX['Rangka batang']['Jembatan baja Pratt, diagonal tarik'](),TRUK(),30)};
 EX.Gempa={'Portal tiga lantai, gempa buatan':()=>({...pt({L:[6,6],H:[4,3.5,3.5],q:20}),eq:{...EQD,on:true},own:true}),'Portal satu lantai, resonansi':()=>({...pt({L:[6],H:[4],q:20}),eq:{...EQD,on:true,jenis:'harmonis',pga:.05,tg:0.22,dur:8},own:true})};
 const DASAR=['Balok','Gerber','Portal'],exOpt=()=>{$('ex').innerHTML='<option value="">Buka contoh…</option>'+Object.entries(EX).filter(([g])=>!simple||DASAR.includes(g)).map(([g,o])=>`<optgroup label="${g}">${Object.keys(o).map(k=>`<option>${k}</option>`).join('')}</optgroup>`).join('')};
+// ---------- satuan gaya ----------
+// semua gaya di S disimpan dalam satuan S.u; teks memakai penanda kN lalu diganti saat ditampilkan
+const KSAT='mw-satuan',SATUAN=['kN','kg','ton'],AWAL={kN:[10,100],kg:[1000,10000],ton:[1,10]};let sat='kN';try{const q=localStorage.getItem(KSAT);if(SATUAN.includes(q))sat=q}catch{}
+const bul=v=>Number(v.toPrecision(12));
+function skala(s,u){const k=E.faktor(u)/E.faktor(s.u);if((s.u||'kN')===u)return s;const x=v=>bul(v*k),o={...s,u,loads:s.loads.map(l=>({...l,...Object.fromEntries(['P','M','q1','q2'].filter(a=>a in l).map(a=>[a,x(l[a])]))}))};if(s.mv)o.mv={...s.mv,axles:s.mv.axles.map(a=>({...a,P:x(a.P)}))};if(s.eq?.W)o.eq={...s.eq,W:s.eq.W.map(w=>({...w,w:x(w.w)}))};if(u==='kN')delete o.u;return o}
+const sam=()=>{S=skala(S,sat)},gantiS=t=>sat==='kN'?t:t.replace(/kN(?![A-Za-z])/g,sat),gantiD=o=>typeof o==='string'?gantiS(o):Array.isArray(o)?o.map(gantiD):o&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,gantiD(v)])):o;
+// teks asli tiap simpul diingat supaya satuannya bisa diganti lagi
+const asalT=new WeakMap(),simpulT=n=>{if(n.parentElement?.closest('option,script,style,textarea'))return;let a=asalT.get(n);if(a===undefined||(n.data!==a&&n.data!==n.satT)){a=n.data}if(!a.includes('kN'))return;asalT.set(n,a);const t=gantiS(a);n.satT=t;if(n.data!==t)n.data=t};
+function labelS(e){if(e.nodeType===3){simpulT(e);return}if(e.nodeType!==1)return;const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(w.nextNode())simpulT(w.currentNode)}
 // ---------- keadaan ----------
 const ptr=new Map();let dr=null,pin=null;
-let S=EX.Gerber['Gerber satu sendi'](),tool='pilih',mode='S',sel=null,snap=1,V={s:50,x:80,y:300},hist=[],fut=[],M,R,ready=false,peak={},start=null,hov=null,simple=true,tst=.5,tdc=2,dl=1,dseq=false,dkey='',dmag=1,dplay=0,gpOK=false,QK=null,qKey='',qtm=0,qi=0,gkey='',gmag=1,qplay=0,LAT=null,mvOK=false,MV=null,mvK='',mt=0,mrev=false,mkey='M',mplay=0,mtm=0,simC=null,act=null,dims=true,VS=null,truss=false,JT=null,CR=null,cj=-1,last={P:10,q1:10,q2:10,M:10};
+let S=EX.Gerber['Gerber satu sendi'](),tool='pilih',mode='S',sel=null,snap=1,V={s:50,x:80,y:300},hist=[],fut=[],M,R,ready=false,peak={},start=null,hov=null,simple=true,tst=.5,tdc=2,dl=1,dseq=false,dkey='',dmag=1,dplay=0,gpOK=false,QK=null,qKey='',qtm=0,qi=0,gkey='',gmag=1,qplay=0,LAT=null,mvOK=false,MV=null,mvK='',mt=0,mrev=false,mkey='M',mplay=0,mtm=0,simC=null,act=null,dims=true,VS=null,truss=false,JT=null,CR=null,cj=-1,last={},lastS='',lastB=()=>{if(lastS!==sat){lastS=sat;const a=AWAL[sat][0];last={P:a,q1:a,q2:a,M:a}}return last};
 const kiD=e=>e>=15000&&e<=45000?'sni':'utuh'; // beton memakai koefisien SNI, bahan lain utuh
 const eqOK=(k,v)=>Number.isFinite(v)&&({redam:v>=0&&v<=50,pga:v>0&&v<=5,tg:v>=.05&&v<=20,dur:v>=1&&v<=60,dt:v>=.001&&v<=.1}[k]??(v>0&&v<=20));
 const valid=d=>{const n=v=>Number.isFinite(v),ids=new Set();
@@ -958,6 +971,7 @@ const valid=d=>{const n=v=>Number.isFinite(v),ids=new Set();
  d.sec=okS(d.sec,d.E)||{t:d.I===312500&&d.A===1500?'persegi':'manual',b:30,h:50,c:25,ki:kiD(d.E)};
  for(const m of d.mem){m.rb=!!m.rb;m.p=d.lib.some(q=>q.id===m.p)?m.p:null}if(d.eq){const q=d.eq,o={...EQD};for(const k of ['redam','pga','tg','dur','dt','SDS','SD1','R','Cd','Ie'])if(n(q[k])&&eqOK(k,q[k]))o[k]=q[k];o.on=!!q.on;o.tetap=q.tetap!==false;if(['buatan','harmonis','rekaman'].includes(q.jenis))o.jenis=q.jenis;if(['beton','baja','lain'].includes(q.sis))o.sis=q.sis;if(Array.isArray(q.W)&&q.W.every(w=>w&&n(w.y)&&n(w.w)&&w.w>=0))o.W=q.W.slice(0,50).map(w=>({y:w.y,w:w.w}));if(Array.isArray(q.data)&&q.data.every(n))o.data=q.data.slice(0,6000);d.eq=o}
  if(d.mv){const q=d.mv,ax=Array.isArray(q.axles)?q.axles.filter(a=>a&&n(a.P)&&a.P>=0&&n(a.d)&&a.d>=0).slice(0,20).map((a,i)=>({P:a.P,d:i?Math.max(.1,a.d):0})):[];d.mv=ax.length?{on:!!q.on,axles:ax,kejut:n(q.kejut)&&q.kejut>=0?q.kejut:0,bolak:q.bolak!==false,tetap:!!q.tetap,...(n(q.ly)&&n(q.lx)?{ly:q.ly,lx:q.lx}:{})}:undefined}
+ if(!['kg','ton'].includes(d.u))delete d.u;
  d.next=Math.max(1000,...[...d.nodes,...d.mem,...d.loads,...d.lib].map(o=>o.id))+1;return d};
 const isSel=(k,id)=>sel?.k==='multi'?sel.list.some(o=>o.k===k&&o.id===id):sel?.k===k&&sel.id===id;
 const Z=()=>(S.lib||[]).find(q=>q.id===act)||S,nmS=q=>q.name||'Utama';
@@ -1120,15 +1134,15 @@ function cremG(w,h){const c=CR,wide=w>h*1.15&&w>560,A=wide?[0,0,w*.5,h]:[0,0,w,h
 // teks yang bertumpuk digeser sedikit; bila tetap bertumpuk yang kurang penting disembunyikan sampai gambar diperbesar
 // urutan penting: nilai gaya, nama titik, jarak bentang, angka sumbu
 function rapi(){const K=cv.getBoundingClientRect(),kotak=r=>({x0:r.left+1,x1:r.right-1,y0:r.top+3,y1:r.bottom-3}),pt=c=>c==='r'||c==='b'?0:c===''?1:c==='d'?2:3;
- const put=['zoom','ml'].map(i=>$(i).getBoundingClientRect()).filter(r=>r.width).map(kotak);
+ const put=['zoom','ml','sat'].map(i=>$(i).getBoundingClientRect()).filter(r=>r.width).map(kotak);
  const T=[...cv.querySelectorAll('text')].map((t,i)=>({t,i,p:pt(t.getAttribute('class')||''),s:t.textContent,...kotak(t.getBoundingClientRect())})).filter(b=>b.x1>K.left&&b.x0<K.right&&b.y1>K.top&&b.y0<K.bottom).sort((a,b)=>a.p-b.p||a.i-b.i);
  for(const b of T){const e=b.p?0:b.x0<K.left?K.left-b.x0+2:b.x1>K.right?K.right-b.x1-2:0,kena=(x,y)=>put.find(o=>b.x0+x<o.x1&&b.x1+x>o.x0&&b.y0+y<o.y1&&b.y1+y>o.y0),q=kena(e,0);let m=q?null:[e,0];
-  if(q&&b.p<2&&!T.some(o=>o!==b&&o.lama&&o.s===b.s&&(b.s.endsWith('kN/m')&&o===q.b||Math.abs(o.x0-b.x0)+Math.abs(o.y0-b.y0)<3)))m=(b.p?[[26,0],[0,30],[26,30]]:[[e,-13],[e,13],[e,-26],[e,26]]).find(d=>!kena(...d)&&b.y0+d[1]>K.top&&b.y1+d[1]<K.bottom);
+  if(q&&b.p<2&&!T.some(o=>o!==b&&o.lama&&o.s===b.s&&(/(kN|kg|ton)\/m$/.test(b.s)&&o===q.b||Math.abs(o.x0-b.x0)+Math.abs(o.y0-b.y0)<3)))m=(b.p?[[26,0],[0,30],[26,30]]:[[e,-13],[e,13],[e,-26],[e,26]]).find(d=>!kena(...d)&&b.y0+d[1]>K.top&&b.y1+d[1]<K.bottom);
   if(!m){b.t.setAttribute('visibility','hidden');continue}if(m[0]||m[1])b.t.setAttribute('transform',`translate(${m[0]} ${m[1]})`);
   if(!b.p&&b.t.parentNode===cv)cv.append(b.t); // angka di atas bulatan titik
   b.lama=1;put.push({b,x0:b.x0+m[0],x1:b.x1+m[0],y0:b.y0+m[1],y1:b.y1+m[1],s:b.s})}}
 document.fonts?.addEventListener('loadingdone',()=>draw());
-const tulis=s=>{cv.innerHTML=s;rapi()};
+const tulis=s=>{cv.innerHTML=gantiS(s);rapi()};
 function draw(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;let s='';
  if(mode==='C'&&ready&&CR&&!CR.err){cv.innerHTML=`<g transform="translate(${V.x} ${V.y}) scale(${V.s})">${cremG(w-(w>560?64:0),h-(h>420?64:0))}</g>`;return}
  const step=V.s>=13?1:5,x0=Math.floor(-V.x/V.s/step)*step,x1=(w-V.x)/V.s,y0=Math.floor((V.y-h)/V.s/step)*step,y1=V.y/V.s;
@@ -1153,7 +1167,7 @@ function draw(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;let s='';
  if(dr?.box){const a=dr.m,b=dr.box;s+=`<path d="M${a.px} ${a.py}H${b.px}V${b.py}H${a.px}Z" fill="var(--pri)" fill-opacity=".12" stroke="var(--pri)" stroke-width="1.5" stroke-dasharray="6 4"/>`}
  tulis(s)}
 // ---------- hitung ulang ----------
-function refresh(props=true){M=E.build(S);R=M.mem.length?E.solve(M):null;
+function refresh(props=true){sam();M=E.build(S);R=M.mem.length?E.solve(M):null;
  const r=M.R.length,cek=[[M.mem.length,M.mem.length?`${M.mem.length} batang tergambar`:'Gambar minimal satu batang'],
  [r>=3,r>=3?`Tumpuan cukup: ${r} reaksi`:`Tumpuan kurang: baru ${r} reaksi, perlu minimal 3`],
  [R&&M.deg>=0,!M.mem.length?'Kestabilan dicek setelah ada batang':R&&M.deg>=0?(M.deg?`Stabil, statis tak tentu derajat ${M.deg}`:'Stabil, statis tertentu'):M.deg<0?`Labil: kurang ${-M.deg} pengekang`:'Labil: susunan batang, tumpuan, atau sendi masih bisa bergerak'],
@@ -1240,9 +1254,9 @@ function kpCalc(){const w=v=>Number.isFinite(v)?F(v,3):'';return usedS().map(z=>
  return`<p class="eq"><b>${esc(nmS(z))}</b><br>${L.join('<br>')}</p>`}).join('')}
 const kiT={sni:'SNI 2847, beton retak',layan:'SNI 2847, beban layan',utuh:'tanpa reduksi'};
 const usedS=()=>[S,...(S.lib||[])].filter(q=>M.mem.some(m=>m.sec===q));
-function elastHtml(){if(simple)return'';const many=(S.lib||[]).length>0,pr=new Map(usedS().map(q=>[q,E.props(q.sec,q.A,q.I)])),v0=(v,d=2)=>v===undefined?'–':F(v,d),kr=M.mem.some(m=>m.kc!==1),bad=M.mem.filter(m=>m.sec.sec.t==='kabel'&&R.els.some(e=>e.m===m&&e.N0<-1e-6));return`<h2>Elastisitas</h2><div class="scroll"><table><tr><th>Penampang</th><th class="n">EA (kN)</th><th class="n">EI (kN·m²)</th></tr>${usedS().map(q=>`<tr><td>${esc(nmS(q))}</td><td class="n">${F(q.E*q.A/10,0)}</td><td class="n">${F(q.E*q.I*1e-5,q.I<1e4?2:0)}</td></tr>`).join('')}</table></div><h3>Koefisien penampang</h3><div class="scroll"><table><tr><th>Penampang</th><th class="n">W (cm³)</th><th class="n">Z (cm³)</th><th class="n">i<sub>x</sub> (cm)</th><th class="n">i<sub>y</sub> (cm)</th><th class="n">k geser</th></tr>${[...pr].map(([q,p])=>`<tr><td>${esc(nmS(q))}</td><td class="n">${v0(p.W)}</td><td class="n">${v0(p.Z)}</td><td class="n">${v0(p.ix)}</td><td class="n">${v0(p.iy)}</td><td class="n">${v0(p.f,3)}</td></tr>`).join('')}</table></div>${kpCalc()}<h3>Koefisien inersia</h3><p class="eq">${usedS().map(q=>`${esc(nmS(q))}: ${kiT[q.sec.ki||'utuh']}${kr&&q.sec.ki&&q.sec.ki!=='utuh'?`, balok ${F(E.crack(q.sec.ki,0))}·I, kolom ${F(E.crack(q.sec.ki,1))}·I, luas 1,0·A`:''}`).join('<br>')}</p>${bad.length?`<p style="color:var(--red)"><b>Kabel tertekan: ${bad.map(m=>m.name).join(', ')}.</b> Kabel tidak bisa menahan tekan, jadi hasil ini tidak berlaku. Ubah susunan atau penampangnya.</p>`:''}<div class="scroll" style="margin-top:8px"><table><tr><th>Batang</th>${many?'<th>Penampang</th>':''}<th class="n">σ maks (MPa)</th><th class="n">τ maks (MPa)</th><th class="n">ε (‰)</th><th class="n">ΔL (mm)</th></tr>${M.mem.map(m=>{let s=0,u0=0,u1=0,V=0;for(const{e,p}of SM)if(e.m===m){for(const z of p){const a=z.N/m.A*10,b=Math.abs(z.M)*m.sec.sec.c/(m.I*m.ku)*1000,v=a<0?a-b:a+b;V=Math.max(V,Math.abs(z.V));if(Math.abs(v)>Math.abs(s)+1e-9)s=v}if(e.x0<1e-6)u0=p[0].u;if(e.x0+e.L>m.L-1e-5)u1=p.at(-1).u}return`<tr><td>${m.name}</td>${many?`<td>${esc(nmS(m.sec))}</td>`:''}<td class="n">${F(s)}</td><td class="n">${pr.get(m.sec).f===undefined?'–':F(pr.get(m.sec).f*V/m.A*10)}</td><td class="n">${F(s/m.E*1000,3)}</td><td class="n">${F((u1-u0)*1000,3)}</td></tr>`}).join('')}</table></div><p style="font-size:14px;color:var(--mut)">σ = N/A ± M/W, τ = k·L/A dengan L gaya lintang, ε = σ/E, ΔL = ∫N dx/(EA). Tegangan memakai penampang utuh. Berlaku selama bahan masih elastis linear; tekuk tidak diperiksa.</p>${sigEx()}`}
+function elastHtml(){if(simple)return'';const many=(S.lib||[]).length>0,pr=new Map(usedS().map(q=>[q,E.props(q.sec,q.A,q.I)])),v0=(v,d=2)=>v===undefined?'–':F(v,d),kr=M.mem.some(m=>m.kc!==1),bad=M.mem.filter(m=>m.sec.sec.t==='kabel'&&R.els.some(e=>e.m===m&&e.N0<-1e-6));return`<h2>Elastisitas</h2><div class="scroll"><table><tr><th>Penampang</th><th class="n">EA (kN)</th><th class="n">EI (kN·m²)</th></tr>${usedS().map(q=>`<tr><td>${esc(nmS(q))}</td><td class="n">${F(q.E*q.A/10*M.kU,0)}</td><td class="n">${F(q.E*q.I*1e-5*M.kU,q.I<1e4?2:0)}</td></tr>`).join('')}</table></div><h3>Koefisien penampang</h3><div class="scroll"><table><tr><th>Penampang</th><th class="n">W (cm³)</th><th class="n">Z (cm³)</th><th class="n">i<sub>x</sub> (cm)</th><th class="n">i<sub>y</sub> (cm)</th><th class="n">k geser</th></tr>${[...pr].map(([q,p])=>`<tr><td>${esc(nmS(q))}</td><td class="n">${v0(p.W)}</td><td class="n">${v0(p.Z)}</td><td class="n">${v0(p.ix)}</td><td class="n">${v0(p.iy)}</td><td class="n">${v0(p.f,3)}</td></tr>`).join('')}</table></div>${kpCalc()}<h3>Koefisien inersia</h3><p class="eq">${usedS().map(q=>`${esc(nmS(q))}: ${kiT[q.sec.ki||'utuh']}${kr&&q.sec.ki&&q.sec.ki!=='utuh'?`, balok ${F(E.crack(q.sec.ki,0))}·I, kolom ${F(E.crack(q.sec.ki,1))}·I, luas 1,0·A`:''}`).join('<br>')}</p>${bad.length?`<p style="color:var(--red)"><b>Kabel tertekan: ${bad.map(m=>m.name).join(', ')}.</b> Kabel tidak bisa menahan tekan, jadi hasil ini tidak berlaku. Ubah susunan atau penampangnya.</p>`:''}<div class="scroll" style="margin-top:8px"><table><tr><th>Batang</th>${many?'<th>Penampang</th>':''}<th class="n">σ maks (MPa)</th><th class="n">τ maks (MPa)</th><th class="n">ε (‰)</th><th class="n">ΔL (mm)</th></tr>${M.mem.map(m=>{let s=0,u0=0,u1=0,V=0;for(const{e,p}of SM)if(e.m===m){for(const z of p){const a=z.N/M.kU/m.A*10,b=Math.abs(z.M)/M.kU*m.sec.sec.c/(m.I*m.ku)*1000,v=a<0?a-b:a+b;V=Math.max(V,Math.abs(z.V));if(Math.abs(v)>Math.abs(s)+1e-9)s=v}if(e.x0<1e-6)u0=p[0].u;if(e.x0+e.L>m.L-1e-5)u1=p.at(-1).u}return`<tr><td>${m.name}</td>${many?`<td>${esc(nmS(m.sec))}</td>`:''}<td class="n">${F(s)}</td><td class="n">${pr.get(m.sec).f===undefined?'–':F(pr.get(m.sec).f*V/M.kU/m.A*10)}</td><td class="n">${F(s/m.E*1000,3)}</td><td class="n">${F((u1-u0)*1000,3)}</td></tr>`}).join('')}</table></div><p style="font-size:14px;color:var(--mut)">σ = N/A ± M/W, τ = k·L/A dengan L gaya lintang, ε = σ/E, ΔL = ∫N dx/(EA). Tegangan memakai penampang utuh. Berlaku selama bahan masih elastis linear; tekuk tidak diperiksa.</p>${sigEx()}`}
 // contoh substitusi untuk batang dengan tegangan terbesar
-function sigEx(){let b=null;for(const{e,p}of SM)for(const z of p){const m=e.m,s=Math.abs(z.N)/m.A*10+Math.abs(z.M)*m.sec.sec.c/(m.I*m.ku)*1000;if(!b||s>b.s+1e-9)b={s,z,m}}if(!b||b.s<1e-6)return'';const{z,m}=b,W=m.I*m.ku/m.sec.sec.c,a=z.N/m.A*10,q=Math.abs(z.M)/W*1000,t=a<0?a-q:a+q,f=E.props(m.sec.sec,m.A,m.I).f;let V=0;for(const{e,p}of SM)if(e.m===m)for(const y of p)V=Math.max(V,Math.abs(y.V));return`<h3>Contoh hitungan tegangan, ${m.name}</h3><p class="eq">Rumus: σ = N/A ± M/W<br>N/A = ${F(z.N)}·10³ / (${F(m.A)}·10²) = ${F(a,3)} MPa${q>1e-6?`<br>M/W = ${F(Math.abs(z.M))}·10⁶ / (${F(W)}·10³) = ${F(q,3)} MPa<br>σ = ${F(a,3)} ${a<0?'−':'+'} ${F(q,3)} = <b>${F(t,3)} MPa</b>`:''}<br>ε = σ/E = ${F(t,3)} / ${F(m.E)} = ${F(t/m.E*1000,4)} ‰${f&&V>1e-6?`<br>Rumus: τ = k·L/A<br>τ = ${F(f,3)}·${F(V)}·10³ / (${F(m.A)}·10²) = <b>${F(f*V/m.A*10,3)} MPa</b>`:''}</p>`}
+function sigEx(){let b=null;for(const{e,p}of SM)for(const z of p){const m=e.m,s=(Math.abs(z.N)/m.A*10+Math.abs(z.M)*m.sec.sec.c/(m.I*m.ku)*1000)/M.kU;if(!b||s>b.s+1e-9)b={s,z,m}}if(!b||b.s<1e-6)return'';const{z,m}=b,W=m.I*m.ku/m.sec.sec.c,a=z.N/M.kU/m.A*10,q=Math.abs(z.M)/M.kU/W*1000,kf={kN:'10³',kg:'9,80665',ton:'9806,65'}[sat],km={kN:'10⁶',kg:'9806,65',ton:'9,80665·10⁶'}[sat],t=a<0?a-q:a+q,f=E.props(m.sec.sec,m.A,m.I).f;let V=0;for(const{e,p}of SM)if(e.m===m)for(const y of p)V=Math.max(V,Math.abs(y.V));return`<h3>Contoh hitungan tegangan, ${m.name}</h3><p class="eq">Rumus: σ = N/A ± M/W<br>N/A = ${F(z.N)}·${kf} / (${F(m.A)}·10²) = ${F(a,3)} MPa${q>1e-6?`<br>M/W = ${F(Math.abs(z.M))}·${km} / (${F(W)}·10³) = ${F(q,3)} MPa<br>σ = ${F(a,3)} ${a<0?'−':'+'} ${F(q,3)} = <b>${F(t,3)} MPa</b>`:''}<br>ε = σ/E = ${F(t,3)} / ${F(m.E)} = ${F(t/m.E*1000,4)} ‰${f&&V>1e-6?`<br>Rumus: τ = k·L/A<br>τ = ${F(f,3)}·${F(V)}·${kf} / (${F(m.A)}·10²) = <b>${F(f*V/M.kU/m.A*10,3)} MPa</b>`:''}</p>`}
 $('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tk-x'){tk=null;samaT();tampilT();draw();return}if(b.dataset.cj){cj=+b.dataset.cj;for(const x of document.querySelectorAll('[data-cj]'))x.setAttribute('aria-pressed',x===b);panels();draw()}if(b.dataset.big){tool='pilih';sel=start=hov=null;propBox();setMode('C');ui();draw()}});
 function panels(){PN=[];const cr=$('cr');if(cr&&crOK()){const w=cr.clientWidth;if(w){const H=Math.max(560,Math.min(720,w*1.5));cr.style.height=H+'px';cr.innerHTML=cremG(w,H);$('crt').innerHTML=cremTable()}}
  for(const s of document.querySelectorAll('.pn[data-k]')){const k=s.dataset.k,[a,b,c,d]=bounds(),flat=d-c<.01,w=s.clientWidth,H=flat?140:Math.min(300,Math.max(210,(w-120)*(d-c)/Math.max(b-a,.5)+100)),A=flat?44:38;if(!w)continue;s.style.height=H+'px';
@@ -1351,18 +1365,18 @@ function up(e){if(!ptr.has(e.pointerId))return;const m=ev(e);ptr.delete(e.pointe
   if(near(P,start)){if(!d.fresh||drag){start=null}hov=P;draw();return}
   if(isB()){push();addMem(start,P,tool==='rangka');start=d.fresh?null:P;refresh();ui();return}
   if(S.mem.length&&!S.mem.some(k=>{const[a,b]=ends(k),L=Math.hypot(b.x-a.x,b.y-a.y),o=z=>Math.abs((z.x-a.x)*(b.y-a.y)-(z.y-a.y)*(b.x-a.x))/L;return o(P)<1e-4&&o(start)<1e-4})){start=null;draw();$('hint').firstChild.textContent='Beban merata harus mengikuti satu garis batang. Buat satu beban untuk tiap batang yang berbelok.';return}
-  push();const[a,b]=start.x>P.x||(start.x===P.x&&start.y>P.y)?[P,start]:[start,P],l={id:S.next++,t:'q',x1:a.x,y1:a.y,x2:b.x,y2:b.y,q1:last.q1,q2:last.q2,ang:Math.abs(a.x-b.x)<1e-6?0:90};S.loads.push(l);start=null;sel={k:'load',id:l.id};chosen();return}
+  push();const[a,b]=start.x>P.x||(start.x===P.x&&start.y>P.y)?[P,start]:[start,P],l={id:S.next++,t:'q',x1:a.x,y1:a.y,x2:b.x,y2:b.y,q1:lastB().q1,q2:lastB().q2,ang:Math.abs(a.x-b.x)<1e-6?0:90};S.loads.push(l);start=null;sel={k:'load',id:l.id};chosen();return}
  if(tool==='hapus'){remove(hit(m));return}
  if(tool==='potong'){let q=null,D=16;for(const k of S.mem){const[a,b]=ends(k),d=segD(m.px,m.py,sx(a.x),sy(a.y),sx(b.x),sy(b.y));if(d<D){D=d;q=k}}if(q){push();q.p=Z().name?act:null;refresh()}return}
  const P=snapPt(m,true);if(!P){$('hint').firstChild.textContent=S.mem.length?'Ketuk tepat pada batang.':'Gambar batang dulu, lalu pasang tumpuan atau beban.';return}
- push();if(tool==='P'||tool==='M'){const l=tool==='P'?{id:S.next++,t:'P',x:P.x,y:P.y,P:last.P,ang:S.mem.filter(m=>E.along(P,...ends(m))!==null).every(m=>Math.abs(ends(m)[0].x-ends(m)[1].x)<1e-6)?0:90}:{id:S.next++,t:'M',x:P.x,y:P.y,M:last.M};S.loads.push(l);sel={k:'load',id:l.id};chosen();return}
+ push();if(tool==='P'||tool==='M'){const l=tool==='P'?{id:S.next++,t:'P',x:P.x,y:P.y,P:lastB().P,ang:S.mem.filter(m=>E.along(P,...ends(m))!==null).every(m=>Math.abs(ends(m)[0].x-ends(m)[1].x)<1e-6)?0:90}:{id:S.next++,t:'M',x:P.x,y:P.y,M:lastB().M};S.loads.push(l);sel={k:'load',id:l.id};chosen();return}
  const n=getNode(P);if(tool==='dalam'){n.hinge=!n.hinge;if(n.sup==='jepit'&&n.hinge)n.sup='sendi'}else{n.sup=tool;if(tool==='jepit')n.hinge=false}refresh();ui()}
 cv.onpointerup=cv.onpointercancel=up;cv.onpointerleave=()=>{if(!dr){hov=null;draw()}};
 cv.addEventListener('wheel',e=>{e.preventDefault();const m=ev(e);zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0016),m.px,m.py)},{passive:false});
 // ---------- perintah ----------
 // ---------- kode gambar: data dipadatkan, dikompres, lalu ditulis sebagai huruf dan angka ----------
 const SK=[null,'sendi','rol','rolv','jepit'];
-function pack(s){const ix=new Map(s.nodes.map((n,i)=>[n.id,i])),lb=s.lib||[],L=new Map(lb.map((q,i)=>[q.id,i+1])),x=v=>rd(v),o=[s.nodes.map(n=>[x(n.x),x(n.y),SK.indexOf(n.sup||null)+(n.hinge?8:0)]),s.mem.map(m=>{const a=[ix.get(m.i),ix.get(m.j),m.rb?1:0,L.get(m.p)||0,m.k||1];while(a.length>2&&a.at(-1)===[0,0,0,0,1][a.length-1])a.pop();return a}),s.loads.map(l=>l.t==='P'?[0,l.x,l.y,l.P,l.ang]:l.t==='M'?[1,l.x,l.y,l.M]:[2,l.x1,l.y1,l.x2,l.y2,l.q1,l.q2,l.ang]),[s.E,s.A,s.I,s.sec],lb.map(q=>[q.name,q.E,q.A,q.I,q.sec]),s.mv||0,s.eq||0];while(o.length>4&&(o.at(-1)===0||(Array.isArray(o.at(-1))&&!o.at(-1).length)))o.pop();return o}
+function pack(s){s=skala(s,'kN');const ix=new Map(s.nodes.map((n,i)=>[n.id,i])),lb=s.lib||[],L=new Map(lb.map((q,i)=>[q.id,i+1])),x=v=>rd(v),o=[s.nodes.map(n=>[x(n.x),x(n.y),SK.indexOf(n.sup||null)+(n.hinge?8:0)]),s.mem.map(m=>{const a=[ix.get(m.i),ix.get(m.j),m.rb?1:0,L.get(m.p)||0,m.k||1];while(a.length>2&&a.at(-1)===[0,0,0,0,1][a.length-1])a.pop();return a}),s.loads.map(l=>l.t==='P'?[0,l.x,l.y,l.P,l.ang]:l.t==='M'?[1,l.x,l.y,l.M]:[2,l.x1,l.y1,l.x2,l.y2,l.q1,l.q2,l.ang]),[s.E,s.A,s.I,s.sec],lb.map(q=>[q.name,q.E,q.A,q.I,q.sec]),s.mv||0,s.eq||0];while(o.length>4&&(o.at(-1)===0||(Array.isArray(o.at(-1))&&!o.at(-1).length)))o.pop();return o}
 function unpack(o){const[N,B,Q,[E,A,I,sec],lb=[],mv,eq]=o;let id=1;const nodes=N.map(([x,y,f])=>({id:id++,x,y,sup:SK[f&7]??null,hinge:!!(f&8)})),lib=lb.map(([name,E,A,I,sec])=>({id:id++,name,E,A,I,sec}));
  return{nodes,lib,mem:B.map(([i,j,rb=0,p=0,k=1])=>({id:id++,i:nodes[i].id,j:nodes[j].id,rb:!!rb,p:p?lib[p-1].id:null,k})),loads:Q.map(([t,...v])=>t===0?{id:id++,t:'P',x:v[0],y:v[1],P:v[2],ang:v[3]}:t===1?{id:id++,t:'M',x:v[0],y:v[1],M:v[2]}:{id:id++,t:'q',x1:v[0],y1:v[1],x2:v[2],y2:v[3],q1:v[4],q2:v[5],ang:v[6]}),E,A,I,sec,...(mv?{mv}:{}),...(eq?{eq}:{})}}
 const cek16=b=>{let a=1,c=0;for(const v of b){a=(a+v)%251;c=(c+a)%251}return(c*256+a).toString(16).padStart(4,'0')};
@@ -1389,7 +1403,7 @@ function section(){const z=Z(),q=z.sec;if(q.t==='manual')return;const p=E.props(
 const rumit=s=>[s.mem.some(m=>m.rb)&&'rangka batang',s.mv?.on&&'beban bergerak',s.eq?.on&&'gempa',(s.lib||[]).length&&'beberapa penampang',s.mem.some(m=>(m.k||1)!==1)&&'pengali inersia'].filter(Boolean);
 function setLevel(v){simple=v;document.body.classList.toggle('dasar',v);$('lv-1').setAttribute('aria-pressed',v);$('lv-2').setAttribute('aria-pressed',!v);exOpt();if(v){if(['portal','rangka','potong'].includes(tool))tool='pilih';if('LCDBG'.includes(mode))setMode('S');act=null;$('ml').setAttribute('aria-pressed','false')}start=hov=null;settings();refresh();ui()}
 $('lv-1').onclick=()=>setLevel(true);$('lv-2').onclick=()=>setLevel(false);$('lv-t').onclick=e=>{if(e.target.tagName==='BUTTON')setLevel(false)};
-const settings=skip=>{const q=Z().sec,put=(k,v)=>{const e=$('s-'+k);if(e!==skip){e.value=v;e.removeAttribute('aria-invalid')}};for(const k of 'EIA')put(k,sg(Z()[k]));put('b',sg(q.b));put('h',sg(q.h));put('c',sg(q.c));put('tw',sg(q.tw||0));put('tf',sg(q.tf||0));put('ki',q.ki||'utuh');put('sec',q.t);$('s-kp').innerHTML=kpHtml(Z());put('mat',MAT.some(m=>m[1]===Z().E)?String(Z().E):'');$('s-snap').value=String(snap);$('s-dim').checked=dims;
+const settings=skip=>{sam();const q=Z().sec,put=(k,v)=>{const e=$('s-'+k);if(e!==skip){e.value=v;e.removeAttribute('aria-invalid')}};for(const k of 'EIA')put(k,sg(Z()[k]));put('b',sg(q.b));put('h',sg(q.h));put('c',sg(q.c));put('tw',sg(q.tw||0));put('tf',sg(q.tf||0));put('ki',q.ki||'utuh');put('sec',q.t);$('s-kp').innerHTML=kpHtml(Z());put('mat',MAT.some(m=>m[1]===Z().E)?String(Z().E):'');$('s-snap').value=String(snap);$('s-dim').checked=dims;
  const man=q.t==='manual';for(const k of 'AIc')$('s-'+k).readOnly=!man;$('l-b').hidden=man;$('l-h').hidden=man||q.t==='bulat'||q.t==='kabel';$('l-tw').hidden=$('l-tf').hidden=!['wf','boks'].includes(q.t);$('s-act').innerHTML=secOpt(act);$('s-act').value=act&&nmS(Z())!=='Utama'?String(act):'';$('l-nm').hidden=$('s-del').hidden=!Z().name;if(skip!==$('s-nm'))$('s-nm').value=Z().name||'';$('l-b').firstChild.data=['persegi','wf','boks'].includes(q.t)?'b (cm)':'D (cm)';$('l-h').firstChild.data=q.t==='pipa'?'t (cm)':'h (cm)';mvUI();gpUI();$('s-sum').textContent=`${(S.lib||[]).length?(S.lib.length+1)+' penampang. ':''}${nmS(Z())}: E ${F(Z().E)} MPa, A ${F(Z().A)} cm², I ${F(Z().I)} cm⁴`};
 // ---------- pembuat portal ----------
 const list=s=>s.trim().split(/[\s;]+/).map(v=>Number(v.replace(',','.'))),numv=i=>{const s=$(i).value.trim();return s===''?0:Number(s.replace(',','.'))};
@@ -1459,7 +1473,7 @@ const showG=()=>{if(!QK)return;if(mode!=='G'){tool='pilih';sel=start=hov=null;pr
 $('gp-play').onclick=()=>{if(QK)playG(!qplay)};$('gp-pos').oninput=e=>{playG(false);qi=+e.target.value;showG()};$('gp-mag').oninput=e=>{gmag=+e.target.value;showG()};$('gp-key').onchange=e=>{gkey=e.target.value;showG()};
 $('gpres').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.qi){playG(false);qi=+b.dataset.qi;showG()}if(b.dataset.add){push();LAT.rows.forEach((l,i)=>S.loads.push({id:S.next++,t:'P',x:QK.act[i].n[0].x,y:QK.act[i].n[0].y,P:+l.F.toFixed(3),ang:0}));setMode('S');refresh();ui()}};
 // ---------- beban bergerak ----------
-const MVD={on:false,axles:[{P:100,d:0}],kejut:0,bolak:true,tetap:false},mvS=()=>S.mv||MVD;
+const MVD={on:false,axles:[{P:100,d:0}],kejut:0,bolak:true,tetap:false},mvS=()=>S.mv||{...MVD,axles:[{P:AWAL[sat][1],d:0}]},psS=P=>bul(P*E.faktor(sat));
 const PS=[['Satu beban 100 kN',[[100,0]],0],['Dua gandar 80 + 120 kN, jarak 4 m',[[80,0],[120,4]],0],['Truk T SNI 1725:2016, 50 + 225 + 225 kN',[[50,0],[225,5],[225,4]],30]];
 const setMV=(o,p=true)=>{if(p)push();S.mv={...mvS(),...o};mvUI(document.activeElement);refresh()};
 function MVO(L=E.lanes(S)){const m=mvS(),lane=L.find(l=>Math.abs(l.y-m.ly)<1e-6&&m.lx>=l.x1-1e-6&&m.lx<=l.x2+1e-6)||L[0],T=lane?lane.x2-lane.x1+m.axles.reduce((t,a,i)=>t+(i?a.d:0),0):0;return{lane,axles:m.axles,kejut:m.kejut,bolak:m.bolak,tetap:m.tetap,T}}
@@ -1467,12 +1481,12 @@ const lnT=l=>`y = ${F(l.y)} m, x ${F(l.x1)} sampai ${F(l.x2)} m`;
 function mvUI(skip){const m=mvS(),put=(i,v)=>{const e=$(i);if(e&&e!==skip){e.value=v;e.removeAttribute('aria-invalid')}},A=$('mv-ax');$('mv-on').checked=m.on;$('mv-body').hidden=!m.on;$('mv-bolak').checked=m.bolak;$('mv-tetap').checked=m.tetap;put('mv-kejut',sg(m.kejut));
  if(A.children.length!==m.axles.length)A.innerHTML=m.axles.map((_,i)=>`<div class="ax"><label>P${i+1} (kN)<input id="mv-P${i}" data-i="${i}" data-f="P" inputmode="decimal" autocomplete="off"></label>${i?`<label>Jarak ke P${i} (m)<input id="mv-d${i}" data-i="${i}" data-f="d" inputmode="decimal" autocomplete="off"></label><button data-x="${i}" aria-label="Hapus gandar ${i+1}">×</button>`:'<span style="font-size:13px;color:var(--mut);align-self:center">Gandar depan</span>'}</div>`).join('');
  m.axles.forEach((a,i)=>{put('mv-P'+i,sg(a.P));if(i)put('mv-d'+i,sg(a.d))});
- const k=PS.findIndex(p=>p[2]===m.kejut&&JSON.stringify(p[1])===JSON.stringify(m.axles.map((a,i)=>[a.P,i?a.d:0])));$('mv-ps').innerHTML=PS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')+'<option value="">Rangkaian sendiri</option>';$('mv-ps').value=k<0?'':k;
+ const k=PS.findIndex(p=>p[2]===m.kejut&&JSON.stringify(p[1].map(([P,d])=>[psS(P),d]))===JSON.stringify(m.axles.map((a,i)=>[a.P,i?a.d:0])));$('mv-ps').innerHTML=PS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')+'<option value="">Rangkaian sendiri</option>';$('mv-ps').value=k<0?'':k;
  $('mv-sum').textContent=m.on?`${m.axles.length} gandar, total ${F(m.axles.reduce((t,a)=>t+a.P,0))} kN${m.kejut?', kejut '+F(m.kejut)+'%':''}`:'Belum aktif'}
 $('mv-on').onchange=e=>{setMV({on:e.target.checked});if(mvOK){setMode('B');ui();draw()}};
 $('mv-bolak').onchange=e=>setMV({bolak:e.target.checked});$('mv-tetap').onchange=e=>setMV({tetap:e.target.checked});
 $('mv-lane').onchange=e=>{const l=E.lanes(S)[+e.target.value];if(l)setMV({ly:l.y,lx:(l.x1+l.x2)/2})};
-$('mv-ps').onchange=e=>{const p=PS[e.target.value];if(e.target.value!==''&&p)setMV({axles:p[1].map(([P,d])=>({P,d})),kejut:p[2]})};
+$('mv-ps').onchange=e=>{const p=PS[e.target.value];if(e.target.value!==''&&p)setMV({axles:p[1].map(([P,d])=>({P:psS(P),d})),kejut:p[2]})};
 $('mv-add').onclick=()=>{const a=mvS().axles;if(a.length<20)setMV({axles:[...a,{P:a.at(-1).P,d:a.length>1?a.at(-1).d:4}]})};
 $('mv-ax').onclick=e=>{const i=+e.target.dataset.x;if(i)setMV({axles:mvS().axles.filter((_,k)=>k!==i)})};
 let mvEd=null;for(const i of ['mv-ax','mv-kejut']){$(i).addEventListener('focusin',()=>mvEd=null);$(i).addEventListener('input',e=>{const t=e.target,v=Number(t.value.trim().replace(',','.')),f=t.dataset.f,bad=t.value.trim()===''||!Number.isFinite(v)||v<0||(f==='d'&&v<.1);t.setAttribute('aria-invalid',bad);if(bad)return;const p=mvEd!==t;mvEd=t;setMV(f?{axles:mvS().axles.map((a,k)=>k===+t.dataset.i?{...a,[f]:v}:a)}:{kejut:v},p)})}
@@ -1565,6 +1579,7 @@ async function makePdf(){const k={...kopNow(),tgl:$('k-tgl').value},P=Pdf,im=awa
  D.y-=20;tl.forEach((t,i)=>{if(i)D.y-=19;fitT(D,t,mid,D.y,15,1,P.CW,1)});D.y-=12;
  const id=[['Proyek / tugas',k.proyek],['Nomor / NIM',k.nomor],['Disusun oleh',k.oleh],['Diperiksa oleh',k.cek],['Tanggal',k.tgl]].filter(a=>a[1].trim());
  for(const[a,b]of id){D.y-=13.5;D.text(a,P.L,D.y,9.8,{});D.text(':',P.L+82,D.y,9.8,{});fitT(D,b,P.L+90,D.y,9.8,0,P.CW-90)}D.y-=6;
+ for(const n of ['para','table','figure','heading']){const f=D[n];D[n]=(...a)=>f.apply(D,a.map(gantiD))}
  const save=[V,sel,cj,hov];sel=null;cj=-1;const[a,b,c,d]=bounds(),w=640,flat=d-c<.01,t=s=>({t:s});
  try{
  D.heading('Gambar struktur',2);const hs=flat?300:Math.min(560,Math.max(400,(w-256)*(d-c)/Math.max(b-a,.5)+246));V=fitTo(w,hs,128,90,flat?148:150);
@@ -1608,6 +1623,9 @@ const contohOn=k=>{if(simple)setLevel(false);const e=$('ex');e.value=TUJU[k][1];
 function tuju(){const t=TUJU[location.hash];if(!t)return;const inti=s=>JSON.stringify(pack(s).slice(0,3)),asli=!S.nodes.length||Object.values(EX).some(g=>Object.values(g).some(f=>inti(f())===inti(S)));if(asli)contohOn(location.hash);else{if(simple)setLevel(false);$(t[0]).open=true;$(t[0]).scrollIntoView({block:'start'})}}
 for(const b of document.querySelectorAll('[data-ex]'))b.onclick=()=>contohOn(b.dataset.ex);
 addEventListener('hashchange',tuju);
+const isiQ=()=>{for(const i of ['q-q','q-P'])$(i).value=AWAL[sat][0]};
+$('satu').value=sat;$('satu').onchange=e=>{sat=e.target.value;try{localStorage.setItem(KSAT,sat)}catch{}isiQ();labelS(document.body);qKey=mvK='';QK=MV=null;settings();refresh();ui();draw()};isiQ();labelS(document.body);
+new MutationObserver(L=>{if(sat!=='kN')for(const m of L){if(m.type==='characterData')simpulT(m.target);else for(const n of m.addedNodes)if(!cv.contains(n))labelS(n)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 function boot(d){try{const o=d?.S?d:JSON.parse(localStorage.getItem(KEY)||'null'),s=o&&valid(o.S);if(s){S=s;snap=[1,.5,.25,.1].includes(o.snap)?o.snap:1;dims=o.dims!==false;if(o.tst>=.01&&o.tst<=100)tst=o.tst;if([0,1,2,3,4,5,6].includes(o.tdc))tdc=o.tdc;simple=typeof o.simple==='boolean'?o.simple:!rumit(S).length}}catch{}let kp=d?.kop;if(!kp)try{kp=JSON.parse(localStorage.getItem(KK)||'null')}catch{}else try{logo=JSON.parse(localStorage.getItem(KK)||'{}').logo||null;if(!/^data:image\/jpeg;base64,/.test(logo||''))logo=null}catch{}kopLoad(kp);setLevel(simple);fit();draw();ro.observe(cv);tuju()}
 window.claude?.hot?.snapshot(()=>({S,snap,dims,tst,tdc,simple,kop:kopNow()}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
